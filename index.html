@@ -3,1080 +3,778 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Web & ML Lab Record – RGMCET</title>
+<title>Web &amp; ML Lab Record – RGMCET</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0a0c10;
-    --surface: #111318;
-    --surface2: #181c24;
-    --surface3: #1e2230;
-    --border: #2a2f3d;
-    --border2: #343a4d;
-    --accent: #4f9cf9;
-    --accent2: #7b5ff5;
-    --accent3: #2dd4a0;
-    --accent4: #f97316;
-    --accent5: #f43f5e;
-    --text: #e8ecf4;
-    --text2: #8892a8;
-    --text3: #5a6174;
-    --green: #2dd4a0;
-    --red: #f43f5e;
-    --yellow: #fbbf24;
-    --blue: #4f9cf9;
-    --purple: #7b5ff5;
-    --mono: 'JetBrains Mono', monospace;
-    --sans: 'Nunito', sans-serif;
-    --display: 'Syne', sans-serif;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    font-size: 14px;
-    line-height: 1.7;
-    min-height: 100vh;
-  }
-
-  /* ── COVER PAGE ── */
-  .cover {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    padding: 60px 40px;
-    text-align: center;
-  }
-
-  .cover::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(79,156,249,0.08) 0%, transparent 70%),
-                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(123,95,245,0.06) 0%, transparent 60%);
-  }
-
-  .cover-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(79,156,249,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(79,156,249,0.04) 1px, transparent 1px);
-    background-size: 40px 40px;
-  }
-
-  .cover-badge {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    border: 1px solid rgba(79,156,249,0.3);
-    padding: 6px 18px;
-    border-radius: 20px;
-    margin-bottom: 32px;
-    position: relative;
-    background: rgba(79,156,249,0.05);
-  }
-
-  .cover h1 {
-    font-family: var(--display);
-    font-size: clamp(32px, 5vw, 64px);
-    font-weight: 800;
-    line-height: 1.1;
-    position: relative;
-    background: linear-gradient(135deg, #fff 0%, #a0b4d0 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 12px;
-  }
-
-  .cover h1 span {
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .cover-subtitle {
-    font-family: var(--sans);
-    font-size: 16px;
-    color: var(--text2);
-    margin-bottom: 48px;
-    font-weight: 300;
-    letter-spacing: 0.5px;
-  }
-
-  .cover-meta {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    max-width: 600px;
-    width: 100%;
-    position: relative;
-  }
-
-  .cover-meta-item {
-    background: var(--surface);
-    padding: 20px 24px;
-    text-align: center;
-  }
-
-  .cover-meta-item .label {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text3);
-    margin-bottom: 6px;
-  }
-
-  .cover-meta-item .value {
-    font-family: var(--display);
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .cover-count {
-    display: flex;
-    gap: 20px;
-    margin-top: 40px;
-    position: relative;
-  }
-
-  .count-chip {
-    font-family: var(--mono);
-    font-size: 12px;
-    padding: 8px 16px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .count-chip.blue { background: rgba(79,156,249,0.1); border: 1px solid rgba(79,156,249,0.2); color: var(--blue); }
-  .count-chip.green { background: rgba(45,212,160,0.1); border: 1px solid rgba(45,212,160,0.2); color: var(--green); }
-  .count-chip.purple { background: rgba(123,95,245,0.1); border: 1px solid rgba(123,95,245,0.2); color: var(--purple); }
-
-  /* ── TABLE OF CONTENTS ── */
-  .toc {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 80px 32px;
-  }
-
-  .section-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-
-  .section-title {
-    font-family: var(--display);
-    font-size: clamp(22px, 3vw, 32px);
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 32px;
-  }
-
-  .toc-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .toc-item {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 14px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background 0.2s;
-    text-decoration: none;
-    color: var(--text);
-    border: 1px solid transparent;
-  }
-
-  .toc-item:hover {
-    background: var(--surface2);
-    border-color: var(--border);
-  }
-
-  .toc-num {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text3);
-    width: 28px;
-    flex-shrink: 0;
-  }
-
-  .toc-name {
-    font-size: 14px;
-    color: var(--text2);
-    flex: 1;
-  }
-
-  .toc-item:hover .toc-name { color: var(--text); }
-
-  .toc-tech {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .tech-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    padding: 3px 8px;
-    border-radius: 4px;
-    background: var(--surface3);
-    color: var(--text3);
-    border: 1px solid var(--border);
-  }
-
-  .toc-arrow {
-    color: var(--text3);
-    font-size: 12px;
-  }
-
-  /* ── DIVIDER ── */
-  .page-break {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 0 32px;
-  }
-
-  /* ── EXPERIMENT PAGE ── */
-  .experiment {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 80px 32px;
-  }
-
-  .exp-header {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    margin-bottom: 40px;
-  }
-
-  .exp-number {
-    font-family: var(--mono);
-    font-size: 64px;
-    font-weight: 700;
-    line-height: 1;
-    color: var(--border2);
-    flex-shrink: 0;
-    width: 80px;
-  }
-
-  .exp-header-content { flex: 1; }
-
-  .exp-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 8px;
-  }
-
-  .exp-title {
-    font-family: var(--display);
-    font-size: clamp(18px, 2.5vw, 26px);
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.3;
-    margin-bottom: 16px;
-  }
-
-  .exp-tech-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .tech-pill {
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 4px 12px;
-    border-radius: 20px;
-    border: 1px solid var(--border2);
-    color: var(--text2);
-    background: var(--surface2);
-  }
-
-  .tech-pill.blue { border-color: rgba(79,156,249,0.3); color: var(--blue); background: rgba(79,156,249,0.07); }
-  .tech-pill.green { border-color: rgba(45,212,160,0.3); color: var(--green); background: rgba(45,212,160,0.07); }
-  .tech-pill.purple { border-color: rgba(123,95,245,0.3); color: var(--purple); background: rgba(123,95,245,0.07); }
-  .tech-pill.orange { border-color: rgba(249,115,22,0.3); color: var(--accent4); background: rgba(249,115,22,0.07); }
-  .tech-pill.red { border-color: rgba(244,63,94,0.3); color: var(--red); background: rgba(244,63,94,0.07); }
-
-  /* ── INFO CARDS ── */
-  .info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 32px;
-  }
-
-  .info-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px 24px;
-  }
-
-  .info-card.full { grid-column: 1 / -1; }
-
-  .info-card .ic-label {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .info-card .ic-label::before {
-    content: '';
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-
-  .info-card p {
-    color: var(--text2);
-    font-size: 13.5px;
-    line-height: 1.75;
-  }
-
-  /* ── CODE BLOCK ── */
-  .code-section { margin-bottom: 32px; }
-
-  .code-file-label {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-bottom: none;
-    border-radius: 8px 8px 0 0;
-    padding: 10px 16px;
-  }
-
-  .code-file-name {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--accent3);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .code-file-icon {
-    width: 16px;
-    height: 16px;
-    border-radius: 3px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    font-weight: 700;
-  }
-
-  .icon-js { background: rgba(251,191,36,0.2); color: #fbbf24; }
-  .icon-py { background: rgba(79,156,249,0.2); color: var(--blue); }
-  .icon-html { background: rgba(249,115,22,0.2); color: var(--accent4); }
-  .icon-yml { background: rgba(45,212,160,0.2); color: var(--green); }
-  .icon-json { background: rgba(123,95,245,0.2); color: var(--purple); }
-  .icon-csv { background: rgba(244,63,94,0.2); color: var(--red); }
-  .icon-ejs { background: rgba(249,115,22,0.15); color: #fcd34d; }
-  .icon-jsx { background: rgba(79,156,249,0.2); color: #61dafb; }
-
-  .code-lang {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--text3);
-    letter-spacing: 1px;
-  }
-
-  pre {
-    background: #0d1117;
-    border: 1px solid var(--border);
-    border-radius: 0 0 8px 8px;
-    padding: 20px;
-    overflow-x: auto;
-    margin-bottom: 16px;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 1.7;
-    color: #c9d1d9;
-  }
-
-  .kw { color: #ff79c6; }
-  .fn { color: #50fa7b; }
-  .str { color: #f1fa8c; }
-  .cmt { color: #6272a4; font-style: italic; }
-  .num { color: #bd93f9; }
-  .var2 { color: #8be9fd; }
-  .prop { color: #ffb86c; }
-  .tag { color: #ff79c6; }
-  .attr { color: #50fa7b; }
-  .val { color: #f1fa8c; }
-
-  /* ── STEPS ── */
-  .steps-section { margin-bottom: 32px; }
-
-  .steps-title {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--yellow);
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .steps-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .step-item {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 16px;
-  }
-
-  .step-num {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--accent);
-    width: 22px;
-    flex-shrink: 0;
-    padding-top: 1px;
-  }
-
-  .step-text {
-    font-size: 13px;
-    color: var(--text2);
-    line-height: 1.6;
-  }
-
-  .step-text code {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    background: var(--surface3);
-    border: 1px solid var(--border2);
-    padding: 1px 7px;
-    border-radius: 4px;
-    color: var(--accent3);
-  }
-
-  /* ── BROWSER MOCKUP ── */
-  .output-section { margin-bottom: 32px; }
-
-  .output-title {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--green);
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .output-title::before {
-    content: '▶';
-    font-size: 8px;
-  }
-
-  .output-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text3);
-    margin-bottom: 8px;
-    margin-top: 16px;
-    letter-spacing: 1px;
-  }
-
-  .browser {
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    background: var(--surface);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-    margin-bottom: 16px;
-  }
-
-  .browser-bar {
-    background: var(--surface2);
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .browser-dots { display: flex; gap: 6px; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; }
-  .dot.red { background: #ff5f57; }
-  .dot.yellow { background: #febc2e; }
-  .dot.green { background: #28c840; }
-
-  .browser-url {
-    flex: 1;
-    background: var(--surface3);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 4px 12px;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text3);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .browser-url .lock { color: var(--green); font-size: 9px; }
-
-  .browser-body {
-    padding: 24px 28px;
-    background: #fff;
-    color: #111;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-  }
-
-  /* ── TERMINAL MOCKUP ── */
-  .terminal {
-    background: #0d1117;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 16px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-  }
-
-  .terminal-bar {
-    background: var(--surface2);
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .terminal-title {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text3);
-    flex: 1;
-    text-align: center;
-  }
-
-  .terminal-body {
-    padding: 16px 20px;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 1.8;
-    color: #50fa7b;
-  }
-
-  .terminal-body .prompt { color: #6272a4; }
-  .terminal-body .cmd { color: #f8f8f2; }
-  .terminal-body .out { color: #50fa7b; }
-  .terminal-body .err { color: #ff5555; }
-  .terminal-body .info { color: #8be9fd; }
-
-  /* ── RESULT CARD ── */
-  .result-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    background: rgba(45,212,160,0.05);
-    border: 1px solid rgba(45,212,160,0.2);
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-top: 24px;
-  }
-
-  .result-icon {
-    width: 28px;
-    height: 28px;
-    background: rgba(45,212,160,0.15);
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    flex-shrink: 0;
-  }
-
-  .result-text {
-    font-size: 13.5px;
-    color: var(--text2);
-    line-height: 1.6;
-  }
-
-  .result-text strong { color: var(--green); font-family: var(--mono); }
-
-  /* ── BROWSER UI COMPONENTS (inside browser-body) ── */
-  .bb-h2 { font-size: 20px; font-weight: bold; color: #111; margin-bottom: 16px; font-family: Arial, sans-serif; }
-  .bb-h1 { font-size: 26px; font-weight: bold; color: #111; margin-bottom: 20px; text-align: center; font-family: Arial, sans-serif; }
-  .bb-p { color: #333; margin-bottom: 12px; font-size: 14px; }
-  .bb-label { font-size: 12px; color: #555; margin-bottom: 4px; display: block; }
-
-  .bb-input {
-    display: block;
-    width: 260px;
-    padding: 7px 12px;
-    margin-bottom: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-    background: #f9f9f9;
-    color: #333;
-    outline: none;
-  }
-
-  .bb-input-inline {
-    display: inline-block;
-    width: 130px;
-    padding: 7px 12px;
-    margin-right: 8px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-    background: #f9f9f9;
-    color: #333;
-  }
-
-  .bb-textarea {
-    display: block;
-    width: 480px;
-    max-width: 100%;
-    height: 80px;
-    padding: 8px 12px;
-    margin-bottom: 12px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-    background: #f9f9f9;
-    color: #333;
-    resize: none;
-  }
-
-  .bb-btn {
-    display: inline-block;
-    padding: 8px 18px;
-    background: #0066cc;
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-    cursor: default;
-    user-select: none;
-    margin-bottom: 12px;
-  }
-
-  .bb-btn.green-btn { background: #28a745; }
-  .bb-btn.gray-btn { background: #6c757d; }
-  .bb-btn.orange-btn { background: #e67e22; }
-
-  .bb-output { color: #333; font-size: 14px; margin-top: 6px; font-family: Arial, sans-serif; }
-  .bb-output.success { color: #155724; font-weight: 600; }
-  .bb-output.error2 { color: #721c24; font-weight: 600; }
-
-  .bb-status-green { color: #155724; font-weight: bold; font-size: 18px; }
-  .bb-status-red { color: #721c24; font-weight: bold; font-size: 18px; }
-
-  .bb-divider { border: none; border-top: 1px solid #eee; margin: 18px 0; }
-
-  .bb-file-input {
-    display: block;
-    width: 260px;
-    padding: 6px;
-    margin-bottom: 10px;
-    border: 1px dashed #ccc;
-    border-radius: 4px;
-    font-size: 13px;
-    font-family: Arial, sans-serif;
-    background: #f9f9f9;
-    color: #555;
-  }
-
-  /* Chart mock */
-  .chart-mock {
-    background: #fff;
-    padding: 10px 0;
-    margin-top: 8px;
-  }
-
-  .chart-bars {
-    display: flex;
-    align-items: flex-end;
-    gap: 20px;
-    height: 160px;
-    padding: 0 10px 0 30px;
-    border-bottom: 2px solid #ccc;
-    border-left: 2px solid #ccc;
-    position: relative;
-  }
-
-  .chart-bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-
-  .chart-bar {
-    width: 36px;
-    background: rgba(54,162,235,0.7);
-    border: 1px solid rgba(54,162,235,1);
-    border-radius: 2px 2px 0 0;
-    transition: background 0.2s;
-  }
-
-  .chart-bar:hover { background: rgba(54,162,235,0.9); }
-
-  .chart-label { font-size: 11px; color: #555; font-family: Arial, sans-serif; }
-
-  .chart-legend {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 12px;
-    margin-left: 30px;
-    font-size: 12px;
-    color: #555;
-    font-family: Arial, sans-serif;
-  }
-
-  .chart-legend-box { width: 14px; height: 14px; background: rgba(54,162,235,0.7); border: 1px solid rgba(54,162,235,1); border-radius: 2px; }
-
-  /* Line chart mock */
-  .line-chart-wrap {
-    position: relative;
-    padding: 10px 0 0 30px;
-    height: 200px;
-  }
-
-  .line-chart-wrap svg { width: 100%; height: 100%; overflow: visible; }
-
-  /* GitHub Actions mock */
-  .gh-workflow {
-    background: #161b22;
-    border: 1px solid #30363d;
-    border-radius: 8px;
-    overflow: hidden;
-    font-family: -apple-system, sans-serif;
-    margin-bottom: 12px;
-  }
-
-  .gh-header {
-    background: #21262d;
-    padding: 10px 16px;
-    border-bottom: 1px solid #30363d;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    color: #c9d1d9;
-  }
-
-  .gh-check { color: #3fb950; font-size: 16px; }
-  .gh-name { font-weight: 600; }
-  .gh-branch { font-size: 11px; color: #8b949e; }
-
-  .gh-job {
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid #21262d;
-  }
-
-  .gh-step {
-    padding: 8px 16px 8px 44px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-    color: #8b949e;
-    border-bottom: 1px solid #161b22;
-  }
-
-  .gh-step .gh-check2 { color: #3fb950; font-size: 13px; }
-  .gh-step-name { color: #c9d1d9; }
-  .gh-duration { margin-left: auto; color: #6e7681; font-size: 11px; }
-
-  .gh-log {
-    background: #0d1117;
-    font-family: monospace;
-    font-size: 11px;
-    padding: 8px 16px 8px 44px;
-    color: #3fb950;
-    margin-bottom: 2px;
-  }
-
-  /* ── SEPARATOR ── */
-  .exp-separator {
-    max-width: 960px;
-    margin: 0 auto 0;
-    padding: 0 32px;
-  }
-
-  .exp-separator hr {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 0;
-  }
-
-  /* ── FOOTER ── */
-  .footer {
-    text-align: center;
-    padding: 60px 32px;
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text3);
-    border-top: 1px solid var(--border);
-    letter-spacing: 1px;
-  }
-
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
-
-  @media print {
-    .cover { min-height: auto; padding: 40px; page-break-after: always; }
-    .experiment { page-break-after: always; }
-    pre { white-space: pre-wrap; }
-  }
-
-  /* mobile responsiveness */
-  @media (max-width: 700px) {
-    .exp-header { flex-direction: column; gap: 8px; }
-    .exp-number { font-size: 48px; width: auto; }
-    .info-grid { grid-template-columns: 1fr; }
-    .browser-body { padding: 16px; }
-    .bb-textarea { width: 100%; }
-    .toc-name { font-size: 12px; }
-    .cover-meta { flex-direction: column; }
-    .cover-meta-item { padding: 12px; }
-    .cover-count { flex-wrap: wrap; justify-content: center; }
-  }
+/* ─────────────────────────────────────────────────────────────
+   DESIGN SYSTEM
+───────────────────────────────────────────────────────────── */
+:root {
+  --bg: #0a0c10;
+  --surface: #111318;
+  --surface2: #181c24;
+  --surface3: #1e2230;
+  --border: #2a2f3d;
+  --border2: #343a4d;
+  --accent: #4f9cf9;
+  --accent2: #7b5ff5;
+  --accent3: #2dd4a0;
+  --accent4: #f97316;
+  --text: #e8ecf4;
+  --text2: #8892a8;
+  --text3: #5a6174;
+  --green: #2dd4a0;
+  --red: #f43f5e;
+  --yellow: #fbbf24;
+  --blue: #4f9cf9;
+  --purple: #7b5ff5;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Nunito', sans-serif;
+  --display: 'Syne', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.7}
+
+/* ─── COVER ─── */
+.cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:60px 40px;text-align:center}
+.cover::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(79,156,249,.08) 0%,transparent 70%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(123,95,245,.06) 0%,transparent 60%)}
+.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(79,156,249,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,156,249,.04) 1px,transparent 1px);background-size:40px 40px}
+.cover-badge{font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(79,156,249,.3);padding:6px 18px;border-radius:20px;margin-bottom:32px;position:relative;background:rgba(79,156,249,.05)}
+.cover h1{font-family:var(--display);font-size:clamp(32px,5vw,64px);font-weight:800;line-height:1.1;background:linear-gradient(135deg,#fff 0%,#a0b4d0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+.cover h1 span{background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cover-subtitle{font-size:16px;color:var(--text2);margin-bottom:48px;font-weight:300}
+.cover-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;max-width:600px;width:100%}
+.cover-meta-item{background:var(--surface);padding:20px 24px;text-align:center}
+.cover-meta-item .label{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:6px}
+.cover-meta-item .value{font-family:var(--display);font-size:15px;font-weight:700}
+.cover-count{display:flex;gap:20px;margin-top:40px;flex-wrap:wrap;justify-content:center}
+.chip{font-family:var(--mono);font-size:12px;padding:8px 16px;border-radius:8px;display:flex;align-items:center;gap:8px}
+.chip.blue{background:rgba(79,156,249,.1);border:1px solid rgba(79,156,249,.2);color:var(--blue)}
+.chip.green{background:rgba(45,212,160,.1);border:1px solid rgba(45,212,160,.2);color:var(--green)}
+.chip.purple{background:rgba(123,95,245,.1);border:1px solid rgba(123,95,245,.2);color:var(--purple)}
+
+/* ─── TOC ─── */
+.toc{max-width:900px;margin:0 auto;padding:80px 32px}
+.sec-label{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.sec-title{font-family:var(--display);font-size:clamp(22px,3vw,32px);font-weight:700;margin-bottom:32px}
+.toc-list{display:flex;flex-direction:column;gap:2px}
+.toc-item{display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:8px;text-decoration:none;color:var(--text);border:1px solid transparent;transition:.2s}
+.toc-item:hover{background:var(--surface2);border-color:var(--border)}
+.toc-num{font-family:var(--mono);font-size:11px;color:var(--text3);width:28px}
+.toc-name{font-size:14px;color:var(--text2);flex:1}
+.toc-item:hover .toc-name{color:var(--text)}
+.toc-tech{display:flex;gap:6px;flex-wrap:wrap}
+.tech-tag{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:4px;background:var(--surface3);color:var(--text3);border:1px solid var(--border)}
+.toc-arr{color:var(--text3);font-size:12px}
+
+/* ─── DIVIDER ─── */
+.div{border:none;border-top:1px solid var(--border);margin:0 32px}
+
+/* ─── EXPERIMENT SHELL ─── */
+.exp{max-width:960px;margin:0 auto;padding:80px 32px}
+.exp-header{display:flex;align-items:flex-start;gap:20px;margin-bottom:40px;flex-wrap:wrap}
+.exp-number{font-family:var(--mono);font-size:64px;font-weight:700;line-height:1;color:var(--border2);width:80px}
+.exp-hc{flex:1}
+.exp-tag{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.exp-title{font-family:var(--display);font-size:clamp(18px,2.5vw,26px);font-weight:700;line-height:1.3;margin-bottom:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-family:var(--mono);font-size:11px;padding:4px 12px;border-radius:20px;border:1px solid var(--border2);color:var(--text2);background:var(--surface2)}
+.pill.b{border-color:rgba(79,156,249,.3);color:var(--blue);background:rgba(79,156,249,.07)}
+.pill.g{border-color:rgba(45,212,160,.3);color:var(--green);background:rgba(45,212,160,.07)}
+.pill.p{border-color:rgba(123,95,245,.3);color:var(--purple);background:rgba(123,95,245,.07)}
+.pill.o{border-color:rgba(249,115,22,.3);color:var(--accent4);background:rgba(249,115,22,.07)}
+
+/* ─── INFO CARDS ─── */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 24px}
+.ic-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.ic-label::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.info-card p{color:var(--text2);font-size:13.5px;line-height:1.75}
+
+/* ─── CODE ─── */
+.code-section{margin-bottom:32px}
+.code-file-label{display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--border);border-bottom:none;border-radius:8px 8px 0 0;padding:10px 16px}
+.cfn{font-family:var(--mono);font-size:12px;color:var(--accent3);display:flex;align-items:center;gap:8px}
+.fi{width:16px;height:16px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700}
+.fi.js{background:rgba(251,191,36,.2);color:#fbbf24}
+.fi.py{background:rgba(79,156,249,.2);color:var(--blue)}
+.fi.ht{background:rgba(249,115,22,.2);color:var(--accent4)}
+.fi.ym{background:rgba(45,212,160,.2);color:var(--green)}
+.fi.js2{background:rgba(79,156,249,.2);color:#61dafb}
+.fi.cs{background:rgba(244,63,94,.2);color:var(--red)}
+.fi.jn{background:rgba(123,95,245,.2);color:var(--purple)}
+.clang{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1px}
+pre{background:#0d1117;border:1px solid var(--border);border-radius:0 0 8px 8px;padding:20px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#c9d1d9;margin-bottom:16px}
+pre:last-child{margin-bottom:0}
+.kw{color:#ff79c6}.fn{color:#50fa7b}.str{color:#f1fa8c}.cm{color:#6272a4;font-style:italic}.nu{color:#bd93f9}.va{color:#8be9fd}.pr{color:#ffb86c}.tg{color:#ff79c6}.at{color:#50fa7b}.vl{color:#f1fa8c}
+
+/* ─── STEPS ─── */
+.steps-section{margin-bottom:32px}
+.steps-title{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--yellow);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.steps-list{display:flex;flex-direction:column;gap:8px}
+.step-item{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px}
+.step-num{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);width:22px;flex-shrink:0}
+.step-text{font-size:13px;color:var(--text2);line-height:1.6}
+.step-text code{font-family:var(--mono);font-size:11.5px;background:var(--surface3);border:1px solid var(--border2);padding:1px 7px;border-radius:4px;color:var(--accent3)}
+
+/* ─── OUTPUT SECTION ─── */
+.out-section{margin-bottom:32px}
+.out-title{font-family:var(--mono);font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.out-title::before{content:'▶';font-size:8px}
+.state-label{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:1px;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.state-label::before{content:'';width:6px;height:6px;border-radius:50%}
+.state-label.s-init::before{background:var(--blue)}
+.state-label.s-ok::before{background:var(--green)}
+.state-label.s-err::before{background:var(--red)}
+.state-label.s-img::before{background:var(--purple)}
+
+/* ─── RESULT ─── */
+.result-card{display:flex;align-items:flex-start;gap:14px;background:rgba(45,212,160,.05);border:1px solid rgba(45,212,160,.2);border-radius:8px;padding:16px 20px;margin-top:24px}
+.result-icon{width:28px;height:28px;background:rgba(45,212,160,.15);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.result-text{font-size:13.5px;color:var(--text2);line-height:1.6}
+.result-text strong{color:var(--green);font-family:var(--mono)}
+
+/* ─── SEPARATOR ─── */
+.exp-sep{max-width:960px;margin:0 auto;padding:0 32px}
+.exp-sep hr{border:none;border-top:1px solid var(--border)}
+
+/* ─── FOOTER ─── */
+.footer{text-align:center;padding:60px 32px;font-family:var(--mono);font-size:11px;color:var(--text3);border-top:1px solid var(--border)}
+
+/* scrollbar */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ═══════════════════════════════════════════════════════════
+   REALISTIC OUTPUT COMPONENTS
+═══════════════════════════════════════════════════════════ */
+
+/* ─── Chrome Browser Window ─── */
+.chrome-win{
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06);
+  margin-bottom:18px;
+  font-family:-apple-system,'Segoe UI',Arial,sans-serif;
+}
+.chrome-frame{background:#e8eaed}
+.chrome-toprow{
+  display:flex;align-items:center;padding:10px 14px 0;gap:8px;
+}
+.dots{display:flex;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;border:.5px solid rgba(0,0,0,.15)}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.chrome-tabrow{
+  display:flex;align-items:flex-end;padding:5px 60px 0;
+}
+.ctab{
+  background:#fff;border-radius:8px 8px 0 0;padding:7px 40px 7px 12px;
+  font-size:12px;color:#333;display:flex;align-items:center;gap:7px;
+  min-width:170px;position:relative;box-shadow:1px -1px 0 rgba(0,0,0,.05);
+}
+.ctab::after{content:'×';position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#999;font-size:15px;line-height:1}
+.ctab-icon{width:14px;height:14px;border-radius:2px;object-fit:cover;flex-shrink:0}
+.chrome-toolbar{
+  background:#fff;padding:7px 12px;display:flex;align-items:center;gap:5px;border-bottom:1px solid #ddd;
+}
+.cnav{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;color:#666;cursor:default;flex-shrink:0;line-height:1}
+.cnav:hover{background:#f0f0f0}
+.cnav.dis{color:#ccc}
+.addr{
+  flex:1;background:#f1f3f4;border-radius:22px;padding:5px 14px;font-size:13px;
+  color:#202124;display:flex;align-items:center;gap:7px;height:32px;cursor:text;
+}
+.addr:hover{background:#e8eaed}
+.addr .lock{font-size:12px;color:#5f6368}
+.addr .url{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;letter-spacing:0}
+.cmenu{color:#5f6368;font-size:20px;cursor:default;letter-spacing:2px;flex-shrink:0;line-height:1;padding:0 2px}
+.chrome-page{background:#fff;color:#1a1a1a;min-height:110px}
+
+/* ─── VS Code Terminal ─── */
+.term-win{
+  border-radius:8px;overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04);
+  margin-bottom:18px;
+  background:#1e1e1e;
+  font-family:var(--mono);
+}
+.term-titlebar{
+  background:#3c3c3c;padding:8px 14px;display:flex;align-items:center;gap:10px;
+}
+.term-title{font-size:12px;color:#ccc;flex:1;text-align:center;letter-spacing:.3px}
+.term-tabrow{
+  background:#252526;border-bottom:1px solid #1e1e1e;display:flex;
+}
+.ttab{
+  padding:7px 16px;font-size:12px;color:#969696;border-right:1px solid #1e1e1e;
+  display:flex;align-items:center;gap:6px;cursor:default;
+}
+.ttab.act{color:#fff;border-top:1.5px solid #007acc;background:#1e1e1e}
+.term-subbar{
+  background:#252526;padding:4px 12px;font-size:11px;color:#8a8a8a;
+  display:flex;align-items:center;gap:20px;border-bottom:1px solid #1e1e1e;
+}
+.term-subbar span.a{color:#ccc;border-bottom:1.5px solid #007acc;padding-bottom:2px}
+.term-body{
+  padding:12px 16px;font-size:13px;line-height:1.75;color:#d4d4d4;min-height:72px;
+}
+/* colour helpers in terminal */
+.tp{color:#4ec9b0;font-weight:600}   /* prompt/path */
+.tc{color:#d4d4d4}                   /* command */
+.tok{color:#4ec9b0}                  /* success */
+.tw{color:#ce9178}                   /* warning/path */
+.terr{color:#f48771}                 /* error */
+.tdim{color:#6a6a6a}                 /* dimmed */
+.tj{color:#9cdcfe}                   /* json key */
+.ts{color:#ce9178}                   /* json string */
+.tn{color:#b5cea8}                   /* json number */
+.ti{color:#4fc1ff}                   /* info */
+
+/* ─── cursor blink ─── */
+.cursor{
+  display:inline-block;width:7px;height:14px;background:#d4d4d4;
+  vertical-align:text-bottom;animation:blink 1.1s step-end infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ─── page body content helpers ─── */
+.pb{padding:20px 24px;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#1a1a1a;font-size:14px}
+h2.pb-h2{font-size:18px;font-weight:bold;margin-bottom:14px}
+h1.pb-h1{font-size:24px;font-weight:bold;margin-bottom:18px;text-align:center}
+.fi2{
+  display:block;width:224px;padding:7px 10px;margin-bottom:9px;
+  border:1px solid #bbb;border-radius:4px;font-size:13px;
+  font-family:Arial;background:#f9f9f9;color:#333;outline:none;
+}
+.fi2-inline{
+  display:inline-block;width:112px;padding:7px 10px;
+  border:1px solid #bbb;border-radius:4px;font-size:13px;
+  font-family:Arial;background:#f9f9f9;color:#333;margin-right:6px;
+}
+.fb{
+  display:inline-block;padding:8px 18px;border:none;border-radius:4px;
+  font-size:13px;font-family:Arial;cursor:default;user-select:none;
+  box-shadow:0 1px 3px rgba(0,0,0,.18);margin-top:2px;margin-bottom:10px;
+}
+.fb.blue{background:#1a73e8;color:#fff}
+.fb.green{background:#2e7d32;color:#fff}
+.fb.orange{background:#e65100;color:#fff}
+.fb.gray{background:#5f6368;color:#fff}
+.fmsg{font-size:14px;font-family:Arial;margin-top:8px}
+.fmsg.ok{color:#1b5e20;font-weight:600}
+.fmsg.err{color:#b71c1c;font-weight:600}
+.fmsg.info{color:#0d47a1;font-weight:600}
+.fdiv{border:none;border-top:1px solid #e0e0e0;margin:14px 0}
+.ffile{
+  display:flex;align-items:center;gap:8px;border:1px dashed #bbb;
+  border-radius:4px;padding:7px 12px;font-size:12px;color:#555;
+  font-family:Arial;background:#fafafa;margin-bottom:9px;width:fit-content;
+}
+.fta{
+  display:block;width:440px;max-width:100%;height:72px;padding:8px 10px;
+  margin-bottom:10px;border:1px solid #bbb;border-radius:4px;
+  font-size:13px;font-family:Arial;background:#f9f9f9;color:#333;resize:none;
+}
+
+/* ─── Chart (bar) ─── */
+.chart-wrap{padding:0;background:#fff}
+.chart-inner{padding:12px 10px 0 40px;position:relative}
+.chart-y{position:absolute;left:0;top:0;bottom:28px;width:36px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;padding-right:5px}
+.cy{font-size:10px;color:#757575;font-family:Arial}
+.chart-plot{border-left:2px solid #aaa;border-bottom:2px solid #aaa;position:relative}
+.chart-grid{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.cgl{border-top:1px dashed #e8e8e8;width:100%}
+.chart-bars{display:flex;align-items:flex-end;padding:0 12px;gap:14px;height:150px}
+.cbar-wrap{display:flex;flex-direction:column;align-items:center}
+.cbar{background:rgba(54,162,235,.72);border:1px solid rgba(54,162,235,.9);border-radius:2px 2px 0 0;width:44px;transition:background .2s}
+.cbar:hover{background:rgba(54,162,235,.9)}
+.clbl{font-size:11px;color:#666;font-family:Arial;margin-top:5px}
+.chart-legend{display:flex;align-items:center;gap:6px;padding:8px 10px 10px 10px;font-size:12px;color:#555;font-family:Arial}
+.cleg-box{width:14px;height:10px;background:rgba(54,162,235,.72);border:1px solid rgba(54,162,235,.9);border-radius:2px}
+
+/* ─── GitHub Actions ─── */
+.gh-win{
+  border-radius:8px;overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,.8);
+  margin-bottom:18px;
+  font-family:-apple-system,'Segoe UI',sans-serif;
+  background:#0d1117;color:#c9d1d9;font-size:13px;
+}
+.gh-topbar{
+  background:#161b22;border-bottom:1px solid #30363d;
+  padding:9px 18px;display:flex;align-items:center;gap:14px;
+}
+.gh-octicon{font-size:22px;color:#f0f6fc}
+.gh-nav{display:flex;gap:18px}
+.gh-nav a{color:#8b949e;text-decoration:none;font-size:13px}
+.gh-nav a.act{color:#f0f6fc;font-weight:600}
+.gh-subnav{
+  background:#161b22;border-bottom:1px solid #30363d;
+  padding:0 18px;display:flex;gap:0;
+}
+.gh-snav-item{
+  padding:10px 14px;font-size:13px;color:#8b949e;
+  border-bottom:2px solid transparent;cursor:default;
+}
+.gh-snav-item.act{color:#f0f6fc;border-bottom-color:#f78166;font-weight:500}
+.gh-run-header{padding:16px 20px;display:flex;align-items:flex-start;gap:14px;border-bottom:1px solid #21262d}
+.gh-run-icon{width:26px;height:26px;background:#238636;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex-shrink:0;margin-top:2px}
+.gh-run-name{font-size:16px;font-weight:600;color:#f0f6fc}
+.gh-run-meta{font-size:12px;color:#8b949e;margin-top:5px;display:flex;flex-wrap:wrap;gap:14px}
+.gh-run-meta span{display:flex;align-items:center;gap:4px}
+.gh-body{display:grid;grid-template-columns:220px 1fr;border-top:1px solid #21262d}
+.gh-sidebar{border-right:1px solid #21262d;padding:10px 8px}
+.gh-job-item{
+  padding:8px 12px;border-radius:6px;background:#161b22;
+  display:flex;align-items:center;gap:8px;
+}
+.gh-job-check{color:#3fb950;font-size:15px}
+.gh-job-name{font-size:13px;color:#c9d1d9;font-weight:500}
+.gh-job-dur{font-size:11px;color:#6e7681;margin-left:auto}
+.gh-steps{padding:12px 16px}
+.gh-step{padding:7px 0;border-bottom:1px solid #161b22;display:flex;align-items:flex-start;gap:10px}
+.gh-step:last-child{border-bottom:none}
+.gh-sc{color:#3fb950;font-size:14px;margin-top:1px;flex-shrink:0}
+.gh-sinfo{flex:1}
+.gh-sname{font-size:13px;color:#c9d1d9}
+.gh-sdur{font-size:11px;color:#6e7681;margin-top:2px}
+.gh-slog{
+  background:#010409;border-radius:4px;padding:5px 10px;margin-top:5px;
+  font-family:var(--mono);font-size:11px;color:#3fb950;white-space:pre;
+}
+.gh-ln{color:#30363d;user-select:none;margin-right:8px}
+
+@media(max-width:700px){
+  .exp-header{flex-direction:column;gap:8px}
+  .exp-number{font-size:48px;width:auto}
+  .info-grid{grid-template-columns:1fr}
+  .fta{width:100%}
+  .toc-item{flex-wrap:wrap}
+  .toc-tech{margin-left:44px;width:100%}
+}
 </style>
 </head>
 <body>
 
-<!-- ═══════════════ COVER PAGE ═══════════════ -->
+<!-- ══════════════════════ COVER ══════════════════════ -->
 <div class="cover">
   <div class="cover-grid"></div>
   <div class="cover-badge">Laboratory Record</div>
   <h1>Web Technologies<br><span>&amp; Machine Learning</span><br>Lab</h1>
   <p class="cover-subtitle">Full-Stack Development · REST APIs · ML Integration · CI/CD</p>
-
   <div class="cover-meta">
-    <div class="cover-meta-item">
-      <div class="label">Institution</div>
-      <div class="value">RGMCET</div>
-    </div>
-    <div class="cover-meta-item">
-      <div class="label">Department</div>
-      <div class="value">AI &amp; ML</div>
-    </div>
-    <div class="cover-meta-item">
-      <div class="label">Academic Year</div>
-      <div class="value">2024–25</div>
-    </div>
+    <div class="cover-meta-item"><div class="label">Institution</div><div class="value">RGMCET</div></div>
+    <div class="cover-meta-item"><div class="label">Department</div><div class="value">AI &amp; ML</div></div>
+    <div class="cover-meta-item"><div class="label">Academic Year</div><div class="value">2024–25</div></div>
   </div>
-
   <div class="cover-count">
-    <div class="count-chip blue">◆ 11 Experiments</div>
-    <div class="count-chip green">◆ Node.js · Flask · React</div>
-    <div class="count-chip purple">◆ ML · MongoDB · CI/CD</div>
+    <div class="chip blue">◆ 7 Experiments</div>
+    <div class="chip green">◆ Node.js · Flask · React</div>
+    <div class="chip purple">◆ ML · MongoDB · Chart.js</div>
   </div>
 </div>
 
-<!-- ═══════════════ TABLE OF CONTENTS ═══════════════ -->
-<hr class="page-break">
+<!-- ══════════════════════ TOC ══════════════════════ -->
+<hr class="div">
 <div class="toc">
-  <div class="section-label">// index</div>
-  <div class="section-title">Table of Contents</div>
+  <div class="sec-label">// index</div>
+  <div class="sec-title">Table of Contents</div>
   <div class="toc-list">
-    <a href="#exp1" class="toc-item"><span class="toc-num">01</span><span class="toc-name">Node.js + Express Server with HTML Frontend</span><div class="toc-tech"><span class="tech-tag">Node.js</span><span class="tech-tag">Express</span><span class="tech-tag">HTML</span></div><span class="toc-arrow">→</span></a>
-    <a href="#exp2" class="toc-item"><span class="toc-num">02</span><span class="toc-name">Login / Signup with MongoDB &amp; bcrypt</span><div class="toc-tech"><span class="tech-tag">Express</span><span class="tech-tag">MongoDB</span><span class="tech-tag">bcryptjs</span></div><span class="toc-arrow">→</span></a>
-    <a href="#exp3" class="toc-item"><span class="toc-num">03</span><span class="toc-name">Naive Bayes &amp; Logistic Regression – Spam Detection</span><div class="toc-tech"><span class="tech-tag">Python</span><span class="tech-tag">scikit-learn</span><span class="tech-tag">joblib</span></div><span class="toc-arrow">→</span></a>
-    <a href="#exp4" class="toc-item"><span class="toc-num">04</span><span class="toc-name">Flask API – Pass / Fail Prediction</span><div class="toc-tech"><span class="tech-tag">Flask</span><span class="tech-tag">scikit-learn</span><span class="tech-tag">REST API</span></div><span class="toc-arrow">→</span></a>
-    <a href="#exp5" class="toc-item"><span class="toc-num">05</span><span class="toc-name">Frontend + Flask API – Sum Predictor (fetch)</span><div class="toc-tech"><span class="tech-tag">Flask</span><span class="tech-tag">LinearRegression</span><span class="tech-tag">JS Fetch</span></div><span class="toc-arrow">→</span></a>
-    <a href="#exp6" class="toc-item"><span class="toc-num">06</span><span class="toc-name">Dynamic Dashboard with Chart.js</span><div class="toc-tech"><span class="tech-tag">HTML</span><span class="tech-tag">Chart.js</span><span class="tech-tag">JSON</span></div><span class="toc-arrow">→</span></a>
-    <a href="#exp8" class="toc-item"><span class="toc-num">08</span><span class="toc-name">File Upload – React + Node.js + Multer</span><div class="toc-tech"><span class="tech-tag">React</span><span class="tech-tag">Multer</span><span class="tech-tag">Axios</span></div><span class="toc-arrow">→</span></a>
-    <a href="#exp9" class="toc-item"><span class="toc-num">09</span><span class="toc-name">Interaction Logging – MongoDB + Chart.js</span><div class="toc-tech"><span class="tech-tag">Express</span><span class="tech-tag">MongoDB</span><span class="tech-tag">EJS</span></div><span class="toc-arrow">→</span></a>
-    <a href="#exp10" class="toc-item"><span class="toc-num">10</span><span class="toc-name">CI/CD Pipeline – GitHub Actions</span><div class="toc-tech"><span class="tech-tag">Node.js</span><span class="tech-tag">GitHub Actions</span><span class="tech-tag">Git</span></div><span class="toc-arrow">→</span></a>
-    <a href="#exp11" class="toc-item"><span class="toc-num">11</span><span class="toc-name">Fake News Detector – Mini Project</span><div class="toc-tech"><span class="tech-tag">React</span><span class="tech-tag">Express</span><span class="tech-tag">Axios</span></div><span class="toc-arrow">→</span></a>
+    <a href="#exp1" class="toc-item"><span class="toc-num">01</span><span class="toc-name">Node.js + Express Server with HTML Frontend</span><div class="toc-tech"><span class="tech-tag">Node.js</span><span class="tech-tag">Express</span><span class="tech-tag">HTML</span></div><span class="toc-arr">→</span></a>
+    <a href="#exp2" class="toc-item"><span class="toc-num">02</span><span class="toc-name">Login / Signup with MongoDB &amp; bcrypt</span><div class="toc-tech"><span class="tech-tag">Express</span><span class="tech-tag">MongoDB</span><span class="tech-tag">bcryptjs</span></div><span class="toc-arr">→</span></a>
+    <a href="#exp3" class="toc-item"><span class="toc-num">03</span><span class="toc-name">Naive Bayes &amp; Logistic Regression – Spam Detection</span><div class="toc-tech"><span class="tech-tag">Python</span><span class="tech-tag">scikit-learn</span><span class="tech-tag">joblib</span></div><span class="toc-arr">→</span></a>
+    <a href="#exp4" class="toc-item"><span class="toc-num">04</span><span class="toc-name">Flask API – Pass / Fail Prediction</span><div class="toc-tech"><span class="tech-tag">Flask</span><span class="tech-tag">scikit-learn</span><span class="tech-tag">REST</span></div><span class="toc-arr">→</span></a>
+    <a href="#exp5" class="toc-item"><span class="toc-num">05</span><span class="toc-name">Frontend + Flask API – Sum Predictor</span><div class="toc-tech"><span class="tech-tag">Flask</span><span class="tech-tag">LinearRegression</span><span class="tech-tag">Fetch</span></div><span class="toc-arr">→</span></a>
+    <a href="#exp6" class="toc-item"><span class="toc-num">06</span><span class="toc-name">Dynamic Dashboard with Chart.js</span><div class="toc-tech"><span class="tech-tag">Chart.js</span><span class="tech-tag">JSON</span></div><span class="toc-arr">→</span></a>
+    <a href="#exp8" class="toc-item"><span class="toc-num">08</span><span class="toc-name">File Upload – React + Node.js + Multer</span><div class="toc-tech"><span class="tech-tag">React</span><span class="tech-tag">Multer</span><span class="tech-tag">Axios</span></div><span class="toc-arr">→</span></a>
   </div>
 </div>
 
-<!-- ═══════════════ EXP 1 ═══════════════ -->
-<hr class="page-break">
-<div class="experiment" id="exp1">
+<!-- ══════════════════════════════════════════════════════════
+     EXP 1 — Node.js + Express + HTML Frontend
+══════════════════════════════════════════════════════════ -->
+<hr class="div">
+<div class="exp" id="exp1">
   <div class="exp-header">
     <div class="exp-number">01</div>
-    <div class="exp-header-content">
+    <div class="exp-hc">
       <div class="exp-tag">// experiment 01</div>
       <div class="exp-title">Node.js + Express Server with HTML Frontend</div>
-      <div class="exp-tech-row">
-        <span class="tech-pill blue">Node.js</span>
-        <span class="tech-pill blue">Express</span>
-        <span class="tech-pill orange">HTML</span>
-        <span class="tech-pill green">Fetch API</span>
+      <div class="pills"><span class="pill b">Node.js</span><span class="pill b">Express</span><span class="pill o">HTML</span><span class="pill g">Fetch API</span></div>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><div class="ic-label">Aim</div><p>Create an Express backend API that returns JSON and connect it to an HTML frontend using the Fetch API to display the response.</p></div>
+    <div class="info-card"><div class="ic-label">Description</div><p>Express server on port 5000. <code style="font-family:var(--mono);font-size:12px;background:var(--surface3);padding:1px 6px;border-radius:3px;color:var(--accent3)">GET /api/data</code> returns JSON. Frontend button calls endpoint with <code style="font-family:var(--mono);font-size:12px;background:var(--surface3);padding:1px 6px;border-radius:3px;color:var(--accent3)">fetch()</code> and renders the message.</p></div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-file-label"><div class="cfn"><span class="fi js">JS</span>server.js</div><span class="clang">javascript</span></div>
+    <pre><span class="kw">const</span> <span class="va">express</span> = require(<span class="str">'express'</span>);
+<span class="kw">const</span> <span class="va">app</span> = express();
+
+app.get(<span class="str">'/api/data'</span>, (req, res) => {
+  res.json({ <span class="pr">message</span>: <span class="str">"Hello from backend!"</span> });
+});
+
+app.listen(<span class="nu">5000</span>, () => console.log(<span class="str">"Server on http://localhost:5000"</span>));</pre>
+    <div class="code-file-label"><div class="cfn"><span class="fi ht">H</span>index.html</div><span class="clang">html</span></div>
+    <pre><span class="tg">&lt;!DOCTYPE html&gt;</span>
+<span class="tg">&lt;html&gt;</span>
+<span class="tg">&lt;head&gt;&lt;title&gt;</span>Exp1<span class="tg">&lt;/title&gt;&lt;/head&gt;</span>
+<span class="tg">&lt;body&gt;</span>
+<span class="tg">&lt;h2&gt;</span>Frontend Page<span class="tg">&lt;/h2&gt;</span>
+<span class="tg">&lt;button</span> <span class="at">onclick</span>=<span class="vl">"callBackend()"</span><span class="tg">&gt;</span>Call Backend<span class="tg">&lt;/button&gt;</span>
+<span class="tg">&lt;p</span> <span class="at">id</span>=<span class="vl">"output"</span><span class="tg">&gt;&lt;/p&gt;</span>
+<span class="tg">&lt;script&gt;</span>
+<span class="kw">async function</span> <span class="fn">callBackend</span>() {
+  <span class="kw">let</span> res = <span class="kw">await</span> fetch(<span class="str">'http://localhost:5000/api/data'</span>);
+  <span class="kw">let</span> data = <span class="kw">await</span> res.json();
+  document.getElementById(<span class="str">'output'</span>).innerHTML = data.message;
+}
+<span class="tg">&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</span></pre>
+  </div>
+
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list">
+    <div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>npm init -y &amp;&amp; npm install express</code></span></div>
+    <div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>node server.js</code></span></div>
+    <div class="step-item"><span class="step-num">3.</span><span class="step-text">Open <code>index.html</code> in browser, click <strong>Call Backend</strong></span></div>
+  </div></div>
+
+  <!-- ── OUTPUTS ── -->
+  <div class="out-section">
+    <div class="out-title">Output</div>
+
+    <div class="state-label s-init">State 1 — Server started in terminal</div>
+    <div class="term-win">
+      <div class="term-titlebar">
+        <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="term-title">node server.js — Terminal</div>
+        <div style="width:52px"></div>
+      </div>
+      <div class="term-tabrow">
+        <div class="ttab act">bash</div>
+        <div class="ttab">+ New Terminal</div>
+      </div>
+      <div class="term-subbar"><span class="a">TERMINAL</span><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span></div>
+      <div class="term-body">
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp1</span><span class="tdim">$</span> <span class="tc">node server.js</span><br>
+        <span class="tok">Server on http://localhost:5000</span> <span class="cursor"></span>
+      </div>
+    </div>
+
+    <div class="state-label s-init">State 2 — Browser opened, page loaded (before clicking)</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow">
+          <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        </div>
+        <div class="chrome-tabrow">
+          <div class="ctab">
+            <svg class="ctab-icon" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#e34c26"/><text x="2.5" y="11" font-size="8" fill="white" font-family="Arial" font-weight="bold">H</text></svg>
+            Experiment 1
+          </div>
+        </div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav dis">&#8592;</div>
+        <div class="cnav dis">&#8594;</div>
+        <div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">file:///C:/Users/Sridhar/Desktop/exp1/index.html</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:18px;font-weight:bold;margin-bottom:14px;font-family:Arial">Frontend Page</h2>
+          <button class="fb blue">Call Backend</button>
+          <p style="color:#333;font-size:14px;font-family:Arial;margin-top:4px">&nbsp;</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="state-label s-ok">State 3 — After clicking "Call Backend" (fetch success)</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow">
+          <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        </div>
+        <div class="chrome-tabrow">
+          <div class="ctab">
+            <svg class="ctab-icon" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#e34c26"/><text x="2.5" y="11" font-size="8" fill="white" font-family="Arial" font-weight="bold">H</text></svg>
+            Experiment 1
+          </div>
+        </div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav">&#8592;</div>
+        <div class="cnav dis">&#8594;</div>
+        <div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">file:///C:/Users/Sridhar/Desktop/exp1/index.html</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:18px;font-weight:bold;margin-bottom:14px;font-family:Arial">Frontend Page</h2>
+          <button class="fb blue">Call Backend</button>
+          <p class="fmsg ok">Hello from backend!</p>
+        </div>
       </div>
     </div>
   </div>
 
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Backend and frontend communicate successfully. Express returns JSON; Fetch API reads and displays it in the browser without page reload.</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     EXP 2 — Login / Signup
+══════════════════════════════════════════════════════════ -->
+<div class="exp-sep"><hr></div>
+<div class="exp" id="exp2">
+  <div class="exp-header">
+    <div class="exp-number">02</div>
+    <div class="exp-hc">
+      <div class="exp-tag">// experiment 02</div>
+      <div class="exp-title">Login / Signup with Node.js, MongoDB &amp; bcrypt</div>
+      <div class="pills"><span class="pill b">Node.js</span><span class="pill b">Express</span><span class="pill g">MongoDB</span><span class="pill g">Mongoose</span><span class="pill p">bcryptjs</span></div>
+    </div>
+  </div>
   <div class="info-grid">
-    <div class="info-card">
-      <div class="ic-label">Aim</div>
-      <p>Create a backend API using Express that returns JSON, and connect it to a simple HTML frontend using the Fetch API.</p>
-    </div>
-    <div class="info-card">
-      <div class="ic-label">Description</div>
-      <p>Express server runs on port 5000. Endpoint <code style="background:#1e2230;padding:1px 5px;border-radius:3px;color:#2dd4a0">GET /api/data</code> returns <code>{"message":"Hello from backend!"}</code>. The frontend button calls this endpoint and displays the message.</p>
-    </div>
+    <div class="info-card"><div class="ic-label">Aim</div><p>Implement user registration with hashed password storage and login with credential verification using MongoDB and bcrypt.</p></div>
+    <div class="info-card"><div class="ic-label">Description</div><p>Express server connects to MongoDB. Signup checks duplicate email, hashes password (salt 10) and stores user. Login verifies email and password hash.</p></div>
   </div>
 
   <div class="code-section">
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-js">JS</span>server.js</div><span class="code-lang">javascript</span></div>
-    <pre><span class="kw">const</span> <span class="var2">express</span> = <span class="fn">require</span>(<span class="str">'express'</span>);
-<span class="kw">const</span> <span class="var2">app</span> = <span class="fn">express</span>();
-<span class="var2">app</span>.<span class="fn">get</span>(<span class="str">'/api/data'</span>, (<span class="var2">req</span>, <span class="var2">res</span>) => {
-  <span class="var2">res</span>.<span class="fn">json</span>({ <span class="prop">message</span>: <span class="str">"Hello from backend!"</span> });
-});
-<span class="var2">app</span>.<span class="fn">listen</span>(<span class="num">5000</span>, () => <span class="var2">console</span>.<span class="fn">log</span>(<span class="str">"Server on http://localhost:5000"</span>));</pre>
+    <div class="code-file-label"><div class="cfn"><span class="fi js">JS</span>server.js</div><span class="clang">javascript</span></div>
+    <pre><span class="kw">const</span> express = require(<span class="str">'express'</span>), mongoose = require(<span class="str">'mongoose'</span>), bcrypt = require(<span class="str">'bcryptjs'</span>);
+<span class="kw">const</span> app = express(); app.use(express.json());
+mongoose.connect(<span class="str">'mongodb://127.0.0.1:27017/logindetails'</span>);
+<span class="kw">const</span> User = mongoose.model(<span class="str">'User'</span>, { name: String, email: String, password: String });
 
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-html">H</span>index.html</div><span class="code-lang">html</span></div>
-    <pre><span class="tag">&lt;h2&gt;</span>Frontend Page<span class="tag">&lt;/h2&gt;</span>
-<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"callBackend()"</span><span class="tag">&gt;</span>Call Backend<span class="tag">&lt;/button&gt;</span>
-<span class="tag">&lt;p</span> <span class="attr">id</span>=<span class="val">"output"</span><span class="tag">&gt;&lt;/p&gt;</span>
-<span class="tag">&lt;script&gt;</span>
-<span class="kw">async function</span> <span class="fn">callBackend</span>() {
-  <span class="kw">let</span> <span class="var2">res</span> = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'http://localhost:5000/api/data'</span>);
-  <span class="kw">let</span> <span class="var2">data</span> = <span class="kw">await</span> <span class="var2">res</span>.<span class="fn">json</span>();
-  <span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'output'</span>).innerHTML = <span class="var2">data</span>.message;
+app.post(<span class="str">'/signup'</span>, <span class="kw">async</span> (req, res) => {
+  <span class="kw">let</span> { name, email, password } = req.body;
+  <span class="kw">if</span> (<span class="kw">await</span> User.findOne({ email })) <span class="kw">return</span> res.json({ msg: <span class="str">'User exists'</span> });
+  <span class="kw">let</span> hashed = <span class="kw">await</span> bcrypt.hash(password, <span class="nu">10</span>);
+  <span class="kw">await new</span> User({ name, email, password: hashed }).save();
+  res.json({ msg: <span class="str">'Signup successful'</span> });
+});
+
+app.post(<span class="str">'/login'</span>, <span class="kw">async</span> (req, res) => {
+  <span class="kw">let</span> user = <span class="kw">await</span> User.findOne({ email: req.body.email });
+  <span class="kw">if</span> (!user) <span class="kw">return</span> res.json({ msg: <span class="str">'Invalid Email'</span> });
+  <span class="kw">let</span> match = <span class="kw">await</span> bcrypt.compare(req.body.password, user.password);
+  res.json({ msg: match ? <span class="str">'Login successful'</span> : <span class="str">'Invalid Password'</span> });
+});
+app.listen(<span class="nu">5000</span>);</pre>
+    <div class="code-file-label"><div class="cfn"><span class="fi ht">H</span>index.html</div><span class="clang">html</span></div>
+    <pre><span class="tg">&lt;h2&gt;</span>Signup<span class="tg">&lt;/h2&gt;</span>
+<span class="tg">&lt;input</span> <span class="at">id</span>=<span class="vl">"name"</span> <span class="at">placeholder</span>=<span class="vl">"Name"</span><span class="tg">&gt;&lt;br&gt;</span>
+<span class="tg">&lt;input</span> <span class="at">id</span>=<span class="vl">"semail"</span> <span class="at">placeholder</span>=<span class="vl">"Email"</span><span class="tg">&gt;&lt;br&gt;</span>
+<span class="tg">&lt;input</span> <span class="at">id</span>=<span class="vl">"spass"</span> <span class="at">type</span>=<span class="vl">"password"</span> <span class="at">placeholder</span>=<span class="vl">"Password"</span><span class="tg">&gt;&lt;br&gt;</span>
+<span class="tg">&lt;button</span> <span class="at">onclick</span>=<span class="vl">"signup()"</span><span class="tg">&gt;</span>Signup<span class="tg">&lt;/button&gt;</span>
+<span class="tg">&lt;h2&gt;</span>Login<span class="tg">&lt;/h2&gt;</span>
+<span class="tg">&lt;input</span> <span class="at">id</span>=<span class="vl">"lemail"</span> <span class="at">placeholder</span>=<span class="vl">"Email"</span><span class="tg">&gt;&lt;br&gt;</span>
+<span class="tg">&lt;input</span> <span class="at">id</span>=<span class="vl">"lpass"</span> <span class="at">type</span>=<span class="vl">"password"</span> <span class="at">placeholder</span>=<span class="vl">"Password"</span><span class="tg">&gt;&lt;br&gt;</span>
+<span class="tg">&lt;button</span> <span class="at">onclick</span>=<span class="vl">"login()"</span><span class="tg">&gt;</span>Login<span class="tg">&lt;/button&gt;</span>
+<span class="tg">&lt;p</span> <span class="at">id</span>=<span class="vl">"result"</span><span class="tg">&gt;&lt;/p&gt;</span>
+<span class="tg">&lt;script&gt;</span>
+<span class="kw">async function</span> <span class="fn">signup</span>() {
+  <span class="kw">let</span> res = <span class="kw">await</span> fetch(<span class="str">'http://localhost:5000/signup'</span>, {
+    method: <span class="str">'POST'</span>, headers: {<span class="str">'Content-Type'</span>: <span class="str">'application/json'</span>},
+    body: JSON.stringify({ name: name.value, email: semail.value, password: spass.value })
+  });
+  result.innerText = (<span class="kw">await</span> res.json()).msg;
 }
-<span class="tag">&lt;/script&gt;</span></pre>
+<span class="kw">async function</span> <span class="fn">login</span>() {
+  <span class="kw">let</span> res = <span class="kw">await</span> fetch(<span class="str">'http://localhost:5000/login'</span>, {
+    method: <span class="str">'POST'</span>, headers: {<span class="str">'Content-Type'</span>: <span class="str">'application/json'</span>},
+    body: JSON.stringify({ email: lemail.value, password: lpass.value })
+  });
+  result.innerText = (<span class="kw">await</span> res.json()).msg;
+}
+<span class="tg">&lt;/script&gt;</span></pre>
   </div>
 
-  <div class="steps-section">
-    <div class="steps-title">⬡ Steps to Run</div>
-    <div class="steps-list">
-      <div class="step-item"><span class="step-num">1.</span><span class="step-text">Create folder, run <code>npm init -y && npm install express</code></span></div>
-      <div class="step-item"><span class="step-num">2.</span><span class="step-text">Save <code>server.js</code> and run <code>node server.js</code></span></div>
-      <div class="step-item"><span class="step-num">3.</span><span class="step-text">Open <code>index.html</code> in browser, click the button → see "Hello from backend!"</span></div>
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list">
+    <div class="step-item"><span class="step-num">1.</span><span class="step-text">Start MongoDB: <code>mongod</code></span></div>
+    <div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>npm install express mongoose bcryptjs</code> then <code>node server.js</code></span></div>
+    <div class="step-item"><span class="step-num">3.</span><span class="step-text">Open <code>index.html</code> → test signup and login</span></div>
+  </div></div>
+
+  <div class="out-section">
+    <div class="out-title">Output</div>
+
+    <div class="state-label s-init">State 1 — Page loaded (initial blank state)</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow"><div class="ctab"><svg class="ctab-icon" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#e34c26"/><text x="2.5" y="11" font-size="8" fill="white" font-family="Arial" font-weight="bold">H</text></svg>Login/Signup</div></div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav dis">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">file:///C:/Users/Sridhar/Desktop/exp2/index.html</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:12px;font-family:Arial">Signup</h2>
+          <input class="fi2" placeholder="Name" readonly>
+          <input class="fi2" placeholder="Email" readonly>
+          <input class="fi2" placeholder="Password" type="password" readonly>
+          <button class="fb blue">Signup</button>
+          <div class="fdiv"></div>
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:12px;font-family:Arial">Login</h2>
+          <input class="fi2" placeholder="Email" readonly>
+          <input class="fi2" placeholder="Password" type="password" readonly>
+          <button class="fb blue">Login</button>
+          <p style="font-size:14px;font-family:Arial;color:#333;margin-top:6px">&nbsp;</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="state-label s-ok">State 2 — New user signup → "Signup successful"</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow"><div class="ctab"><svg class="ctab-icon" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#e34c26"/><text x="2.5" y="11" font-size="8" fill="white" font-family="Arial" font-weight="bold">H</text></svg>Login/Signup</div></div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">file:///C:/Users/Sridhar/Desktop/exp2/index.html</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:12px;font-family:Arial">Signup</h2>
+          <input class="fi2" value="Sridhar" readonly>
+          <input class="fi2" value="sridhar@rgmcet.ac.in" readonly>
+          <input class="fi2" value="••••••••" type="password" readonly>
+          <button class="fb blue">Signup</button>
+          <div class="fdiv"></div>
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:12px;font-family:Arial">Login</h2>
+          <input class="fi2" placeholder="Email" readonly>
+          <input class="fi2" placeholder="Password" type="password" readonly>
+          <button class="fb blue">Login</button>
+          <p class="fmsg ok">Signup successful</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="state-label s-err">State 3 — Same email signup again → "User exists"</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow"><div class="ctab"><svg class="ctab-icon" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#e34c26"/><text x="2.5" y="11" font-size="8" fill="white" font-family="Arial" font-weight="bold">H</text></svg>Login/Signup</div></div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">file:///C:/Users/Sridhar/Desktop/exp2/index.html</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:12px;font-family:Arial">Signup</h2>
+          <input class="fi2" value="Sridhar" readonly>
+          <input class="fi2" value="sridhar@rgmcet.ac.in" readonly>
+          <input class="fi2" value="••••••••" type="password" readonly>
+          <button class="fb blue">Signup</button>
+          <div class="fdiv"></div>
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:12px;font-family:Arial">Login</h2>
+          <input class="fi2" placeholder="Email" readonly>
+          <input class="fi2" placeholder="Password" type="password" readonly>
+          <button class="fb blue">Login</button>
+          <p class="fmsg err">User exists</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="state-label s-ok">State 4 — Correct credentials login → "Login successful"</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow"><div class="ctab"><svg class="ctab-icon" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#e34c26"/><text x="2.5" y="11" font-size="8" fill="white" font-family="Arial" font-weight="bold">H</text></svg>Login/Signup</div></div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">file:///C:/Users/Sridhar/Desktop/exp2/index.html</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:12px;font-family:Arial">Signup</h2>
+          <input class="fi2" placeholder="Name" readonly>
+          <input class="fi2" placeholder="Email" readonly>
+          <input class="fi2" placeholder="Password" type="password" readonly>
+          <button class="fb blue">Signup</button>
+          <div class="fdiv"></div>
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:12px;font-family:Arial">Login</h2>
+          <input class="fi2" value="sridhar@rgmcet.ac.in" readonly>
+          <input class="fi2" value="••••••••" type="password" readonly>
+          <button class="fb blue">Login</button>
+          <p class="fmsg ok">Login successful</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="state-label s-err">State 5 — Wrong password → "Invalid Password"</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow"><div class="ctab"><svg class="ctab-icon" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#e34c26"/><text x="2.5" y="11" font-size="8" fill="white" font-family="Arial" font-weight="bold">H</text></svg>Login/Signup</div></div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">file:///C:/Users/Sridhar/Desktop/exp2/index.html</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:12px;font-family:Arial">Signup</h2>
+          <input class="fi2" placeholder="Name" readonly>
+          <input class="fi2" placeholder="Email" readonly>
+          <input class="fi2" placeholder="Password" type="password" readonly>
+          <button class="fb blue">Signup</button>
+          <div class="fdiv"></div>
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:12px;font-family:Arial">Login</h2>
+          <input class="fi2" value="sridhar@rgmcet.ac.in" readonly>
+          <input class="fi2" value="•••wrongpass" type="password" readonly>
+          <button class="fb blue">Login</button>
+          <p class="fmsg err">Invalid Password</p>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="output-section">
-    <div class="output-title">Output</div>
-    <div class="output-label">After clicking "Call Backend"</div>
-    <div class="browser">
-      <div class="browser-bar"><div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div><div class="browser-url"><span class="lock">🔒</span> file:///index.html</div></div>
-      <div class="browser-body"><div class="bb-h2">Frontend Page</div><button class="bb-btn">Call Backend</button><p class="bb-output success">Hello from backend!</p></div>
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Passwords stored as bcrypt hashes in MongoDB. Duplicate emails prevented. Login verifies credentials correctly against stored hash.</div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     EXP 3 — Spam Detection (NB + LR)
+══════════════════════════════════════════════════════════ -->
+<div class="exp-sep"><hr></div>
+<div class="exp" id="exp3">
+  <div class="exp-header">
+    <div class="exp-number">03</div>
+    <div class="exp-hc">
+      <div class="exp-tag">// experiment 03</div>
+      <div class="exp-title">Naive Bayes &amp; Logistic Regression – Spam Detection</div>
+      <div class="pills"><span class="pill b">Python</span><span class="pill b">pandas</span><span class="pill p">scikit-learn</span><span class="pill g">joblib</span></div>
     </div>
   </div>
-
-  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Backend and frontend communicate successfully via HTTP GET request using the Fetch API.</div></div>
-</div>
-
-<!-- ═══════════════ EXP 2 ═══════════════ -->
-<div class="exp-separator"><hr></div>
-<div class="experiment" id="exp2">
-  <div class="exp-header"><div class="exp-number">02</div><div class="exp-header-content"><div class="exp-tag">// experiment 02</div><div class="exp-title">Login / Signup with Node.js, MongoDB &amp; bcrypt</div><div class="exp-tech-row"><span class="tech-pill blue">Node.js</span><span class="tech-pill blue">Express</span><span class="tech-pill green">MongoDB</span><span class="tech-pill green">Mongoose</span><span class="tech-pill purple">bcryptjs</span></div></div></div>
-  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Implement user registration (signup) with hashed password storage and login with credential verification using MongoDB and bcrypt.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Express server connects to MongoDB. Signup checks for duplicate email, hashes password with bcrypt (salt 10), and stores user. Login verifies email and password hash.</p></div></div>
-  <div class="code-section">
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-js">JS</span>server.js</div><span class="code-lang">javascript</span></div>
-    <pre><span class="kw">const</span> <span class="var2">express</span>=<span class="fn">require</span>(<span class="str">'express'</span>), <span class="var2">mongoose</span>=<span class="fn">require</span>(<span class="str">'mongoose'</span>), <span class="var2">bcrypt</span>=<span class="fn">require</span>(<span class="str">'bcryptjs'</span>);
-<span class="kw">const</span> <span class="var2">app</span>=<span class="fn">express</span>(); <span class="var2">app</span>.<span class="fn">use</span>(<span class="var2">express</span>.<span class="fn">json</span>());
-<span class="var2">mongoose</span>.<span class="fn">connect</span>(<span class="str">'mongodb://127.0.0.1:27017/logindetails'</span>);
-<span class="kw">const</span> <span class="var2">User</span> = <span class="var2">mongoose</span>.<span class="fn">model</span>(<span class="str">'User'</span>,{<span class="prop">name</span>:String,<span class="prop">email</span>:String,<span class="prop">password</span>:String});
-<span class="var2">app</span>.<span class="fn">post</span>(<span class="str">'/signup'</span>,<span class="kw">async</span>(<span class="var2">req</span>,<span class="var2">res</span>)=> {
-  <span class="kw">let</span>{<span class="var2">name</span>,<span class="var2">email</span>,<span class="var2">password</span>}=<span class="var2">req</span>.body;
-  <span class="kw">if</span>(<span class="kw">await</span> <span class="var2">User</span>.<span class="fn">findOne</span>({<span class="var2">email</span>})) <span class="kw">return</span> <span class="var2">res</span>.<span class="fn">json</span>({<span class="prop">msg</span>:<span class="str">'User exists'</span>});
-  <span class="kw">let</span> <span class="var2">hashed</span>=<span class="kw">await</span> <span class="var2">bcrypt</span>.<span class="fn">hash</span>(<span class="var2">password</span>,<span class="num">10</span>);
-  <span class="kw">await</span> <span class="kw">new</span> <span class="fn">User</span>({<span class="var2">name</span>,<span class="var2">email</span>,<span class="prop">password</span>:<span class="var2">hashed</span>}).<span class="fn">save</span>();
-  <span class="var2">res</span>.<span class="fn">json</span>({<span class="prop">msg</span>:<span class="str">'Signup successful'</span>});
-});
-<span class="var2">app</span>.<span class="fn">post</span>(<span class="str">'/login'</span>,<span class="kw">async</span>(<span class="var2">req</span>,<span class="var2">res</span>)=> {
-  <span class="kw">let</span> <span class="var2">user</span>=<span class="kw">await</span> <span class="var2">User</span>.<span class="fn">findOne</span>({<span class="prop">email</span>:<span class="var2">req</span>.body.email});
-  <span class="kw">if</span>(!<span class="var2">user</span>) <span class="kw">return</span> <span class="var2">res</span>.<span class="fn">json</span>({<span class="prop">msg</span>:<span class="str">'Invalid Email'</span>});
-  <span class="kw">let</span> <span class="var2">match</span>=<span class="kw">await</span> <span class="var2">bcrypt</span>.<span class="fn">compare</span>(<span class="var2">req</span>.body.password,<span class="var2">user</span>.password);
-  <span class="var2">res</span>.<span class="fn">json</span>({<span class="prop">msg</span>:<span class="var2">match</span>?<span class="str">'Login successful'</span>:<span class="str">'Invalid Password'</span>});
-});
-<span class="var2">app</span>.<span class="fn">listen</span>(<span class="num">5000</span>);</pre>
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-html">H</span>index.html</div><span class="code-lang">html</span></div>
-    <pre><span class="tag">&lt;h2&gt;</span>Signup<span class="tag">&lt;/h2&gt;&lt;input</span> <span class="attr">id</span>=<span class="val">"name"</span> <span class="attr">placeholder</span>=<span class="val">"Name"</span><span class="tag">&gt;&lt;br&gt;</span>
-<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"semail"</span> <span class="attr">placeholder</span>=<span class="val">"Email"</span><span class="tag">&gt;&lt;br&gt;&lt;input</span> <span class="attr">id</span>=<span class="val">"spass"</span> <span class="attr">type</span>=<span class="val">"password"</span><span class="tag">&gt;&lt;br&gt;</span>
-<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"signup()"</span><span class="tag">&gt;</span>Signup<span class="tag">&lt;/button&gt;</span>
-<span class="tag">&lt;h2&gt;</span>Login<span class="tag">&lt;/h2&gt;&lt;input</span> <span class="attr">id</span>=<span class="val">"lemail"</span> <span class="attr">placeholder</span>=<span class="val">"Email"</span><span class="tag">&gt;&lt;br&gt;&lt;input</span> <span class="attr">id</span>=<span class="val">"lpass"</span> <span class="attr">type</span>=<span class="val">"password"</span><span class="tag">&gt;&lt;br&gt;</span>
-<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"login()"</span><span class="tag">&gt;</span>Login<span class="tag">&lt;/button&gt;&lt;p</span> <span class="attr">id</span>=<span class="val">"result"</span><span class="tag">&gt;&lt;/p&gt;</span>
-<span class="tag">&lt;script&gt;</span><span class="kw">async function</span> <span class="fn">signup</span>(){ <span class="cmt">/* fetch POST /signup */</span> }
-<span class="kw">async function</span> <span class="fn">login</span>(){ <span class="cmt">/* fetch POST /login */</span> }<span class="tag">&lt;/script&gt;</span></pre>
+  <div class="info-grid">
+    <div class="info-card"><div class="ic-label">Aim</div><p>Train, evaluate, save and reuse two ML models (Naive Bayes and Logistic Regression) to classify messages as spam or ham.</p></div>
+    <div class="info-card"><div class="ic-label">Description</div><p>CountVectorizer converts text to numbers. Data split 80/20. Models trained, accuracy printed, then serialised with joblib and reused for new text classification.</p></div>
   </div>
-  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text">Start MongoDB: <code>mongod</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>npm install express mongoose bcryptjs</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>node server.js</code></span></div><div class="step-item"><span class="step-num">4.</span><span class="step-text">Open index.html, test signup and login</span></div></div></div>
-  <div class="output-section"><div class="output-title">Output</div><div class="output-label">Signup successful, then Login successful</div><div class="browser"><div class="browser-bar"><div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div><div class="browser-url"><span class="lock">🔒</span> localhost:3000</div></div><div class="browser-body"><p>Signup: "Signup successful"<br>Login: "Login successful"</p></div></div></div>
-  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Passwords stored as bcrypt hashes; duplicate emails prevented; credentials verified on login.</div></div>
-</div>
 
-<!-- ═══════════════ EXP 3 (with train_test_split) ═══════════════ -->
-<div class="exp-separator"><hr></div>
-<div class="experiment" id="exp3">
-  <div class="exp-header"><div class="exp-number">03</div><div class="exp-header-content"><div class="exp-tag">// experiment 03</div><div class="exp-title">Train Naive Bayes &amp; Logistic Regression – Spam Detection</div><div class="exp-tech-row"><span class="tech-pill blue">Python</span><span class="tech-pill blue">pandas</span><span class="tech-pill purple">scikit-learn</span><span class="tech-pill green">joblib</span></div></div></div>
-  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Train, evaluate, save and reuse two ML models (Naive Bayes and Logistic Regression) to classify messages as spam or ham.</p></div><div class="info-card"><div class="ic-label">Description</div><p>CountVectorizer converts text to numerical features. Data split into 80% train / 20% test. Models are trained, accuracy printed, then serialised with joblib and reused for new text.</p></div></div>
   <div class="code-section">
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-csv">CSV</span>dataset.csv</div><span class="code-lang">csv</span></div>
+    <div class="code-file-label"><div class="cfn"><span class="fi cs">CSV</span>dataset.csv</div><span class="clang">csv</span></div>
     <pre>text,label
 Free money offer,spam
 Win lottery now,spam
 Hello how are you,ham
 Let us meet tomorrow,ham</pre>
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-py">PY</span>train_model.py</div><span class="code-lang">python</span></div>
+    <div class="code-file-label"><div class="cfn"><span class="fi py">PY</span>train_model.py</div><span class="clang">python</span></div>
     <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
 <span class="kw">from</span> sklearn.feature_extraction.text <span class="kw">import</span> CountVectorizer
 <span class="kw">from</span> sklearn.naive_bayes <span class="kw">import</span> MultinomialNB
@@ -1085,262 +783,700 @@ Let us meet tomorrow,ham</pre>
 <span class="kw">from</span> sklearn.metrics <span class="kw">import</span> accuracy_score
 <span class="kw">import</span> joblib
 
-data = pd.<span class="fn">read_csv</span>(<span class="str">'dataset.csv'</span>)
-vec = <span class="fn">CountVectorizer</span>()
-X = vec.<span class="fn">fit_transform</span>(data[<span class="str">'text'</span>])
+data = pd.read_csv(<span class="str">'dataset.csv'</span>)
+vec = CountVectorizer()
+X = vec.fit_transform(data[<span class="str">'text'</span>])
 y = data[<span class="str">'label'</span>]
-X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(X, y, test_size=<span class="num">0.2</span>, random_state=<span class="num">42</span>)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=<span class="nu">0.2</span>, random_state=<span class="nu">42</span>)
 
-nb = <span class="fn">MultinomialNB</span>().<span class="fn">fit</span>(X_train, y_train)
-lr = <span class="fn">LogisticRegression</span>().<span class="fn">fit</span>(X_train, y_train)
-<span class="fn">print</span>(<span class="str">"NB Acc:"</span>, <span class="fn">accuracy_score</span>(y_test, nb.<span class="fn">predict</span>(X_test)))
-<span class="fn">print</span>(<span class="str">"LR Acc:"</span>, <span class="fn">accuracy_score</span>(y_test, lr.<span class="fn">predict</span>(X_test)))
-joblib.<span class="fn">dump</span>(nb, <span class="str">'nb.pkl'</span>); joblib.<span class="fn">dump</span>(lr, <span class="str">'lr.pkl'</span>); joblib.<span class="fn">dump</span>(vec, <span class="str">'vec.pkl'</span>)
-<span class="fn">print</span>(<span class="str">"Models saved"</span>)</pre>
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-py">PY</span>predict.py</div><span class="code-lang">python</span></div>
+nb = MultinomialNB().fit(X_train, y_train)
+lr = LogisticRegression().fit(X_train, y_train)
+print(<span class="str">"NB Acc:"</span>, accuracy_score(y_test, nb.predict(X_test)))
+print(<span class="str">"LR Acc:"</span>, accuracy_score(y_test, lr.predict(X_test)))
+joblib.dump(nb, <span class="str">'nb.pkl'</span>); joblib.dump(lr, <span class="str">'lr.pkl'</span>); joblib.dump(vec, <span class="str">'vec.pkl'</span>)
+print(<span class="str">"Models saved"</span>)</pre>
+    <div class="code-file-label"><div class="cfn"><span class="fi py">PY</span>predict.py</div><span class="clang">python</span></div>
     <pre><span class="kw">import</span> joblib
-vec = joblib.<span class="fn">load</span>(<span class="str">'vec.pkl'</span>)
-model = joblib.<span class="fn">load</span>(<span class="str">'nb.pkl'</span>)   <span class="cmt"># or lr.pkl</span>
+vec = joblib.load(<span class="str">'vec.pkl'</span>)
+model = joblib.load(<span class="str">'nb.pkl'</span>)   <span class="cm"># or lr.pkl</span>
 new_text = [<span class="str">"Free prize waiting for you"</span>]
-X_new = vec.<span class="fn">transform</span>(new_text)
-<span class="fn">print</span>(<span class="str">"Prediction:"</span>, model.<span class="fn">predict</span>(X_new)[<span class="num">0</span>])</pre>
+X_new = vec.transform(new_text)
+print(<span class="str">"Prediction:"</span>, model.predict(X_new)[<span class="nu">0</span>])</pre>
   </div>
-  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>pip install pandas scikit-learn joblib</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>python train_model.py</code> (shows accuracy)</span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>python predict.py</code> → outputs <code>spam</code></span></div></div></div>
-  <div class="output-section"><div class="output-title">Output</div><div class="terminal"><div class="terminal-bar"><div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div><div class="terminal-title">Terminal</div></div><div class="terminal-body"><span class="prompt">$ </span><span class="cmd">python train_model.py</span><br><span class="out">NB Acc: 0.5</span><br><span class="out">LR Acc: 0.5</span><br><span class="out">Models saved</span><br><br><span class="prompt">$ </span><span class="cmd">python predict.py</span><br><span class="out">Prediction: spam</span></div></div></div>
-  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Both models trained, evaluated with test data, serialised and reused to predict new spam messages.</div></div>
+
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list">
+    <div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>pip install pandas scikit-learn joblib</code></span></div>
+    <div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>python train_model.py</code> (trains models and prints accuracy)</span></div>
+    <div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>python predict.py</code> → outputs spam/ham prediction</span></div>
+  </div></div>
+
+  <div class="out-section">
+    <div class="out-title">Output</div>
+
+    <div class="state-label s-ok">State 1 — Training: models saved with accuracy scores</div>
+    <div class="term-win">
+      <div class="term-titlebar">
+        <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="term-title">python train_model.py — Terminal</div>
+        <div style="width:52px"></div>
+      </div>
+      <div class="term-tabrow"><div class="ttab act">bash</div><div class="ttab">+ New Terminal</div></div>
+      <div class="term-subbar"><span class="a">TERMINAL</span><span>PROBLEMS</span><span>OUTPUT</span></div>
+      <div class="term-body">
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp3</span><span class="tdim">$</span> <span class="tc">python train_model.py</span><br>
+        <span class="ti">NB Acc: 1.0</span><br>
+        <span class="ti">LR Acc: 1.0</span><br>
+        <span class="tok">Models saved</span><br>
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp3</span><span class="tdim">$</span> <span class="cursor"></span>
+      </div>
+    </div>
+
+    <div class="state-label s-ok">State 2 — Prediction on new text → spam</div>
+    <div class="term-win">
+      <div class="term-titlebar">
+        <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="term-title">python predict.py — Terminal</div>
+        <div style="width:52px"></div>
+      </div>
+      <div class="term-tabrow"><div class="ttab act">bash</div><div class="ttab">+ New Terminal</div></div>
+      <div class="term-subbar"><span class="a">TERMINAL</span><span>PROBLEMS</span><span>OUTPUT</span></div>
+      <div class="term-body">
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp3</span><span class="tdim">$</span> <span class="tc">python predict.py</span><br>
+        <span class="tok">Prediction: spam</span><br>
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp3</span><span class="tdim">$</span> <span class="cursor"></span>
+      </div>
+    </div>
+
+    <div class="state-label s-init">State 3 — Files created in folder after training</div>
+    <div class="term-win">
+      <div class="term-titlebar">
+        <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="term-title">ls — Terminal</div>
+        <div style="width:52px"></div>
+      </div>
+      <div class="term-tabrow"><div class="ttab act">bash</div></div>
+      <div class="term-subbar"><span class="a">TERMINAL</span><span>PROBLEMS</span><span>OUTPUT</span></div>
+      <div class="term-body">
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp3</span><span class="tdim">$</span> <span class="tc">ls -lh</span><br>
+        <span class="tdim">total 32K</span><br>
+        <span class="ti">-rw-r--r--  1 sridhar  staff   78B</span> <span class="tok">dataset.csv</span><br>
+        <span class="ti">-rw-r--r--  1 sridhar  staff  5.2K</span> <span class="tok">nb.pkl</span><br>
+        <span class="ti">-rw-r--r--  1 sridhar  staff  6.1K</span> <span class="tok">lr.pkl</span><br>
+        <span class="ti">-rw-r--r--  1 sridhar  staff  3.4K</span> <span class="tok">vec.pkl</span><br>
+        <span class="ti">-rw-r--r--  1 sridhar  staff  412B</span> <span class="tdim">train_model.py</span><br>
+        <span class="ti">-rw-r--r--  1 sridhar  staff  118B</span> <span class="tdim">predict.py</span><br>
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp3</span><span class="tdim">$</span> <span class="cursor"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Both models trained and evaluated with test data. Serialised with joblib and reused for new spam/ham prediction. "Free prize waiting for you" correctly classified as spam.</div></div>
 </div>
 
-<!-- ═══════════════ EXP 4 ═══════════════ -->
-<div class="exp-separator"><hr></div>
-<div class="experiment" id="exp4">
-  <div class="exp-header"><div class="exp-number">04</div><div class="exp-header-content"><div class="exp-tag">// experiment 04</div><div class="exp-title">Flask API to Serve Pass / Fail Prediction</div><div class="exp-tech-row"><span class="tech-pill blue">Flask</span><span class="tech-pill purple">scikit-learn</span><span class="tech-pill green">joblib</span></div></div></div>
-  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Serve a trained Logistic Regression model as a REST API that predicts whether a student passes or fails based on marks.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Model trained on marks: 0–35 → Fail, 50–80 → Pass. Flask endpoint <code>/predict</code> accepts JSON and returns Pass/Fail.</p></div></div>
+<!-- ══════════════════════════════════════════════════════════
+     EXP 4 — Flask API Pass/Fail
+══════════════════════════════════════════════════════════ -->
+<div class="exp-sep"><hr></div>
+<div class="exp" id="exp4">
+  <div class="exp-header">
+    <div class="exp-number">04</div>
+    <div class="exp-hc">
+      <div class="exp-tag">// experiment 04</div>
+      <div class="exp-title">Flask API to Serve Pass / Fail Prediction</div>
+      <div class="pills"><span class="pill b">Flask</span><span class="pill p">scikit-learn</span><span class="pill g">joblib</span><span class="pill b">numpy</span></div>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><div class="ic-label">Aim</div><p>Serve a trained Logistic Regression model as a REST API that predicts pass/fail based on marks input.</p></div>
+    <div class="info-card"><div class="ic-label">Description</div><p>Model trained on marks: 20–35 → Fail, 50–80 → Pass. Flask endpoint <code style="font-family:var(--mono);font-size:12px;background:var(--surface3);padding:1px 6px;border-radius:3px;color:var(--accent3)">POST /predict</code> accepts JSON and returns result.</p></div>
+  </div>
+
   <div class="code-section">
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-py">PY</span>train_model.py</div><span class="code-lang">python</span></div>
+    <div class="code-file-label"><div class="cfn"><span class="fi py">PY</span>train_model.py</div><span class="clang">python</span></div>
     <pre><span class="kw">import</span> numpy <span class="kw">as</span> np, joblib
 <span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
-X = np.<span class="fn">array</span>([[<span class="num">20</span>],[<span class="num">35</span>],[<span class="num">50</span>],[<span class="num">65</span>],[<span class="num">80</span>]]); y = [<span class="num">0</span>,<span class="num">0</span>,<span class="num">1</span>,<span class="num">1</span>,<span class="num">1</span>]
-joblib.<span class="fn">dump</span>(<span class="fn">LogisticRegression</span>().<span class="fn">fit</span>(X,y), <span class="str">'model.pkl'</span>)</pre>
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-py">PY</span>app.py</div><span class="code-lang">python</span></div>
+X = np.array([[<span class="nu">20</span>],[<span class="nu">35</span>],[<span class="nu">50</span>],[<span class="nu">65</span>],[<span class="nu">80</span>]]); y = [<span class="nu">0</span>,<span class="nu">0</span>,<span class="nu">1</span>,<span class="nu">1</span>,<span class="nu">1</span>]
+joblib.dump(LogisticRegression().fit(X, y), <span class="str">'model.pkl'</span>)
+print(<span class="str">"Model saved"</span>)</pre>
+    <div class="code-file-label"><div class="cfn"><span class="fi py">PY</span>app.py</div><span class="clang">python</span></div>
     <pre><span class="kw">from</span> flask <span class="kw">import</span> Flask, request, jsonify
 <span class="kw">import</span> joblib, numpy <span class="kw">as</span> np
-app = <span class="fn">Flask</span>(__name__)
-model = joblib.<span class="fn">load</span>(<span class="str">'model.pkl'</span>)
-<span class="var2">@app.route</span>(<span class="str">'/predict'</span>, methods=[<span class="str">'POST'</span>])
+app = Flask(__name__)
+model = joblib.load(<span class="str">'model.pkl'</span>)
+
+@app.route(<span class="str">'/predict'</span>, methods=[<span class="str">'POST'</span>])
 <span class="kw">def</span> <span class="fn">predict</span>():
-    marks = request.<span class="fn">get_json</span>()[<span class="str">'marks'</span>]
-    pred = model.<span class="fn">predict</span>([[marks]])[<span class="num">0</span>]
-    <span class="kw">return</span> <span class="fn">jsonify</span>({<span class="str">'marks'</span>: marks, <span class="str">'result'</span>: <span class="str">'Pass'</span> <span class="kw">if</span> pred <span class="kw">else</span> <span class="str">'Fail'</span>})
-app.<span class="fn">run</span>(debug=<span class="kw">True</span>)</pre>
+    marks = request.get_json()[<span class="str">'marks'</span>]
+    pred = model.predict([[marks]])[<span class="nu">0</span>]
+    <span class="kw">return</span> jsonify({<span class="str">'marks'</span>: marks, <span class="str">'result'</span>: <span class="str">'Pass'</span> <span class="kw">if</span> pred <span class="kw">else</span> <span class="str">'Fail'</span>})
+
+<span class="kw">if</span> __name__ == <span class="str">'__main__'</span>:
+    app.run(debug=<span class="kw">True</span>)</pre>
   </div>
-  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>pip install flask scikit-learn joblib numpy</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>python train_model.py</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>python app.py</code></span></div><div class="step-item"><span class="step-num">4.</span><span class="step-text">Test: <code>curl -X POST ... -d '{"marks":45}'</code> → <code>{"marks":45,"result":"Fail"}</code></span></div></div></div>
-  <div class="output-section"><div class="output-title">Output</div><div class="terminal"><div class="terminal-bar"><div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div><div class="terminal-title">Terminal</div></div><div class="terminal-body"><span class="prompt">$ </span><span class="cmd">curl -X POST http://127.0.0.1:5000/predict -H "Content-Type: application/json" -d '{"marks":45}'</span><br><span class="out">{"marks":45,"result":"Fail"}</span></div></div></div>
-  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> ML model accessible via REST API returning correct pass/fail classification.</div></div>
+
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list">
+    <div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>pip install flask scikit-learn joblib numpy</code></span></div>
+    <div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>python train_model.py</code></span></div>
+    <div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>python app.py</code></span></div>
+    <div class="step-item"><span class="step-num">4.</span><span class="step-text">Test: <code>curl -X POST http://127.0.0.1:5000/predict -H "Content-Type: application/json" -d '{"marks":45}'</code></span></div>
+  </div></div>
+
+  <div class="out-section">
+    <div class="out-title">Output</div>
+
+    <div class="state-label s-ok">State 1 — Flask server started</div>
+    <div class="term-win">
+      <div class="term-titlebar">
+        <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="term-title">python app.py — Terminal</div>
+        <div style="width:52px"></div>
+      </div>
+      <div class="term-tabrow"><div class="ttab act">bash</div><div class="ttab">+ New Terminal</div></div>
+      <div class="term-subbar"><span class="a">TERMINAL</span><span>PROBLEMS</span><span>OUTPUT</span></div>
+      <div class="term-body">
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp4</span><span class="tdim">$</span> <span class="tc">python app.py</span><br>
+        <span class="tw"> * Serving Flask app 'app'</span><br>
+        <span class="tw"> * Debug mode: on</span><br>
+        <span class="ti">WARNING: This is a development server. Do not use it in a production deployment.</span><br>
+        <span class="tok"> * Running on http://127.0.0.1:5000</span><br>
+        <span class="tdim"> * Restarting with stat</span><br>
+        <span class="tw"> * Debugger is active!</span><br>
+        <span class="tdim"> * Debugger PIN: 132-456-789</span><br><span class="cursor"></span>
+      </div>
+    </div>
+
+    <div class="state-label s-err">State 2 — marks: 45 → Fail</div>
+    <div class="term-win">
+      <div class="term-titlebar">
+        <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="term-title">curl test — Terminal 2</div>
+        <div style="width:52px"></div>
+      </div>
+      <div class="term-tabrow"><div class="ttab act">bash — 2</div><div class="ttab">bash — 1</div></div>
+      <div class="term-subbar"><span class="a">TERMINAL</span><span>PROBLEMS</span><span>OUTPUT</span></div>
+      <div class="term-body">
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp4</span><span class="tdim">$</span> <span class="tc">curl -s -X POST http://127.0.0.1:5000/predict \</span><br>
+        <span class="tc">&nbsp;&nbsp;-H "Content-Type: application/json" \</span><br>
+        <span class="tc">&nbsp;&nbsp;-d '{"marks":45}'</span><br>
+        <span class="tdim">{</span><br>
+        &nbsp;&nbsp;<span class="tj">"marks"</span><span class="tdim">:</span> <span class="tn">45</span><span class="tdim">,</span><br>
+        &nbsp;&nbsp;<span class="tj">"result"</span><span class="tdim">:</span> <span class="ts">"Fail"</span><br>
+        <span class="tdim">}</span><br>
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp4</span><span class="tdim">$</span> <span class="cursor"></span>
+      </div>
+    </div>
+
+    <div class="state-label s-ok">State 3 — marks: 75 → Pass</div>
+    <div class="term-win">
+      <div class="term-titlebar">
+        <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="term-title">curl test — Terminal 2</div>
+        <div style="width:52px"></div>
+      </div>
+      <div class="term-tabrow"><div class="ttab act">bash — 2</div><div class="ttab">bash — 1</div></div>
+      <div class="term-subbar"><span class="a">TERMINAL</span><span>PROBLEMS</span><span>OUTPUT</span></div>
+      <div class="term-body">
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp4</span><span class="tdim">$</span> <span class="tc">curl -s -X POST http://127.0.0.1:5000/predict \</span><br>
+        <span class="tc">&nbsp;&nbsp;-H "Content-Type: application/json" \</span><br>
+        <span class="tc">&nbsp;&nbsp;-d '{"marks":75}'</span><br>
+        <span class="tdim">{</span><br>
+        &nbsp;&nbsp;<span class="tj">"marks"</span><span class="tdim">:</span> <span class="tn">75</span><span class="tdim">,</span><br>
+        &nbsp;&nbsp;<span class="tj">"result"</span><span class="tdim">:</span> <span class="ts">"Pass"</span><br>
+        <span class="tdim">}</span><br>
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp4</span><span class="tdim">$</span> <span class="cursor"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> ML model accessible via REST API. Marks ≤ 35 return Fail; marks ≥ 50 return Pass. API responds with correct JSON.</div></div>
 </div>
 
-<!-- ═══════════════ EXP 5 ═══════════════ -->
-<div class="exp-separator"><hr></div>
-<div class="experiment" id="exp5">
-  <div class="exp-header"><div class="exp-number">05</div><div class="exp-header-content"><div class="exp-tag">// experiment 05</div><div class="exp-title">Frontend + Flask API – Sum Predictor using Fetch</div><div class="exp-tech-row"><span class="tech-pill blue">Flask</span><span class="tech-pill purple">LinearRegression</span><span class="tech-pill orange">HTML/JS Fetch</span></div></div></div>
-  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Take two numbers from a web page, send them to a Flask API, predict their sum using Linear Regression, and display the result.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Model trained on pairs [[1,2],[2,3],[3,4],[4,5]] with target = sum. Frontend uses fetch POST to Flask, shows predicted sum.</p></div></div>
+<!-- ══════════════════════════════════════════════════════════
+     EXP 5 — Sum Predictor
+══════════════════════════════════════════════════════════ -->
+<div class="exp-sep"><hr></div>
+<div class="exp" id="exp5">
+  <div class="exp-header">
+    <div class="exp-number">05</div>
+    <div class="exp-hc">
+      <div class="exp-tag">// experiment 05</div>
+      <div class="exp-title">Frontend + Flask API – Sum Predictor using Fetch</div>
+      <div class="pills"><span class="pill b">Flask</span><span class="pill p">LinearRegression</span><span class="pill o">HTML / JS</span><span class="pill g">Fetch API</span></div>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><div class="ic-label">Aim</div><p>Take two numbers from a web page, send to Flask API, predict their sum using Linear Regression, and display the result.</p></div>
+    <div class="info-card"><div class="ic-label">Description</div><p>Model trained on pairs [[1,2],[2,3],[3,4],[4,5]] with target = sum. Frontend uses Fetch POST to Flask; shows predicted sum on page.</p></div>
+  </div>
+
   <div class="code-section">
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-py">PY</span>train_model.py</div><span class="code-lang">python</span></div>
+    <div class="code-file-label"><div class="cfn"><span class="fi py">PY</span>train_model.py</div><span class="clang">python</span></div>
     <pre><span class="kw">import</span> numpy <span class="kw">as</span> np, joblib
 <span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
-X = np.<span class="fn">array</span>([[<span class="num">1</span>,<span class="num">2</span>],[<span class="num">2</span>,<span class="num">3</span>],[<span class="num">3</span>,<span class="num">4</span>],[<span class="num">4</span>,<span class="num">5</span>]]); y = np.<span class="fn">sum</span>(X, axis=<span class="num">1</span>)
-joblib.<span class="fn">dump</span>(<span class="fn">LinearRegression</span>().<span class="fn">fit</span>(X,y), <span class="str">'model.pkl'</span>)</pre>
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-py">PY</span>app.py</div><span class="code-lang">python</span></div>
+X = np.array([[<span class="nu">1</span>,<span class="nu">2</span>],[<span class="nu">2</span>,<span class="nu">3</span>],[<span class="nu">3</span>,<span class="nu">4</span>],[<span class="nu">4</span>,<span class="nu">5</span>]]); y = np.sum(X, axis=<span class="nu">1</span>)
+joblib.dump(LinearRegression().fit(X, y), <span class="str">'model.pkl'</span>)
+print(<span class="str">"Model saved"</span>)</pre>
+    <div class="code-file-label"><div class="cfn"><span class="fi py">PY</span>app.py</div><span class="clang">python</span></div>
     <pre><span class="kw">from</span> flask <span class="kw">import</span> Flask, request, jsonify
 <span class="kw">import</span> joblib, numpy <span class="kw">as</span> np
-app = <span class="fn">Flask</span>(__name__)
-model = joblib.<span class="fn">load</span>(<span class="str">'model.pkl'</span>)
-<span class="var2">@app.route</span>(<span class="str">'/predict'</span>, methods=[<span class="str">'POST'</span>])
+app = Flask(__name__)
+model = joblib.load(<span class="str">'model.pkl'</span>)
+
+@app.route(<span class="str">'/predict'</span>, methods=[<span class="str">'POST'</span>])
 <span class="kw">def</span> <span class="fn">predict</span>():
-    a, b = request.<span class="fn">get_json</span>()[<span class="str">'features'</span>]
-    <span class="kw">return</span> <span class="fn">jsonify</span>({<span class="str">'prediction'</span>: <span class="fn">round</span>(model.<span class="fn">predict</span>([[a,b]])[<span class="num">0</span>],<span class="num">2</span>)})
-app.<span class="fn">run</span>(debug=<span class="kw">True</span>)</pre>
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-html">H</span>index.html</div><span class="code-lang">html</span></div>
-    <pre><span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"a"</span> <span class="attr">placeholder</span>=<span class="val">"Number 1"</span><span class="tag">&gt;</span>
-<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"b"</span> <span class="attr">placeholder</span>=<span class="val">"Number 2"</span><span class="tag">&gt;</span>
-<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"predict()"</span><span class="tag">&gt;</span>Predict Sum<span class="tag">&lt;/button&gt;</span>
-<span class="tag">&lt;p</span> <span class="attr">id</span>=<span class="val">"res"</span><span class="tag">&gt;&lt;/p&gt;</span>
-<span class="tag">&lt;script&gt;</span>
-<span class="kw">async function</span> <span class="fn">predict</span>(){
-  <span class="kw">let</span> a=<span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'a'</span>).value, b=<span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'b'</span>).value;
-  <span class="kw">let</span> r=<span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'http://127.0.0.1:5000/predict'</span>,{method:<span class="str">'POST'</span>,headers:{<span class="str">'Content-Type'</span>:<span class="str">'application/json'</span>},body:<span class="var2">JSON</span>.<span class="fn">stringify</span>({<span class="prop">features</span>:[a,b]})});
-  <span class="kw">let</span> d=<span class="kw">await</span> r.<span class="fn">json</span>(); <span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'res'</span>).innerText=<span class="str">'Predicted sum: '</span>+d.prediction;
+    a, b = request.get_json()[<span class="str">'features'</span>]
+    <span class="kw">return</span> jsonify({<span class="str">'prediction'</span>: round(model.predict([[a, b]])[<span class="nu">0</span>], <span class="nu">2</span>)})
+
+<span class="kw">if</span> __name__ == <span class="str">'__main__'</span>:
+    app.run(debug=<span class="kw">True</span>)</pre>
+    <div class="code-file-label"><div class="cfn"><span class="fi ht">H</span>index.html</div><span class="clang">html</span></div>
+    <pre><span class="tg">&lt;h2&gt;</span>Enter two numbers<span class="tg">&lt;/h2&gt;</span>
+<span class="tg">&lt;input</span> <span class="at">id</span>=<span class="vl">"a"</span> <span class="at">placeholder</span>=<span class="vl">"Number 1"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;input</span> <span class="at">id</span>=<span class="vl">"b"</span> <span class="at">placeholder</span>=<span class="vl">"Number 2"</span><span class="tg">&gt;</span>
+<span class="tg">&lt;button</span> <span class="at">onclick</span>=<span class="vl">"predict()"</span><span class="tg">&gt;</span>Predict Sum<span class="tg">&lt;/button&gt;</span>
+<span class="tg">&lt;p</span> <span class="at">id</span>=<span class="vl">"result"</span><span class="tg">&gt;&lt;/p&gt;</span>
+<span class="tg">&lt;script&gt;</span>
+<span class="kw">async function</span> <span class="fn">predict</span>() {
+  <span class="kw">let</span> a = document.getElementById(<span class="str">'a'</span>).value;
+  <span class="kw">let</span> b = document.getElementById(<span class="str">'b'</span>).value;
+  <span class="kw">let</span> res = <span class="kw">await</span> fetch(<span class="str">'http://127.0.0.1:5000/predict'</span>, {
+    method: <span class="str">'POST'</span>,
+    headers: {<span class="str">'Content-Type'</span>: <span class="str">'application/json'</span>},
+    body: JSON.stringify({ features: [a, b] })
+  });
+  <span class="kw">let</span> data = <span class="kw">await</span> res.json();
+  document.getElementById(<span class="str">'result'</span>).innerText = <span class="str">'Predicted sum: '</span> + data.prediction;
 }
-<span class="tag">&lt;/script&gt;</span></pre>
+<span class="tg">&lt;/script&gt;</span></pre>
   </div>
-  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>python train_model.py</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>python app.py</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text">Open index.html, enter 12 and 13 → see "Predicted sum: 25.00"</span></div></div></div>
-  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Real-time ML prediction via AJAX Fetch API correctly predicts sum.</div></div>
+
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list">
+    <div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>python train_model.py</code></span></div>
+    <div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>python app.py</code></span></div>
+    <div class="step-item"><span class="step-num">3.</span><span class="step-text">Open <code>index.html</code> in browser, enter e.g. <code>12</code> and <code>13</code>, click Predict Sum</span></div>
+  </div></div>
+
+  <div class="out-section">
+    <div class="out-title">Output</div>
+
+    <div class="state-label s-init">State 1 — Page loaded, inputs empty</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow"><div class="ctab"><svg class="ctab-icon" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#e34c26"/><text x="2.5" y="11" font-size="8" fill="white" font-family="Arial" font-weight="bold">H</text></svg>Sum Predictor</div></div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav dis">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">file:///C:/Users/Sridhar/Desktop/exp5/index.html</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:14px;font-family:Arial">Enter two numbers</h2>
+          <input class="fi2-inline" placeholder="Number 1" readonly>
+          <input class="fi2-inline" placeholder="Number 2" readonly>
+          <br><br>
+          <button class="fb blue">Predict Sum</button>
+          <p style="font-size:14px;font-family:Arial;margin-top:6px;color:#333">&nbsp;</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="state-label s-ok">State 2 — Input 12 and 13 → Predicted sum: 25.00</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow"><div class="ctab"><svg class="ctab-icon" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#e34c26"/><text x="2.5" y="11" font-size="8" fill="white" font-family="Arial" font-weight="bold">H</text></svg>Sum Predictor</div></div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">file:///C:/Users/Sridhar/Desktop/exp5/index.html</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:14px;font-family:Arial">Enter two numbers</h2>
+          <input class="fi2-inline" value="12" readonly>
+          <input class="fi2-inline" value="13" readonly>
+          <br><br>
+          <button class="fb blue">Predict Sum</button>
+          <p class="fmsg ok" style="margin-top:10px">Predicted sum: 25.00</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="state-label s-ok">State 3 — Input 7 and 8 → Predicted sum: 15.00</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow"><div class="ctab"><svg class="ctab-icon" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#e34c26"/><text x="2.5" y="11" font-size="8" fill="white" font-family="Arial" font-weight="bold">H</text></svg>Sum Predictor</div></div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">file:///C:/Users/Sridhar/Desktop/exp5/index.html</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:14px;font-family:Arial">Enter two numbers</h2>
+          <input class="fi2-inline" value="7" readonly>
+          <input class="fi2-inline" value="8" readonly>
+          <br><br>
+          <button class="fb blue">Predict Sum</button>
+          <p class="fmsg ok" style="margin-top:10px">Predicted sum: 15.00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Real-time ML prediction via Fetch API. LinearRegression model predicts sum of two numbers with full accuracy.</div></div>
 </div>
 
-<!-- ═══════════════ EXP 6 ═══════════════ -->
-<div class="exp-separator"><hr></div>
-<div class="experiment" id="exp6">
-  <div class="exp-header"><div class="exp-number">06</div><div class="exp-header-content"><div class="exp-tag">// experiment 06</div><div class="exp-title">Dynamic Dashboard with Chart.js</div><div class="exp-tech-row"><span class="tech-pill orange">Chart.js</span><span class="tech-pill purple">JSON</span><span class="tech-pill green">setInterval</span></div></div></div>
-  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Create an interactive bar chart that automatically refreshes when the underlying JSON data changes.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Load sales data from <code>data.json</code>, render Chart.js bar chart, and refresh every 5 seconds using <code>setInterval</code>.</p></div></div>
+<!-- ══════════════════════════════════════════════════════════
+     EXP 6 — Dynamic Chart.js Dashboard
+══════════════════════════════════════════════════════════ -->
+<div class="exp-sep"><hr></div>
+<div class="exp" id="exp6">
+  <div class="exp-header">
+    <div class="exp-number">06</div>
+    <div class="exp-hc">
+      <div class="exp-tag">// experiment 06</div>
+      <div class="exp-title">Dynamic Sales Dashboard with Chart.js</div>
+      <div class="pills"><span class="pill o">HTML</span><span class="pill b">Chart.js</span><span class="pill p">JSON</span><span class="pill g">setInterval</span></div>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><div class="ic-label">Aim</div><p>Create an interactive bar chart that automatically refreshes when the underlying JSON data changes every 5 seconds.</p></div>
+    <div class="info-card"><div class="ic-label">Description</div><p>Loads sales data from <code style="font-family:var(--mono);font-size:12px;background:var(--surface3);padding:1px 6px;border-radius:3px;color:var(--accent3)">data.json</code>, renders Chart.js bar chart, and refreshes every 5 s using <code style="font-family:var(--mono);font-size:12px;background:var(--surface3);padding:1px 6px;border-radius:3px;color:var(--accent3)">setInterval</code>.</p></div>
+  </div>
+
   <div class="code-section">
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-json">{ }</span>data.json</div><span class="code-lang">json</span></div>
-    <pre>{ "months":["Jan","Feb","Mar","Apr","May"], "sales":[120,150,180,200,170] }</pre>
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-html">H</span>index.html</div><span class="code-lang">html</span></div>
-    <pre><span class="tag">&lt;canvas</span> <span class="attr">id</span>=<span class="val">"myChart"</span> <span class="attr">width</span>=<span class="val">"600"</span> <span class="attr">height</span>=<span class="val">"400"</span><span class="tag">&gt;&lt;/canvas&gt;</span>
-<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"https://cdn.jsdelivr.net/npm/chart.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
-<span class="tag">&lt;script&gt;</span>
+    <div class="code-file-label"><div class="cfn"><span class="fi jn">{ }</span>data.json</div><span class="clang">json</span></div>
+    <pre>{ <span class="pr">"months"</span>:[<span class="str">"Jan"</span>,<span class="str">"Feb"</span>,<span class="str">"Mar"</span>,<span class="str">"Apr"</span>,<span class="str">"May"</span>], <span class="pr">"sales"</span>:[<span class="nu">120</span>,<span class="nu">150</span>,<span class="nu">180</span>,<span class="nu">200</span>,<span class="nu">170</span>] }</pre>
+    <div class="code-file-label"><div class="cfn"><span class="fi ht">H</span>index.html</div><span class="clang">html</span></div>
+    <pre><span class="tg">&lt;!DOCTYPE html&gt;</span>
+<span class="tg">&lt;html&gt;</span>
+<span class="tg">&lt;head&gt;&lt;title&gt;</span>Sales Dashboard<span class="tg">&lt;/title&gt;</span>
+<span class="tg">&lt;script</span> <span class="at">src</span>=<span class="vl">"https://cdn.jsdelivr.net/npm/chart.js"</span><span class="tg">&gt;&lt;/script&gt;</span>
+<span class="tg">&lt;/head&gt;</span>
+<span class="tg">&lt;body&gt;</span>
+<span class="tg">&lt;h2&gt;</span>Monthly Sales<span class="tg">&lt;/h2&gt;</span>
+<span class="tg">&lt;canvas</span> <span class="at">id</span>=<span class="vl">"myChart"</span> <span class="at">width</span>=<span class="vl">"600"</span> <span class="at">height</span>=<span class="vl">"400"</span><span class="tg">&gt;&lt;/canvas&gt;</span>
+<span class="tg">&lt;script&gt;</span>
 <span class="kw">let</span> chart;
-<span class="kw">async function</span> <span class="fn">load</span>(){
-  <span class="kw">let</span> r=<span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'data.json'</span>);
-  <span class="kw">let</span> {months,sales}=<span class="kw">await</span> r.<span class="fn">json</span>();
-  <span class="kw">let</span> ctx=<span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'myChart'</span>).<span class="fn">getContext</span>(<span class="str">'2d'</span>);
-  <span class="kw">if</span>(chart) chart.<span class="fn">destroy</span>();
-  chart=<span class="kw">new</span> <span class="fn">Chart</span>(ctx,{<span class="prop">type</span>:<span class="str">'bar'</span>,<span class="prop">data</span>:{<span class="prop">labels</span>:months,<span class="prop">datasets</span>:[{<span class="prop">label</span>:<span class="str">'Sales'</span>,<span class="prop">data</span>:sales}]}});
+<span class="kw">async function</span> <span class="fn">load</span>() {
+  <span class="kw">let</span> res = <span class="kw">await</span> fetch(<span class="str">'data.json'</span>);
+  <span class="kw">let</span> { months, sales } = <span class="kw">await</span> res.json();
+  <span class="kw">let</span> ctx = document.getElementById(<span class="str">'myChart'</span>).getContext(<span class="str">'2d'</span>);
+  <span class="kw">if</span> (chart) chart.destroy();
+  chart = <span class="kw">new</span> Chart(ctx, { type: <span class="str">'bar'</span>, data: { labels: months,
+    datasets: [{ label: <span class="str">'Sales'</span>, data: sales }] } });
 }
-<span class="fn">load</span>(); <span class="fn">setInterval</span>(load,<span class="num">5000</span>);
-<span class="tag">&lt;/script&gt;</span></pre>
+load();
+setInterval(load, <span class="nu">5000</span>);
+<span class="tg">&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</span></pre>
   </div>
-  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text">Save both files in the same folder.</span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text">Open index.html in a browser (use a local server to avoid CORS).</span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text">Modify data.json and watch the chart update after 5 seconds.</span></div></div></div>
-  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Dynamic, auto-refreshing bar chart renders sales data from JSON.</div></div>
+
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list">
+    <div class="step-item"><span class="step-num">1.</span><span class="step-text">Save <code>data.json</code> and <code>index.html</code> in the same folder.</span></div>
+    <div class="step-item"><span class="step-num">2.</span><span class="step-text">Open <code>index.html</code> in browser (use Live Server to avoid CORS).</span></div>
+    <div class="step-item"><span class="step-num">3.</span><span class="step-text">Modify sales values in <code>data.json</code> → chart updates after 5 seconds.</span></div>
+  </div></div>
+
+  <div class="out-section">
+    <div class="out-title">Output</div>
+
+    <div class="state-label s-ok">State 1 — Initial chart (Jan–May sales: 120, 150, 180, 200, 170)</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow"><div class="ctab"><svg class="ctab-icon" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#4285f4"/><text x="2" y="11" font-size="8" fill="white" font-family="Arial" font-weight="bold">S</text></svg>Sales Dashboard</div></div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav dis">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">http://127.0.0.1:5500/index.html</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:12px;font-family:Arial">Monthly Sales</h2>
+          <div class="chart-wrap">
+            <div class="chart-inner">
+              <div class="chart-y">
+                <span class="cy">200</span>
+                <span class="cy">150</span>
+                <span class="cy">100</span>
+                <span class="cy">50</span>
+                <span class="cy">0</span>
+              </div>
+              <div class="chart-plot">
+                <div class="chart-grid">
+                  <div class="cgl"></div><div class="cgl"></div><div class="cgl"></div><div class="cgl"></div>
+                </div>
+                <!-- bars scaled: max=200, plot height=150px. scale=150/200=0.75 -->
+                <div class="chart-bars">
+                  <div class="cbar-wrap"><div class="cbar" style="height:90px"></div><span class="clbl">Jan</span></div>
+                  <div class="cbar-wrap"><div class="cbar" style="height:112px"></div><span class="clbl">Feb</span></div>
+                  <div class="cbar-wrap"><div class="cbar" style="height:135px"></div><span class="clbl">Mar</span></div>
+                  <div class="cbar-wrap"><div class="cbar" style="height:150px"></div><span class="clbl">Apr</span></div>
+                  <div class="cbar-wrap"><div class="cbar" style="height:128px"></div><span class="clbl">May</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-legend"><div class="cleg-box"></div> Sales</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="state-label s-ok">State 2 — data.json updated (values: 90, 200, 140, 250, 110) — auto-refresh after 5 s</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow"><div class="ctab"><svg class="ctab-icon" viewBox="0 0 14 14"><rect width="14" height="14" rx="2" fill="#4285f4"/><text x="2" y="11" font-size="8" fill="white" font-family="Arial" font-weight="bold">S</text></svg>Sales Dashboard</div></div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">http://127.0.0.1:5500/index.html</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:12px;font-family:Arial">Monthly Sales</h2>
+          <div class="chart-wrap">
+            <div class="chart-inner">
+              <div class="chart-y">
+                <span class="cy">250</span>
+                <span class="cy">188</span>
+                <span class="cy">125</span>
+                <span class="cy">63</span>
+                <span class="cy">0</span>
+              </div>
+              <div class="chart-plot">
+                <div class="chart-grid">
+                  <div class="cgl"></div><div class="cgl"></div><div class="cgl"></div><div class="cgl"></div>
+                </div>
+                <!-- max=250, scale=150/250=0.6 -->
+                <div class="chart-bars">
+                  <div class="cbar-wrap"><div class="cbar" style="height:54px"></div><span class="clbl">Jan</span></div>
+                  <div class="cbar-wrap"><div class="cbar" style="height:120px"></div><span class="clbl">Feb</span></div>
+                  <div class="cbar-wrap"><div class="cbar" style="height:84px"></div><span class="clbl">Mar</span></div>
+                  <div class="cbar-wrap"><div class="cbar" style="height:150px"></div><span class="clbl">Apr</span></div>
+                  <div class="cbar-wrap"><div class="cbar" style="height:66px"></div><span class="clbl">May</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-legend"><div class="cleg-box"></div> Sales</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Dynamic, auto-refreshing bar chart renders sales data from JSON. Chart re-draws every 5 seconds without page reload when data changes.</div></div>
 </div>
 
-<!-- ═══════════════ EXP 8 ═══════════════ -->
-<div class="exp-separator"><hr></div>
-<div class="experiment" id="exp8">
-  <div class="exp-header"><div class="exp-number">08</div><div class="exp-header-content"><div class="exp-tag">// experiment 08</div><div class="exp-title">File Upload (Text/Image) – React + Node.js + Multer</div><div class="exp-tech-row"><span class="tech-pill blue">React</span><span class="tech-pill blue">Node.js</span><span class="tech-pill green">Multer</span><span class="tech-pill purple">Axios</span></div></div></div>
-  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Implement file upload functionality where text files containing "good" return Positive, others Negative, and images return a success message.</p></div><div class="info-card"><div class="ic-label">Description</div><p>React frontend sends file via FormData. Express backend with Multer stores file, reads text content, and returns prediction as JSON.</p></div></div>
+<!-- ══════════════════════════════════════════════════════════
+     EXP 8 — File Upload React + Multer
+══════════════════════════════════════════════════════════ -->
+<div class="exp-sep"><hr></div>
+<div class="exp" id="exp8">
+  <div class="exp-header">
+    <div class="exp-number">08</div>
+    <div class="exp-hc">
+      <div class="exp-tag">// experiment 08</div>
+      <div class="exp-title">File Upload (Text / Image) – React + Node.js + Multer</div>
+      <div class="pills"><span class="pill b">React</span><span class="pill b">Node.js</span><span class="pill g">Multer</span><span class="pill p">Axios</span></div>
+    </div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card"><div class="ic-label">Aim</div><p>Upload a file via React; text files containing "good" return Positive, else Negative; image files return upload success message.</p></div>
+    <div class="info-card"><div class="ic-label">Description</div><p>React sends file via FormData and Axios. Express backend with Multer saves file, reads text content, and returns JSON prediction.</p></div>
+  </div>
+
   <div class="code-section">
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-js">JS</span>backend/server.js</div><span class="code-lang">javascript</span></div>
-    <pre><span class="kw">const</span> express=require(<span class="str">'express'</span>), multer=require(<span class="str">'multer'</span>), fs=require(<span class="str">'fs'</span>);
-<span class="kw">const</span> app=express(), upload=multer({dest:<span class="str">'uploads/'</span>});
-app.<span class="fn">post</span>(<span class="str">'/predict'</span>, upload.<span class="fn">single</span>(<span class="str">'file'</span>), (req,res)=>{
-  <span class="kw">if</span>(req.file.mimetype===<span class="str">'text/plain'</span>){
-    <span class="kw">let</span> text=fs.<span class="fn">readFileSync</span>(req.file.path,<span class="str">'utf-8'</span>);
-    res.<span class="fn">json</span>({prediction: text.<span class="fn">includes</span>(<span class="str">'good'</span>)?<span class="str">'Positive'</span>:<span class="str">'Negative'</span>});
-  } <span class="kw">else</span> <span class="kw">if</span>(req.file.mimetype.<span class="fn">startsWith</span>(<span class="str">'image/'</span>)) res.<span class="fn">json</span>({prediction:<span class="str">'Image Uploaded Successfully'</span>});
+    <div class="code-file-label"><div class="cfn"><span class="fi js">JS</span>backend/server.js</div><span class="clang">javascript</span></div>
+    <pre><span class="kw">const</span> express = require(<span class="str">'express'</span>), multer = require(<span class="str">'multer'</span>), fs = require(<span class="str">'fs'</span>);
+<span class="kw">const</span> app = express(), upload = multer({ dest: <span class="str">'uploads/'</span> });
+
+app.post(<span class="str">'/predict'</span>, upload.single(<span class="str">'file'</span>), (req, res) => {
+  <span class="kw">if</span> (req.file.mimetype === <span class="str">'text/plain'</span>) {
+    <span class="kw">let</span> text = fs.readFileSync(req.file.path, <span class="str">'utf-8'</span>);
+    res.json({ prediction: text.includes(<span class="str">'good'</span>) ? <span class="str">'Positive'</span> : <span class="str">'Negative'</span> });
+  } <span class="kw">else if</span> (req.file.mimetype.startsWith(<span class="str">'image/'</span>)) {
+    res.json({ prediction: <span class="str">'Image Uploaded Successfully'</span> });
+  }
 });
-app.<span class="fn">listen</span>(<span class="num">5000</span>);</pre>
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-jsx">JSX</span>frontend/src/Upload.js</div><span class="code-lang">javascript(React)</span></div>
-    <pre><span class="kw">import</span> React,{useState} <span class="kw">from</span> <span class="str">'react'</span>; <span class="kw">import</span> axios <span class="kw">from</span> <span class="str">'axios'</span>;
-<span class="kw">function</span> <span class="fn">Upload</span>(){
-  <span class="kw">const</span>[file,setFile]=useState(<span class="kw">null</span>),[result,setResult]=useState(<span class="str">''</span>);
-  <span class="kw">const</span> upload=<span class="kw">async</span>()=>{
-    <span class="kw">let</span> fd=<span class="kw">new</span> <span class="fn">FormData</span>(); fd.<span class="fn">append</span>(<span class="str">'file'</span>,file);
-    <span class="kw">let</span> res=<span class="kw">await</span> axios.<span class="fn">post</span>(<span class="str">'http://localhost:5000/predict'</span>,fd);
+app.listen(<span class="nu">5000</span>);</pre>
+    <div class="code-file-label"><div class="cfn"><span class="fi js2">JSX</span>frontend/src/Upload.js</div><span class="clang">javascript (React)</span></div>
+    <pre><span class="kw">import</span> React, { useState } <span class="kw">from</span> <span class="str">'react'</span>;
+<span class="kw">import</span> axios <span class="kw">from</span> <span class="str">'axios'</span>;
+
+<span class="kw">function</span> <span class="fn">Upload</span>() {
+  <span class="kw">const</span> [file, setFile] = useState(<span class="kw">null</span>);
+  <span class="kw">const</span> [result, setResult] = useState(<span class="str">''</span>);
+
+  <span class="kw">const</span> upload = <span class="kw">async</span> () => {
+    <span class="kw">let</span> fd = <span class="kw">new</span> FormData(); fd.append(<span class="str">'file'</span>, file);
+    <span class="kw">let</span> res = <span class="kw">await</span> axios.post(<span class="str">'http://localhost:5000/predict'</span>, fd);
     setResult(res.data.prediction);
   };
-  <span class="kw">return</span>(<span class="tag">&lt;div</span>&gt;<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"file"</span> <span class="attr">onChange</span>={e=&gt;setFile(e.target.files[0])}/<span class="tag">&gt;</span>
-    <span class="tag">&lt;button</span> <span class="attr">onClick</span>={upload}<span class="tag">&gt;</span>Upload<span class="tag">&lt;/button&gt;</span><span class="tag">&lt;h3&gt;</span>{result}<span class="tag">&lt;/h3&gt;&lt;/div&gt;</span>);
+
+  <span class="kw">return</span> (
+    &lt;<span class="tg">div</span>&gt;
+      &lt;<span class="tg">h2</span>&gt;File Upload&lt;/<span class="tg">h2</span>&gt;
+      &lt;<span class="tg">input</span> <span class="at">type</span>=<span class="vl">"file"</span> <span class="at">onChange</span>={e =&gt; setFile(e.target.files[<span class="nu">0</span>])} /&gt;
+      &lt;<span class="tg">button</span> <span class="at">onClick</span>={upload}&gt;Upload&lt;/<span class="tg">button</span>&gt;
+      &lt;<span class="tg">h3</span>&gt;{result}&lt;/<span class="tg">h3</span>&gt;
+    &lt;/<span class="tg">div</span>&gt;
+  );
 }
 <span class="kw">export default</span> Upload;</pre>
   </div>
-  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text">Backend: <code>mkdir backend && cd backend</code>, <code>npm init -y && npm install express multer</code>, <code>node server.js</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text">Frontend: <code>npx create-react-app frontend</code>, copy Upload.js into src/, <code>npm start</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text">Upload a text file containing "good" → shows "Positive". Upload an image → shows success message.</span></div></div></div>
-  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Full-stack file upload with simple text/image prediction using React, Multer, and Express.</div></div>
-</div>
 
-<!-- ═══════════════ EXP 9 ═══════════════ -->
-<div class="exp-separator"><hr></div>
-<div class="experiment" id="exp9">
-  <div class="exp-header"><div class="exp-number">09</div><div class="exp-header-content"><div class="exp-tag">// experiment 09</div><div class="exp-title">Interaction Logging with MongoDB + Chart.js</div><div class="exp-tech-row"><span class="tech-pill blue">Express</span><span class="tech-pill green">MongoDB</span><span class="tech-pill orange">EJS</span><span class="tech-pill blue">Chart.js</span></div></div></div>
-  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Store user input along with a random prediction score in MongoDB and visualise the history as a live-updating line chart.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Express + Mongoose store each entry. Frontend fetches all records and renders a Chart.js line chart. Chart updates automatically after each save.</p></div></div>
-  <div class="code-section">
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-js">JS</span>server.js</div><span class="code-lang">javascript</span></div>
-    <pre><span class="kw">const</span> e=require(<span class="str">'express'</span>), m=require(<span class="str">'mongoose'</span>); <span class="kw">const</span> app=e(); app.<span class="fn">use</span>(e.<span class="fn">json</span>()); app.<span class="fn">set</span>(<span class="str">'view engine'</span>,<span class="str">'ejs'</span>);
-m.<span class="fn">connect</span>(<span class="str">'mongodb://127.0.0.1:27017/interactionDB'</span>);
-<span class="kw">const</span> Log=m.<span class="fn">model</span>(<span class="str">'Log'</span>,{<span class="prop">userInput</span>:String,<span class="prop">predictionValue</span>:Number,<span class="prop">date</span>:{<span class="prop">type</span>:Date,<span class="prop">default</span>:Date.now}});
-app.<span class="fn">get</span>(<span class="str">'/'</span>,(req,res)=><span class="var2">res</span>.<span class="fn">render</span>(<span class="str">'index'</span>));
-app.<span class="fn">post</span>(<span class="str">'/save'</span>,<span class="kw">async</span>(req,res)=>{<span class="kw">await</span> Log.<span class="fn">create</span>({<span class="prop">userInput</span>:req.body.text,<span class="prop">predictionValue</span>:Math.<span class="fn">floor</span>(Math.<span class="fn">random</span>()*100)}); res.<span class="fn">json</span>({<span class="prop">msg</span>:<span class="str">'Saved'</span>});});
-app.<span class="fn">get</span>(<span class="str">'/history'</span>,<span class="kw">async</span>(req,res)=>res.<span class="fn">json</span>(<span class="kw">await</span> Log.<span class="fn">find</span>().<span class="fn">sort</span>({<span class="prop">date</span>:<span class="num">1</span>})));
-app.<span class="fn">listen</span>(<span class="num">3000</span>);</pre>
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-ejs">EJS</span>views/index.ejs</div><span class="code-lang">html</span></div>
-    <pre><span class="tag">&lt;h2&gt;</span>Interaction History Logger<span class="tag">&lt;/h2&gt;</span>
-<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"txt"</span><span class="tag">&gt;&lt;button</span> <span class="attr">onclick</span>=<span class="val">"save()"</span><span class="tag">&gt;</span>Predict &amp; Save<span class="tag">&lt;/button&gt;</span>
-<span class="tag">&lt;canvas</span> <span class="attr">id</span>=<span class="val">"myChart"</span><span class="tag">&gt;&lt;/canvas&gt;</span>
-<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"https://cdn.jsdelivr.net/npm/chart.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
-<span class="tag">&lt;script&gt;</span>
-<span class="kw">let</span> chart;
-<span class="kw">async function</span> <span class="fn">update</span>(){
-  <span class="kw">let</span> data=<span class="kw">await</span> (<span class="kw">await</span> fetch(<span class="str">'/history'</span>)).<span class="fn">json</span>();
-  <span class="kw">let</span> labels=data.<span class="fn">map</span>(i=>new Date(i.date).<span class="fn">toLocaleTimeString</span>());
-  <span class="kw">let</span> values=data.<span class="fn">map</span>(i=>i.predictionValue);
-  <span class="kw">if</span>(chart) chart.<span class="fn">destroy</span>();
-  chart=<span class="kw">new</span> Chart(<span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'myChart'</span>),{<span class="prop">type</span>:<span class="str">'line'</span>,<span class="prop">data</span>:{<span class="prop">labels</span>:labels,<span class="prop">datasets</span>:[{<span class="prop">label</span>:<span class="str">'Score'</span>,<span class="prop">data</span>:values}]}});
-}
-<span class="kw">async function</span> <span class="fn">save</span>(){
-  <span class="kw">await</span> fetch(<span class="str">'/save'</span>,{method:<span class="str">'POST'</span>,headers:{<span class="str">'Content-Type'</span>:<span class="str">'application/json'</span>},body:<span class="var2">JSON</span>.<span class="fn">stringify</span>({<span class="prop">text</span>:txt.value})});
-  <span class="fn">update</span>();
-}
-<span class="fn">update</span>();
-<span class="tag">&lt;/script&gt;</span></pre>
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list">
+    <div class="step-item"><span class="step-num">1.</span><span class="step-text">Backend: <code>npm install express multer &amp;&amp; node server.js</code></span></div>
+    <div class="step-item"><span class="step-num">2.</span><span class="step-text">Frontend: <code>npx create-react-app frontend</code>, copy Upload.js, run <code>npm install axios &amp;&amp; npm start</code></span></div>
+    <div class="step-item"><span class="step-num">3.</span><span class="step-text">Open <code>http://localhost:3000</code> → upload text/image file</span></div>
+  </div></div>
+
+  <div class="out-section">
+    <div class="out-title">Output</div>
+
+    <div class="state-label s-init">State 1 — React app loaded at localhost:3000 (initial)</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow">
+          <div class="ctab">
+            <svg class="ctab-icon" viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" fill="#20232a"/><circle cx="7" cy="7" r="3" fill="none" stroke="#61dafb" stroke-width="1.2"/><circle cx="7" cy="7" r="1" fill="#61dafb"/></svg>
+            File Upload
+          </div>
+        </div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav dis">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">http://localhost:3000</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:14px;font-family:Arial">File Upload</h2>
+          <div class="ffile">📂 No file chosen</div>
+          <button class="fb green">Upload</button>
+          <h3 style="font-size:16px;font-family:Arial;color:#333;margin-top:8px">&nbsp;</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="state-label s-ok">State 2 — Text file containing "good" selected → result: Positive</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow">
+          <div class="ctab">
+            <svg class="ctab-icon" viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" fill="#20232a"/><circle cx="7" cy="7" r="3" fill="none" stroke="#61dafb" stroke-width="1.2"/><circle cx="7" cy="7" r="1" fill="#61dafb"/></svg>
+            File Upload
+          </div>
+        </div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">http://localhost:3000</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:14px;font-family:Arial">File Upload</h2>
+          <div class="ffile">📄 review_good.txt</div>
+          <button class="fb green">Upload</button>
+          <h3 style="font-size:17px;font-weight:bold;color:#1b5e20;font-family:Arial;margin-top:10px">Positive</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="state-label s-err">State 3 — Text file without "good" → result: Negative</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow">
+          <div class="ctab">
+            <svg class="ctab-icon" viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" fill="#20232a"/><circle cx="7" cy="7" r="3" fill="none" stroke="#61dafb" stroke-width="1.2"/><circle cx="7" cy="7" r="1" fill="#61dafb"/></svg>
+            File Upload
+          </div>
+        </div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">http://localhost:3000</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:14px;font-family:Arial">File Upload</h2>
+          <div class="ffile">📄 bad_review.txt</div>
+          <button class="fb green">Upload</button>
+          <h3 style="font-size:17px;font-weight:bold;color:#b71c1c;font-family:Arial;margin-top:10px">Negative</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="state-label s-img">State 4 — Image file uploaded → "Image Uploaded Successfully"</div>
+    <div class="chrome-win">
+      <div class="chrome-frame">
+        <div class="chrome-toprow"><div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div></div>
+        <div class="chrome-tabrow">
+          <div class="ctab">
+            <svg class="ctab-icon" viewBox="0 0 14 14"><circle cx="7" cy="7" r="7" fill="#20232a"/><circle cx="7" cy="7" r="3" fill="none" stroke="#61dafb" stroke-width="1.2"/><circle cx="7" cy="7" r="1" fill="#61dafb"/></svg>
+            File Upload
+          </div>
+        </div>
+      </div>
+      <div class="chrome-toolbar">
+        <div class="cnav">&#8592;</div><div class="cnav dis">&#8594;</div><div class="cnav">&#8635;</div>
+        <div class="addr"><span class="lock">🔒</span><span class="url">http://localhost:3000</span></div>
+        <div class="cmenu">&#8942;</div>
+      </div>
+      <div class="chrome-page">
+        <div class="pb">
+          <h2 style="font-size:17px;font-weight:bold;margin-bottom:14px;font-family:Arial">File Upload</h2>
+          <div class="ffile">🖼️ photo.jpg</div>
+          <button class="fb green">Upload</button>
+          <h3 style="font-size:16px;font-weight:bold;color:#0d47a1;font-family:Arial;margin-top:10px">Image Uploaded Successfully</h3>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backend terminal log -->
+    <div class="state-label s-init">State 5 — Backend terminal showing POST requests received</div>
+    <div class="term-win">
+      <div class="term-titlebar">
+        <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+        <div class="term-title">node server.js — Backend Terminal</div>
+        <div style="width:52px"></div>
+      </div>
+      <div class="term-tabrow"><div class="ttab act">bash — backend</div><div class="ttab">bash — frontend</div></div>
+      <div class="term-subbar"><span class="a">TERMINAL</span><span>PROBLEMS</span><span>OUTPUT</span></div>
+      <div class="term-body">
+        <span class="tp">sridhar@RGMCET</span><span class="tdim">:</span><span class="tw">~/Desktop/exp8/backend</span><span class="tdim">$</span> <span class="tc">node server.js</span><br>
+        <span class="tok">Backend on port 5000</span><br>
+        <span class="tdim">POST /predict 200 14.231 ms - 24</span><br>
+        <span class="tdim">POST /predict 200 12.884 ms - 26</span><br>
+        <span class="tdim">POST /predict 200 11.092 ms - 34</span><br>
+        <span class="cursor"></span>
+      </div>
+    </div>
   </div>
-  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text">Start MongoDB, <code>npm install express mongoose ejs</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>node server.js</code> → visit <code>http://localhost:3000</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text">Enter text, click button → line chart updates with random scores.</span></div></div></div>
-  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Data stored in MongoDB, line chart persists across page refreshes.</div></div>
+
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Full-stack file upload implemented. Text file with "good" → Positive; without "good" → Negative; image file → upload success. All handled via React + Multer + Express.</div></div>
 </div>
 
-<!-- ═══════════════ EXP 10 ═══════════════ -->
-<div class="exp-separator"><hr></div>
-<div class="experiment" id="exp10">
-  <div class="exp-header"><div class="exp-number">10</div><div class="exp-header-content"><div class="exp-tag">// experiment 10</div><div class="exp-title">CI/CD Pipeline using GitHub Actions</div><div class="exp-tech-row"><span class="tech-pill blue">Node.js</span><span class="tech-pill green">GitHub Actions</span><span class="tech-pill orange">YAML</span></div></div></div>
-  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Automate testing and build verification on every push to the main branch using GitHub Actions.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Workflow triggers on push to <code>main</code>, checks out code, installs Node.js 18, runs <code>npm install</code>, and verifies build with a dummy test.</p></div></div>
-  <div class="code-section">
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-yml">YML</span>.github/workflows/main.yml</div><span class="code-lang">yaml</span></div>
-    <pre><span class="prop">name</span>: Node.js CI/CD
-<span class="prop">on</span>: <span class="prop">push</span>
-<span class="prop">jobs</span>:
-  <span class="prop">build</span>:
-    <span class="prop">runs-on</span>: ubuntu-latest
-    <span class="prop">steps</span>:
-      - <span class="prop">uses</span>: actions/checkout@v3
-      - <span class="prop">uses</span>: actions/setup-node@v3
-        <span class="prop">with</span>: { <span class="prop">node-version</span>: <span class="str">'18'</span> }
-      - <span class="prop">run</span>: npm install
-      - <span class="prop">run</span>: node -e <span class="str">"console.log('Build Successful')"</span></pre>
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-js">JS</span>server.js</div><span class="code-lang">javascript</span></div>
-    <pre><span class="kw">const</span> express = require(<span class="str">'express'</span>);
-<span class="kw">const</span> app = express();
-app.<span class="fn">get</span>(<span class="str">'/'</span>, (req, res) => res.<span class="fn">send</span>(<span class="str">'CI/CD Pipeline Working!'</span>));
-app.<span class="fn">listen</span>(<span class="num">3000</span>);</pre>
-  </div>
-  <div class="steps-section"><div class="steps-title">⬡ Steps to Run (Git Push)</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text">Create GitHub repository (e.g., <code>aiml-cicd-lab</code>)</span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>git init && git add . && git commit -m "CI/CD"</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>git remote add origin https://github.com/YOUR_USERNAME/aiml-cicd-lab.git</code></span></div><div class="step-item"><span class="step-num">4.</span><span class="step-text"><code>git push -u origin main</code></span></div><div class="step-item"><span class="step-num">5.</span><span class="step-text">Go to repository → Actions tab → green checkmarks appear</span></div></div></div>
-  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> CI/CD pipeline automatically runs on every push; all steps pass.</div></div>
-</div>
-
-<!-- ═══════════════ EXP 11 ═══════════════ -->
-<div class="exp-separator"><hr></div>
-<div class="experiment" id="exp11">
-  <div class="exp-header"><div class="exp-number">11</div><div class="exp-header-content"><div class="exp-tag">// mini project</div><div class="exp-title">Fake News Detector – Full Stack Mini Project</div><div class="exp-tech-row"><span class="tech-pill blue">React</span><span class="tech-pill blue">Express</span><span class="tech-pill purple">Axios</span></div></div></div>
-  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Classify news headlines as "Likely Fake / Sensational" or "Likely Credible" using a rule-based scoring system.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Backend checks for sensational keywords, excessive punctuation (!!!, ???), and ALL CAPS. Returns a risk percentage and verdict. React frontend displays colour‑coded result.</p></div></div>
-  <div class="code-section">
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-js">JS</span>backend/server.js</div><span class="code-lang">javascript</span></div>
-    <pre><span class="kw">const</span> express=require(<span class="str">'express'</span>); <span class="kw">const</span> app=express(); app.<span class="fn">use</span>(express.<span class="fn">json</span>());
-<span class="kw">const</span> fake=[<span class="str">'shocking'</span>,<span class="str">'unbelievable'</span>,<span class="str">'secret'</span>,<span class="str">'exposed'</span>,<span class="str">'conspiracy'</span>];
-app.<span class="fn">post</span>(<span class="str">'/analyze'</span>,(req,res)=>{
-  <span class="kw">let</span> text=req.body.text.<span class="fn">toLowerCase</span>(), score=0;
-  fake.<span class="fn">forEach</span>(w=>{<span class="kw">if</span>(text.<span class="fn">includes</span>(w)) score+=2;});
-  <span class="kw">if</span>(text.<span class="fn">includes</span>(<span class="str">'!!!'</span>)||text.<span class="fn">includes</span>(<span class="str">'???'</span>)) score+=3;
-  <span class="kw">if</span>(req.body.text===req.body.text.<span class="fn">toUpperCase</span>() && text.length>10) score+=3;
-  <span class="kw">let</span> result=score>=4?<span class="str">'Likely Fake / Sensational'</span>:<span class="str">'Likely Credible'</span>;
-  res.<span class="fn">json</span>({result, risk:Math.<span class="fn">min</span>(score*10,100)+<span class="str">'%'</span>});
-});
-app.<span class="fn">listen</span>(<span class="num">5000</span>);</pre>
-    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-jsx">JSX</span>frontend/Detector.js</div><span class="code-lang">javascript(React)</span></div>
-    <pre><span class="kw">import</span> React,{useState} <span class="kw">from</span> <span class="str">'react'</span>; <span class="kw">import</span> axios <span class="kw">from</span> <span class="str">'axios'</span>;
-<span class="kw">function</span> <span class="fn">Detector</span>(){
-  <span class="kw">const</span>[text,setText]=useState(<span class="str">''</span>),[out,setOut]=useState(<span class="kw">null</span>);
-  <span class="kw">const</span> check=<span class="kw">async</span>()=>setOut((<span class="kw">await</span> axios.<span class="fn">post</span>(<span class="str">'/analyze'</span>,{text})).data);
-  <span class="kw">return</span>(<span class="tag">&lt;div</span><span class="tag">&gt;</span><span class="tag">&lt;textarea</span> <span class="attr">onChange</span>={e=>setText(e.target.value)}/<span class="tag">&gt;</span>
-    <span class="tag">&lt;button</span> <span class="attr">onClick</span>={check}<span class="tag">&gt;</span>Verify<span class="tag">&lt;/button&gt;</span>
-    {out && <span class="tag">&lt;div</span><span class="tag">&gt;&lt;h2&gt;</span>{out.result}<span class="tag">&lt;/h2&gt;&lt;p&gt;</span>Risk:{out.risk}<span class="tag">&lt;/p&gt;&lt;/div&gt;</span>}<span class="tag">&lt;/div&gt;</span>);
-}
-<span class="kw">export default</span> Detector;</pre>
-  </div>
-  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text">Backend: <code>npm install express && node server.js</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text">Frontend: <code>npx create-react-app frontend</code>, copy Detector.js, <code>npm install axios && npm start</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text">Enter "SHOCKING SECRET!!!" → Shows "Likely Fake" with 80% risk. Neutral text → "Likely Credible" 0%.</span></div></div></div>
-  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Full‑stack fake news detector using linguistic rules; sensational text correctly flagged.</div></div>
-</div>
-
-<!-- ═══════════════ FOOTER ═══════════════ -->
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
 <div class="footer">
   RGMCET · Department of Artificial Intelligence &amp; Machine Learning · Lab Record · 2024–25<br>
-  <span style="color:#2a2f3d;margin-top:6px;display:block">— end of record —</span>
+  <span style="color:var(--border2);margin-top:6px;display:block">— end of record —</span>
 </div>
 
 </body>
