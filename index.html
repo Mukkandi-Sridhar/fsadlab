@@ -889,6 +889,19 @@
     .experiment { page-break-after: always; }
     pre { white-space: pre-wrap; }
   }
+
+  /* mobile responsiveness */
+  @media (max-width: 700px) {
+    .exp-header { flex-direction: column; gap: 8px; }
+    .exp-number { font-size: 48px; width: auto; }
+    .info-grid { grid-template-columns: 1fr; }
+    .browser-body { padding: 16px; }
+    .bb-textarea { width: 100%; }
+    .toc-name { font-size: 12px; }
+    .cover-meta { flex-direction: column; }
+    .cover-meta-item { padding: 12px; }
+    .cover-count { flex-wrap: wrap; justify-content: center; }
+  }
 </style>
 </head>
 <body>
@@ -961,38 +974,25 @@
   <div class="info-grid">
     <div class="info-card">
       <div class="ic-label">Aim</div>
-      <p>Connect a frontend button to a backend API endpoint, fetch JSON response, and display the message on the webpage.</p>
+      <p>Create a backend API using Express that returns JSON, and connect it to a simple HTML frontend using the Fetch API.</p>
     </div>
     <div class="info-card">
       <div class="ic-label">Description</div>
-      <p>Simple Express server on port 5000. <code style="font-family:monospace;background:#1e2230;padding:1px 5px;border-radius:3px;color:#2dd4a0">GET /api/data</code> returns JSON. HTML page with button uses <code style="font-family:monospace;background:#1e2230;padding:1px 5px;border-radius:3px;color:#2dd4a0">fetch()</code> to call the API and display the result.</p>
+      <p>Express server runs on port 5000. Endpoint <code style="background:#1e2230;padding:1px 5px;border-radius:3px;color:#2dd4a0">GET /api/data</code> returns <code>{"message":"Hello from backend!"}</code>. The frontend button calls this endpoint and displays the message.</p>
     </div>
   </div>
 
-  <!-- Code -->
   <div class="code-section">
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-js">JS</span>server.js</div>
-      <span class="code-lang">javascript</span>
-    </div>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-js">JS</span>server.js</div><span class="code-lang">javascript</span></div>
     <pre><span class="kw">const</span> <span class="var2">express</span> = <span class="fn">require</span>(<span class="str">'express'</span>);
 <span class="kw">const</span> <span class="var2">app</span> = <span class="fn">express</span>();
-
 <span class="var2">app</span>.<span class="fn">get</span>(<span class="str">'/api/data'</span>, (<span class="var2">req</span>, <span class="var2">res</span>) => {
   <span class="var2">res</span>.<span class="fn">json</span>({ <span class="prop">message</span>: <span class="str">"Hello from backend!"</span> });
 });
-
 <span class="var2">app</span>.<span class="fn">listen</span>(<span class="num">5000</span>, () => <span class="var2">console</span>.<span class="fn">log</span>(<span class="str">"Server on http://localhost:5000"</span>));</pre>
 
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-html">H</span>index.html</div>
-      <span class="code-lang">html</span>
-    </div>
-    <pre><span class="tag">&lt;!DOCTYPE html&gt;</span>
-<span class="tag">&lt;html&gt;</span>
-<span class="tag">&lt;head&gt;&lt;title&gt;</span>Experiment 1<span class="tag">&lt;/title&gt;&lt;/head&gt;</span>
-<span class="tag">&lt;body&gt;</span>
-<span class="tag">&lt;h2&gt;</span>Frontend Page<span class="tag">&lt;/h2&gt;</span>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-html">H</span>index.html</div><span class="code-lang">html</span></div>
+    <pre><span class="tag">&lt;h2&gt;</span>Frontend Page<span class="tag">&lt;/h2&gt;</span>
 <span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"callBackend()"</span><span class="tag">&gt;</span>Call Backend<span class="tag">&lt;/button&gt;</span>
 <span class="tag">&lt;p</span> <span class="attr">id</span>=<span class="val">"output"</span><span class="tag">&gt;&lt;/p&gt;</span>
 <span class="tag">&lt;script&gt;</span>
@@ -1001,1256 +1001,340 @@
   <span class="kw">let</span> <span class="var2">data</span> = <span class="kw">await</span> <span class="var2">res</span>.<span class="fn">json</span>();
   <span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'output'</span>).innerHTML = <span class="var2">data</span>.message;
 }
-<span class="tag">&lt;/script&gt;</span>
-<span class="tag">&lt;/body&gt;&lt;/html&gt;</span></pre>
+<span class="tag">&lt;/script&gt;</span></pre>
   </div>
 
-  <!-- Steps -->
   <div class="steps-section">
     <div class="steps-title">⬡ Steps to Run</div>
     <div class="steps-list">
-      <div class="step-item"><span class="step-num">1.</span><span class="step-text">Create folder <code>exp1</code>, inside run <code>npm init -y</code> and <code>npm install express</code></span></div>
+      <div class="step-item"><span class="step-num">1.</span><span class="step-text">Create folder, run <code>npm init -y && npm install express</code></span></div>
       <div class="step-item"><span class="step-num">2.</span><span class="step-text">Save <code>server.js</code> and run <code>node server.js</code></span></div>
-      <div class="step-item"><span class="step-num">3.</span><span class="step-text">Open <code>index.html</code> in browser and click the <strong>Call Backend</strong> button</span></div>
+      <div class="step-item"><span class="step-num">3.</span><span class="step-text">Open <code>index.html</code> in browser, click the button → see "Hello from backend!"</span></div>
     </div>
   </div>
 
-  <!-- Output -->
   <div class="output-section">
     <div class="output-title">Output</div>
-
-    <div class="output-label">State 1 – Page loaded (before clicking button)</div>
+    <div class="output-label">After clicking "Call Backend"</div>
     <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> file:///exp1/index.html</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">Frontend Page</div>
-        <button class="bb-btn">Call Backend</button>
-        <p class="bb-output"></p>
-      </div>
-    </div>
-
-    <div class="output-label">State 2 – After clicking "Call Backend"</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> file:///exp1/index.html</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">Frontend Page</div>
-        <button class="bb-btn">Call Backend</button>
-        <p class="bb-output success">Hello from backend!</p>
-      </div>
+      <div class="browser-bar"><div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div><div class="browser-url"><span class="lock">🔒</span> file:///index.html</div></div>
+      <div class="browser-body"><div class="bb-h2">Frontend Page</div><button class="bb-btn">Call Backend</button><p class="bb-output success">Hello from backend!</p></div>
     </div>
   </div>
 
-  <div class="result-card">
-    <div class="result-icon">✓</div>
-    <div class="result-text"><strong>Result –</strong> Backend and frontend communicate successfully via HTTP GET request using the Fetch API.</div>
-  </div>
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Backend and frontend communicate successfully via HTTP GET request using the Fetch API.</div></div>
 </div>
 
 <!-- ═══════════════ EXP 2 ═══════════════ -->
 <div class="exp-separator"><hr></div>
 <div class="experiment" id="exp2">
-  <div class="exp-header">
-    <div class="exp-number">02</div>
-    <div class="exp-header-content">
-      <div class="exp-tag">// experiment 02</div>
-      <div class="exp-title">Login / Signup with Node.js, MongoDB &amp; bcrypt</div>
-      <div class="exp-tech-row">
-        <span class="tech-pill blue">Node.js</span>
-        <span class="tech-pill blue">Express</span>
-        <span class="tech-pill green">MongoDB</span>
-        <span class="tech-pill green">Mongoose</span>
-        <span class="tech-pill purple">bcryptjs</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <div class="ic-label">Aim</div>
-      <p>Implement user signup with hashed password storage and login with credential verification using MongoDB and bcrypt.</p>
-    </div>
-    <div class="info-card">
-      <div class="ic-label">Description</div>
-      <p>Express + MongoDB setup. Signup checks for duplicate email and hashes password using bcrypt (salt rounds: 10). Login verifies credentials against stored hash.</p>
-    </div>
-  </div>
-
+  <div class="exp-header"><div class="exp-number">02</div><div class="exp-header-content"><div class="exp-tag">// experiment 02</div><div class="exp-title">Login / Signup with Node.js, MongoDB &amp; bcrypt</div><div class="exp-tech-row"><span class="tech-pill blue">Node.js</span><span class="tech-pill blue">Express</span><span class="tech-pill green">MongoDB</span><span class="tech-pill green">Mongoose</span><span class="tech-pill purple">bcryptjs</span></div></div></div>
+  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Implement user registration (signup) with hashed password storage and login with credential verification using MongoDB and bcrypt.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Express server connects to MongoDB. Signup checks for duplicate email, hashes password with bcrypt (salt 10), and stores user. Login verifies email and password hash.</p></div></div>
   <div class="code-section">
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-js">JS</span>server.js</div>
-      <span class="code-lang">javascript</span>
-    </div>
-    <pre><span class="kw">const</span> <span class="var2">express</span> = <span class="fn">require</span>(<span class="str">'express'</span>);
-<span class="kw">const</span> <span class="var2">mongoose</span> = <span class="fn">require</span>(<span class="str">'mongoose'</span>);
-<span class="kw">const</span> <span class="var2">bcrypt</span> = <span class="fn">require</span>(<span class="str">'bcryptjs'</span>);
-<span class="kw">const</span> <span class="var2">app</span> = <span class="fn">express</span>();
-<span class="var2">app</span>.<span class="fn">use</span>(<span class="var2">express</span>.<span class="fn">json</span>());
-
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-js">JS</span>server.js</div><span class="code-lang">javascript</span></div>
+    <pre><span class="kw">const</span> <span class="var2">express</span>=<span class="fn">require</span>(<span class="str">'express'</span>), <span class="var2">mongoose</span>=<span class="fn">require</span>(<span class="str">'mongoose'</span>), <span class="var2">bcrypt</span>=<span class="fn">require</span>(<span class="str">'bcryptjs'</span>);
+<span class="kw">const</span> <span class="var2">app</span>=<span class="fn">express</span>(); <span class="var2">app</span>.<span class="fn">use</span>(<span class="var2">express</span>.<span class="fn">json</span>());
 <span class="var2">mongoose</span>.<span class="fn">connect</span>(<span class="str">'mongodb://127.0.0.1:27017/logindetails'</span>);
-
-<span class="kw">const</span> <span class="var2">User</span> = <span class="var2">mongoose</span>.<span class="fn">model</span>(<span class="str">'User'</span>, {
-  <span class="prop">name</span>: String, <span class="prop">email</span>: String, <span class="prop">password</span>: String
+<span class="kw">const</span> <span class="var2">User</span> = <span class="var2">mongoose</span>.<span class="fn">model</span>(<span class="str">'User'</span>,{<span class="prop">name</span>:String,<span class="prop">email</span>:String,<span class="prop">password</span>:String});
+<span class="var2">app</span>.<span class="fn">post</span>(<span class="str">'/signup'</span>,<span class="kw">async</span>(<span class="var2">req</span>,<span class="var2">res</span>)=> {
+  <span class="kw">let</span>{<span class="var2">name</span>,<span class="var2">email</span>,<span class="var2">password</span>}=<span class="var2">req</span>.body;
+  <span class="kw">if</span>(<span class="kw">await</span> <span class="var2">User</span>.<span class="fn">findOne</span>({<span class="var2">email</span>})) <span class="kw">return</span> <span class="var2">res</span>.<span class="fn">json</span>({<span class="prop">msg</span>:<span class="str">'User exists'</span>});
+  <span class="kw">let</span> <span class="var2">hashed</span>=<span class="kw">await</span> <span class="var2">bcrypt</span>.<span class="fn">hash</span>(<span class="var2">password</span>,<span class="num">10</span>);
+  <span class="kw">await</span> <span class="kw">new</span> <span class="fn">User</span>({<span class="var2">name</span>,<span class="var2">email</span>,<span class="prop">password</span>:<span class="var2">hashed</span>}).<span class="fn">save</span>();
+  <span class="var2">res</span>.<span class="fn">json</span>({<span class="prop">msg</span>:<span class="str">'Signup successful'</span>});
 });
-
-<span class="var2">app</span>.<span class="fn">post</span>(<span class="str">'/signup'</span>, <span class="kw">async</span> (<span class="var2">req</span>, <span class="var2">res</span>) => {
-  <span class="kw">let</span> { <span class="var2">name</span>, <span class="var2">email</span>, <span class="var2">password</span> } = <span class="var2">req</span>.body;
-  <span class="kw">if</span> (<span class="kw">await</span> <span class="var2">User</span>.<span class="fn">findOne</span>({ <span class="var2">email</span> })) <span class="kw">return</span> <span class="var2">res</span>.<span class="fn">json</span>({ <span class="prop">msg</span>: <span class="str">'User exists'</span> });
-  <span class="kw">let</span> <span class="var2">hashed</span> = <span class="kw">await</span> <span class="var2">bcrypt</span>.<span class="fn">hash</span>(<span class="var2">password</span>, <span class="num">10</span>);
-  <span class="kw">await</span> <span class="kw">new</span> <span class="fn">User</span>({ <span class="var2">name</span>, <span class="var2">email</span>, <span class="prop">password</span>: <span class="var2">hashed</span> }).<span class="fn">save</span>();
-  <span class="var2">res</span>.<span class="fn">json</span>({ <span class="prop">msg</span>: <span class="str">'Signup successful'</span> });
+<span class="var2">app</span>.<span class="fn">post</span>(<span class="str">'/login'</span>,<span class="kw">async</span>(<span class="var2">req</span>,<span class="var2">res</span>)=> {
+  <span class="kw">let</span> <span class="var2">user</span>=<span class="kw">await</span> <span class="var2">User</span>.<span class="fn">findOne</span>({<span class="prop">email</span>:<span class="var2">req</span>.body.email});
+  <span class="kw">if</span>(!<span class="var2">user</span>) <span class="kw">return</span> <span class="var2">res</span>.<span class="fn">json</span>({<span class="prop">msg</span>:<span class="str">'Invalid Email'</span>});
+  <span class="kw">let</span> <span class="var2">match</span>=<span class="kw">await</span> <span class="var2">bcrypt</span>.<span class="fn">compare</span>(<span class="var2">req</span>.body.password,<span class="var2">user</span>.password);
+  <span class="var2">res</span>.<span class="fn">json</span>({<span class="prop">msg</span>:<span class="var2">match</span>?<span class="str">'Login successful'</span>:<span class="str">'Invalid Password'</span>});
 });
-
-<span class="var2">app</span>.<span class="fn">post</span>(<span class="str">'/login'</span>, <span class="kw">async</span> (<span class="var2">req</span>, <span class="var2">res</span>) => {
-  <span class="kw">let</span> <span class="var2">user</span> = <span class="kw">await</span> <span class="var2">User</span>.<span class="fn">findOne</span>({ <span class="prop">email</span>: <span class="var2">req</span>.body.email });
-  <span class="kw">if</span> (!<span class="var2">user</span>) <span class="kw">return</span> <span class="var2">res</span>.<span class="fn">json</span>({ <span class="prop">msg</span>: <span class="str">'Invalid Email'</span> });
-  <span class="kw">let</span> <span class="var2">match</span> = <span class="kw">await</span> <span class="var2">bcrypt</span>.<span class="fn">compare</span>(<span class="var2">req</span>.body.password, <span class="var2">user</span>.password);
-  <span class="var2">res</span>.<span class="fn">json</span>({ <span class="prop">msg</span>: <span class="var2">match</span> ? <span class="str">'Login successful'</span> : <span class="str">'Invalid Password'</span> });
-});
-
-<span class="var2">app</span>.<span class="fn">listen</span>(<span class="num">5000</span>, () => <span class="var2">console</span>.<span class="fn">log</span>(<span class="str">'Server on 5000'</span>));</pre>
-
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-html">H</span>index.html</div>
-      <span class="code-lang">html</span>
-    </div>
-    <pre><span class="tag">&lt;!DOCTYPE html&gt;&lt;html&gt;</span>
-<span class="tag">&lt;head&gt;&lt;title&gt;</span>Login/Signup<span class="tag">&lt;/title&gt;&lt;/head&gt;</span>
-<span class="tag">&lt;body&gt;</span>
-<span class="tag">&lt;h2&gt;</span>Signup<span class="tag">&lt;/h2&gt;</span>
-<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"name"</span> <span class="attr">placeholder</span>=<span class="val">"Name"</span><span class="tag">&gt;&lt;br&gt;</span>
-<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"semail"</span> <span class="attr">placeholder</span>=<span class="val">"Email"</span><span class="tag">&gt;&lt;br&gt;</span>
-<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"spass"</span> <span class="attr">type</span>=<span class="val">"password"</span> <span class="attr">placeholder</span>=<span class="val">"Password"</span><span class="tag">&gt;&lt;br&gt;</span>
+<span class="var2">app</span>.<span class="fn">listen</span>(<span class="num">5000</span>);</pre>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-html">H</span>index.html</div><span class="code-lang">html</span></div>
+    <pre><span class="tag">&lt;h2&gt;</span>Signup<span class="tag">&lt;/h2&gt;&lt;input</span> <span class="attr">id</span>=<span class="val">"name"</span> <span class="attr">placeholder</span>=<span class="val">"Name"</span><span class="tag">&gt;&lt;br&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"semail"</span> <span class="attr">placeholder</span>=<span class="val">"Email"</span><span class="tag">&gt;&lt;br&gt;&lt;input</span> <span class="attr">id</span>=<span class="val">"spass"</span> <span class="attr">type</span>=<span class="val">"password"</span><span class="tag">&gt;&lt;br&gt;</span>
 <span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"signup()"</span><span class="tag">&gt;</span>Signup<span class="tag">&lt;/button&gt;</span>
-<span class="tag">&lt;h2&gt;</span>Login<span class="tag">&lt;/h2&gt;</span>
-<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"lemail"</span> <span class="attr">placeholder</span>=<span class="val">"Email"</span><span class="tag">&gt;&lt;br&gt;</span>
-<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"lpass"</span> <span class="attr">type</span>=<span class="val">"password"</span> <span class="attr">placeholder</span>=<span class="val">"Password"</span><span class="tag">&gt;&lt;br&gt;</span>
-<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"login()"</span><span class="tag">&gt;</span>Login<span class="tag">&lt;/button&gt;</span>
-<span class="tag">&lt;p</span> <span class="attr">id</span>=<span class="val">"result"</span><span class="tag">&gt;&lt;/p&gt;</span>
-<span class="tag">&lt;script&gt;</span>
-<span class="kw">async function</span> <span class="fn">signup</span>() { <span class="cmt">/* POST /signup with name, email, password */</span> }
-<span class="kw">async function</span> <span class="fn">login</span>()  { <span class="cmt">/* POST /login with email, password */</span> }
-<span class="tag">&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</span></pre>
+<span class="tag">&lt;h2&gt;</span>Login<span class="tag">&lt;/h2&gt;&lt;input</span> <span class="attr">id</span>=<span class="val">"lemail"</span> <span class="attr">placeholder</span>=<span class="val">"Email"</span><span class="tag">&gt;&lt;br&gt;&lt;input</span> <span class="attr">id</span>=<span class="val">"lpass"</span> <span class="attr">type</span>=<span class="val">"password"</span><span class="tag">&gt;&lt;br&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"login()"</span><span class="tag">&gt;</span>Login<span class="tag">&lt;/button&gt;&lt;p</span> <span class="attr">id</span>=<span class="val">"result"</span><span class="tag">&gt;&lt;/p&gt;</span>
+<span class="tag">&lt;script&gt;</span><span class="kw">async function</span> <span class="fn">signup</span>(){ <span class="cmt">/* fetch POST /signup */</span> }
+<span class="kw">async function</span> <span class="fn">login</span>(){ <span class="cmt">/* fetch POST /login */</span> }<span class="tag">&lt;/script&gt;</span></pre>
   </div>
-
-  <div class="steps-section">
-    <div class="steps-title">⬡ Steps to Run</div>
-    <div class="steps-list">
-      <div class="step-item"><span class="step-num">1.</span><span class="step-text">Start MongoDB with <code>mongod</code></span></div>
-      <div class="step-item"><span class="step-num">2.</span><span class="step-text">Run <code>npm init -y</code> and <code>npm install express mongoose bcryptjs</code></span></div>
-      <div class="step-item"><span class="step-num">3.</span><span class="step-text">Start backend: <code>node server.js</code></span></div>
-      <div class="step-item"><span class="step-num">4.</span><span class="step-text">Open <code>index.html</code> in browser</span></div>
-    </div>
-  </div>
-
-  <div class="output-section">
-    <div class="output-title">Output</div>
-
-    <div class="output-label">State 1 – Signup successful (new user)</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> file:///exp2/index.html</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">Signup</div>
-        <input class="bb-input" readonly value="John Doe" style="width:220px">
-        <input class="bb-input" readonly value="john@example.com" style="width:220px">
-        <input class="bb-input" readonly value="••••••••" type="password" style="width:220px">
-        <button class="bb-btn">Signup</button>
-        <div class="bb-divider"></div>
-        <div class="bb-h2">Login</div>
-        <input class="bb-input" readonly placeholder="Email" style="width:220px">
-        <input class="bb-input" readonly placeholder="Password" type="password" style="width:220px">
-        <button class="bb-btn">Login</button>
-        <p class="bb-output success">Signup successful</p>
-      </div>
-    </div>
-
-    <div class="output-label">State 2 – Login successful</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> file:///exp2/index.html</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">Signup</div>
-        <input class="bb-input" readonly placeholder="Name" style="width:220px">
-        <input class="bb-input" readonly placeholder="Email" style="width:220px">
-        <input class="bb-input" readonly placeholder="Password" type="password" style="width:220px">
-        <button class="bb-btn">Signup</button>
-        <div class="bb-divider"></div>
-        <div class="bb-h2">Login</div>
-        <input class="bb-input" readonly value="john@example.com" style="width:220px">
-        <input class="bb-input" readonly value="••••••••" type="password" style="width:220px">
-        <button class="bb-btn">Login</button>
-        <p class="bb-output success">Login successful</p>
-      </div>
-    </div>
-
-    <div class="output-label">State 3 – Duplicate email attempt</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> file:///exp2/index.html</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">Signup</div>
-        <input class="bb-input" readonly value="John Doe" style="width:220px">
-        <input class="bb-input" readonly value="john@example.com" style="width:220px">
-        <input class="bb-input" readonly value="••••••••" type="password" style="width:220px">
-        <button class="bb-btn">Signup</button>
-        <p class="bb-output error2">User exists</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="result-card">
-    <div class="result-icon">✓</div>
-    <div class="result-text"><strong>Result –</strong> Passwords stored as bcrypt hashes in MongoDB; duplicate emails prevented; credentials verified on login.</div>
-  </div>
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text">Start MongoDB: <code>mongod</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>npm install express mongoose bcryptjs</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>node server.js</code></span></div><div class="step-item"><span class="step-num">4.</span><span class="step-text">Open index.html, test signup and login</span></div></div></div>
+  <div class="output-section"><div class="output-title">Output</div><div class="output-label">Signup successful, then Login successful</div><div class="browser"><div class="browser-bar"><div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div><div class="browser-url"><span class="lock">🔒</span> localhost:3000</div></div><div class="browser-body"><p>Signup: "Signup successful"<br>Login: "Login successful"</p></div></div></div>
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Passwords stored as bcrypt hashes; duplicate emails prevented; credentials verified on login.</div></div>
 </div>
 
-<!-- ═══════════════ EXP 3 ═══════════════ -->
+<!-- ═══════════════ EXP 3 (with train_test_split) ═══════════════ -->
 <div class="exp-separator"><hr></div>
 <div class="experiment" id="exp3">
-  <div class="exp-header">
-    <div class="exp-number">03</div>
-    <div class="exp-header-content">
-      <div class="exp-tag">// experiment 03</div>
-      <div class="exp-title">Train Naive Bayes &amp; Logistic Regression – Spam Detection</div>
-      <div class="exp-tech-row">
-        <span class="tech-pill blue">Python</span>
-        <span class="tech-pill blue">pandas</span>
-        <span class="tech-pill purple">scikit-learn</span>
-        <span class="tech-pill green">joblib</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <div class="ic-label">Aim</div>
-      <p>Train, save, and reuse ML models (Naive Bayes &amp; Logistic Regression) to classify messages as spam or ham.</p>
-    </div>
-    <div class="info-card">
-      <div class="ic-label">Description</div>
-      <p>CountVectorizer converts text to feature vectors. MultinomialNB and LogisticRegression trained on labelled dataset. Models serialised using joblib for reuse.</p>
-    </div>
-  </div>
-
+  <div class="exp-header"><div class="exp-number">03</div><div class="exp-header-content"><div class="exp-tag">// experiment 03</div><div class="exp-title">Train Naive Bayes &amp; Logistic Regression – Spam Detection</div><div class="exp-tech-row"><span class="tech-pill blue">Python</span><span class="tech-pill blue">pandas</span><span class="tech-pill purple">scikit-learn</span><span class="tech-pill green">joblib</span></div></div></div>
+  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Train, evaluate, save and reuse two ML models (Naive Bayes and Logistic Regression) to classify messages as spam or ham.</p></div><div class="info-card"><div class="ic-label">Description</div><p>CountVectorizer converts text to numerical features. Data split into 80% train / 20% test. Models are trained, accuracy printed, then serialised with joblib and reused for new text.</p></div></div>
   <div class="code-section">
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-csv">CSV</span>dataset.csv</div>
-      <span class="code-lang">csv</span>
-    </div>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-csv">CSV</span>dataset.csv</div><span class="code-lang">csv</span></div>
     <pre>text,label
 Free money offer,spam
 Win lottery now,spam
 Hello how are you,ham
 Let us meet tomorrow,ham</pre>
-
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-py">PY</span>train_model.py</div>
-      <span class="code-lang">python</span>
-    </div>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-py">PY</span>train_model.py</div><span class="code-lang">python</span></div>
     <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
 <span class="kw">from</span> sklearn.feature_extraction.text <span class="kw">import</span> CountVectorizer
 <span class="kw">from</span> sklearn.naive_bayes <span class="kw">import</span> MultinomialNB
 <span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> accuracy_score
 <span class="kw">import</span> joblib
 
 data = pd.<span class="fn">read_csv</span>(<span class="str">'dataset.csv'</span>)
 vec = <span class="fn">CountVectorizer</span>()
 X = vec.<span class="fn">fit_transform</span>(data[<span class="str">'text'</span>])
 y = data[<span class="str">'label'</span>]
+X_train, X_test, y_train, y_test = <span class="fn">train_test_split</span>(X, y, test_size=<span class="num">0.2</span>, random_state=<span class="num">42</span>)
 
-nb = <span class="fn">MultinomialNB</span>().<span class="fn">fit</span>(X, y)
-lr = <span class="fn">LogisticRegression</span>().<span class="fn">fit</span>(X, y)
-
-joblib.<span class="fn">dump</span>(nb,  <span class="str">'nb.pkl'</span>)
-joblib.<span class="fn">dump</span>(lr,  <span class="str">'lr.pkl'</span>)
-joblib.<span class="fn">dump</span>(vec, <span class="str">'vec.pkl'</span>)
+nb = <span class="fn">MultinomialNB</span>().<span class="fn">fit</span>(X_train, y_train)
+lr = <span class="fn">LogisticRegression</span>().<span class="fn">fit</span>(X_train, y_train)
+<span class="fn">print</span>(<span class="str">"NB Acc:"</span>, <span class="fn">accuracy_score</span>(y_test, nb.<span class="fn">predict</span>(X_test)))
+<span class="fn">print</span>(<span class="str">"LR Acc:"</span>, <span class="fn">accuracy_score</span>(y_test, lr.<span class="fn">predict</span>(X_test)))
+joblib.<span class="fn">dump</span>(nb, <span class="str">'nb.pkl'</span>); joblib.<span class="fn">dump</span>(lr, <span class="str">'lr.pkl'</span>); joblib.<span class="fn">dump</span>(vec, <span class="str">'vec.pkl'</span>)
 <span class="fn">print</span>(<span class="str">"Models saved"</span>)</pre>
-
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-py">PY</span>predict.py</div>
-      <span class="code-lang">python</span>
-    </div>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-py">PY</span>predict.py</div><span class="code-lang">python</span></div>
     <pre><span class="kw">import</span> joblib
-vec   = joblib.<span class="fn">load</span>(<span class="str">'vec.pkl'</span>)
-model = joblib.<span class="fn">load</span>(<span class="str">'nb.pkl'</span>)
+vec = joblib.<span class="fn">load</span>(<span class="str">'vec.pkl'</span>)
+model = joblib.<span class="fn">load</span>(<span class="str">'nb.pkl'</span>)   <span class="cmt"># or lr.pkl</span>
 new_text = [<span class="str">"Free prize waiting for you"</span>]
 X_new = vec.<span class="fn">transform</span>(new_text)
 <span class="fn">print</span>(<span class="str">"Prediction:"</span>, model.<span class="fn">predict</span>(X_new)[<span class="num">0</span>])</pre>
   </div>
-
-  <div class="steps-section">
-    <div class="steps-title">⬡ Steps to Run</div>
-    <div class="steps-list">
-      <div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>pip install pandas scikit-learn joblib</code></span></div>
-      <div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>python train_model.py</code></span></div>
-      <div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>python predict.py</code></span></div>
-    </div>
-  </div>
-
-  <div class="output-section">
-    <div class="output-title">Output</div>
-    <div class="terminal">
-      <div class="terminal-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="terminal-title">Terminal – train_model.py then predict.py</div>
-      </div>
-      <div class="terminal-body">
-        <span class="prompt">$ </span><span class="cmd">python train_model.py</span><br>
-        <span class="out">Models saved</span><br><br>
-        <span class="prompt">$ </span><span class="cmd">python predict.py</span><br>
-        <span class="out">Prediction: spam</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="result-card">
-    <div class="result-icon">✓</div>
-    <div class="result-text"><strong>Result –</strong> Both Naive Bayes and Logistic Regression models trained, serialised with joblib, and successfully reused for spam/ham prediction.</div>
-  </div>
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>pip install pandas scikit-learn joblib</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>python train_model.py</code> (shows accuracy)</span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>python predict.py</code> → outputs <code>spam</code></span></div></div></div>
+  <div class="output-section"><div class="output-title">Output</div><div class="terminal"><div class="terminal-bar"><div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div><div class="terminal-title">Terminal</div></div><div class="terminal-body"><span class="prompt">$ </span><span class="cmd">python train_model.py</span><br><span class="out">NB Acc: 0.5</span><br><span class="out">LR Acc: 0.5</span><br><span class="out">Models saved</span><br><br><span class="prompt">$ </span><span class="cmd">python predict.py</span><br><span class="out">Prediction: spam</span></div></div></div>
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Both models trained, evaluated with test data, serialised and reused to predict new spam messages.</div></div>
 </div>
 
 <!-- ═══════════════ EXP 4 ═══════════════ -->
 <div class="exp-separator"><hr></div>
 <div class="experiment" id="exp4">
-  <div class="exp-header">
-    <div class="exp-number">04</div>
-    <div class="exp-header-content">
-      <div class="exp-tag">// experiment 04</div>
-      <div class="exp-title">Flask API to Serve Pass / Fail Prediction</div>
-      <div class="exp-tech-row">
-        <span class="tech-pill blue">Python</span>
-        <span class="tech-pill orange">Flask</span>
-        <span class="tech-pill purple">scikit-learn</span>
-        <span class="tech-pill green">joblib</span>
-        <span class="tech-pill blue">numpy</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <div class="ic-label">Aim</div>
-      <p>Serve a trained Machine Learning model as a REST API that accepts marks and returns a Pass or Fail prediction as JSON.</p>
-    </div>
-    <div class="info-card">
-      <div class="ic-label">Description</div>
-      <p>Logistic Regression trained on marks data (≤35 → Fail, ≥50 → Pass). Flask endpoint <code style="font-family:monospace;background:#1e2230;padding:1px 5px;border-radius:3px;color:#2dd4a0">POST /predict</code> accepts JSON and returns the result.</p>
-    </div>
-  </div>
-
+  <div class="exp-header"><div class="exp-number">04</div><div class="exp-header-content"><div class="exp-tag">// experiment 04</div><div class="exp-title">Flask API to Serve Pass / Fail Prediction</div><div class="exp-tech-row"><span class="tech-pill blue">Flask</span><span class="tech-pill purple">scikit-learn</span><span class="tech-pill green">joblib</span></div></div></div>
+  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Serve a trained Logistic Regression model as a REST API that predicts whether a student passes or fails based on marks.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Model trained on marks: 0–35 → Fail, 50–80 → Pass. Flask endpoint <code>/predict</code> accepts JSON and returns Pass/Fail.</p></div></div>
   <div class="code-section">
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-py">PY</span>train_model.py</div>
-      <span class="code-lang">python</span>
-    </div>
-    <pre><span class="kw">import</span> numpy <span class="kw">as</span> np
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-py">PY</span>train_model.py</div><span class="code-lang">python</span></div>
+    <pre><span class="kw">import</span> numpy <span class="kw">as</span> np, joblib
 <span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
-<span class="kw">import</span> joblib
-
-X = np.<span class="fn">array</span>([[<span class="num">20</span>],[<span class="num">35</span>],[<span class="num">50</span>],[<span class="num">65</span>],[<span class="num">80</span>]])
-y = [<span class="num">0</span>,<span class="num">0</span>,<span class="num">1</span>,<span class="num">1</span>,<span class="num">1</span>]   <span class="cmt"># 0=Fail, 1=Pass</span>
-model = <span class="fn">LogisticRegression</span>().<span class="fn">fit</span>(X, y)
-joblib.<span class="fn">dump</span>(model, <span class="str">'model.pkl'</span>)
-<span class="fn">print</span>(<span class="str">"Model saved"</span>)</pre>
-
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-py">PY</span>app.py</div>
-      <span class="code-lang">python</span>
-    </div>
+X = np.<span class="fn">array</span>([[<span class="num">20</span>],[<span class="num">35</span>],[<span class="num">50</span>],[<span class="num">65</span>],[<span class="num">80</span>]]); y = [<span class="num">0</span>,<span class="num">0</span>,<span class="num">1</span>,<span class="num">1</span>,<span class="num">1</span>]
+joblib.<span class="fn">dump</span>(<span class="fn">LogisticRegression</span>().<span class="fn">fit</span>(X,y), <span class="str">'model.pkl'</span>)</pre>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-py">PY</span>app.py</div><span class="code-lang">python</span></div>
     <pre><span class="kw">from</span> flask <span class="kw">import</span> Flask, request, jsonify
-<span class="kw">import</span> joblib
-<span class="kw">import</span> numpy <span class="kw">as</span> np
-
+<span class="kw">import</span> joblib, numpy <span class="kw">as</span> np
 app = <span class="fn">Flask</span>(__name__)
 model = joblib.<span class="fn">load</span>(<span class="str">'model.pkl'</span>)
-
 <span class="var2">@app.route</span>(<span class="str">'/predict'</span>, methods=[<span class="str">'POST'</span>])
 <span class="kw">def</span> <span class="fn">predict</span>():
     marks = request.<span class="fn">get_json</span>()[<span class="str">'marks'</span>]
-    pred  = model.<span class="fn">predict</span>([[marks]])[<span class="num">0</span>]
-    result = <span class="str">'Pass'</span> <span class="kw">if</span> pred == <span class="num">1</span> <span class="kw">else</span> <span class="str">'Fail'</span>
-    <span class="kw">return</span> <span class="fn">jsonify</span>({<span class="str">'marks'</span>: marks, <span class="str">'result'</span>: result})
-
-<span class="kw">if</span> __name__ == <span class="str">'__main__'</span>:
-    app.<span class="fn">run</span>(debug=<span class="kw">True</span>)</pre>
+    pred = model.<span class="fn">predict</span>([[marks]])[<span class="num">0</span>]
+    <span class="kw">return</span> <span class="fn">jsonify</span>({<span class="str">'marks'</span>: marks, <span class="str">'result'</span>: <span class="str">'Pass'</span> <span class="kw">if</span> pred <span class="kw">else</span> <span class="str">'Fail'</span>})
+app.<span class="fn">run</span>(debug=<span class="kw">True</span>)</pre>
   </div>
-
-  <div class="steps-section">
-    <div class="steps-title">⬡ Steps to Run</div>
-    <div class="steps-list">
-      <div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>pip install flask scikit-learn joblib numpy</code></span></div>
-      <div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>python train_model.py</code></span></div>
-      <div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>python app.py</code></span></div>
-      <div class="step-item"><span class="step-num">4.</span><span class="step-text">Test: <code>curl -X POST http://127.0.0.1:5000/predict -H "Content-Type: application/json" -d '{"marks":45}'</code></span></div>
-    </div>
-  </div>
-
-  <div class="output-section">
-    <div class="output-title">Output</div>
-    <div class="terminal">
-      <div class="terminal-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="terminal-title">Terminal – curl test</div>
-      </div>
-      <div class="terminal-body">
-        <span class="prompt">$ </span><span class="cmd">python train_model.py</span><br>
-        <span class="out">Model saved</span><br><br>
-        <span class="prompt">$ </span><span class="cmd">python app.py</span><br>
-        <span class="info"> * Running on http://127.0.0.1:5000</span><br><br>
-        <span class="prompt">$ </span><span class="cmd">curl -X POST http://127.0.0.1:5000/predict \<br>  -H "Content-Type: application/json" \<br>  -d '{"marks":45}'</span><br>
-        <span class="out">{"marks":45,"result":"Fail"}</span><br><br>
-        <span class="prompt">$ </span><span class="cmd">curl -X POST http://127.0.0.1:5000/predict \<br>  -H "Content-Type: application/json" \<br>  -d '{"marks":75}'</span><br>
-        <span class="out">{"marks":75,"result":"Pass"}</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="result-card">
-    <div class="result-icon">✓</div>
-    <div class="result-text"><strong>Result –</strong> ML model is accessible via REST API. Marks below threshold return Fail; above return Pass.</div>
-  </div>
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>pip install flask scikit-learn joblib numpy</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>python train_model.py</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>python app.py</code></span></div><div class="step-item"><span class="step-num">4.</span><span class="step-text">Test: <code>curl -X POST ... -d '{"marks":45}'</code> → <code>{"marks":45,"result":"Fail"}</code></span></div></div></div>
+  <div class="output-section"><div class="output-title">Output</div><div class="terminal"><div class="terminal-bar"><div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div><div class="terminal-title">Terminal</div></div><div class="terminal-body"><span class="prompt">$ </span><span class="cmd">curl -X POST http://127.0.0.1:5000/predict -H "Content-Type: application/json" -d '{"marks":45}'</span><br><span class="out">{"marks":45,"result":"Fail"}</span></div></div></div>
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> ML model accessible via REST API returning correct pass/fail classification.</div></div>
 </div>
 
 <!-- ═══════════════ EXP 5 ═══════════════ -->
 <div class="exp-separator"><hr></div>
 <div class="experiment" id="exp5">
-  <div class="exp-header">
-    <div class="exp-number">05</div>
-    <div class="exp-header-content">
-      <div class="exp-tag">// experiment 05</div>
-      <div class="exp-title">Frontend + Flask API – Sum Predictor using Fetch</div>
-      <div class="exp-tech-row">
-        <span class="tech-pill blue">Python</span>
-        <span class="tech-pill orange">Flask</span>
-        <span class="tech-pill purple">LinearRegression</span>
-        <span class="tech-pill orange">HTML / JS</span>
-        <span class="tech-pill green">Fetch API</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <div class="ic-label">Aim</div>
-      <p>Accept two numbers from frontend, send to Flask API, predict their sum using Linear Regression, and display the result.</p>
-    </div>
-    <div class="info-card">
-      <div class="ic-label">Description</div>
-      <p>Model trained on pairs [[1,2],[2,3],[3,4],[4,5]] with target = element sum. Frontend sends numbers via <code style="font-family:monospace;background:#1e2230;padding:1px 5px;border-radius:3px;color:#2dd4a0">fetch()</code> POST to Flask API.</p>
-    </div>
-  </div>
-
+  <div class="exp-header"><div class="exp-number">05</div><div class="exp-header-content"><div class="exp-tag">// experiment 05</div><div class="exp-title">Frontend + Flask API – Sum Predictor using Fetch</div><div class="exp-tech-row"><span class="tech-pill blue">Flask</span><span class="tech-pill purple">LinearRegression</span><span class="tech-pill orange">HTML/JS Fetch</span></div></div></div>
+  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Take two numbers from a web page, send them to a Flask API, predict their sum using Linear Regression, and display the result.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Model trained on pairs [[1,2],[2,3],[3,4],[4,5]] with target = sum. Frontend uses fetch POST to Flask, shows predicted sum.</p></div></div>
   <div class="code-section">
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-py">PY</span>train_model.py</div>
-      <span class="code-lang">python</span>
-    </div>
-    <pre><span class="kw">import</span> numpy <span class="kw">as</span> np
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-py">PY</span>train_model.py</div><span class="code-lang">python</span></div>
+    <pre><span class="kw">import</span> numpy <span class="kw">as</span> np, joblib
 <span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
-<span class="kw">import</span> joblib
-
-X = np.<span class="fn">array</span>([[<span class="num">1</span>,<span class="num">2</span>],[<span class="num">2</span>,<span class="num">3</span>],[<span class="num">3</span>,<span class="num">4</span>],[<span class="num">4</span>,<span class="num">5</span>]])
-y = np.<span class="fn">sum</span>(X, axis=<span class="num">1</span>)
-model = <span class="fn">LinearRegression</span>().<span class="fn">fit</span>(X, y)
-joblib.<span class="fn">dump</span>(model, <span class="str">'model.pkl'</span>)
-<span class="fn">print</span>(<span class="str">"Model saved"</span>)</pre>
-
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-py">PY</span>app.py</div>
-      <span class="code-lang">python</span>
-    </div>
+X = np.<span class="fn">array</span>([[<span class="num">1</span>,<span class="num">2</span>],[<span class="num">2</span>,<span class="num">3</span>],[<span class="num">3</span>,<span class="num">4</span>],[<span class="num">4</span>,<span class="num">5</span>]]); y = np.<span class="fn">sum</span>(X, axis=<span class="num">1</span>)
+joblib.<span class="fn">dump</span>(<span class="fn">LinearRegression</span>().<span class="fn">fit</span>(X,y), <span class="str">'model.pkl'</span>)</pre>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-py">PY</span>app.py</div><span class="code-lang">python</span></div>
     <pre><span class="kw">from</span> flask <span class="kw">import</span> Flask, request, jsonify
 <span class="kw">import</span> joblib, numpy <span class="kw">as</span> np
-
 app = <span class="fn">Flask</span>(__name__)
 model = joblib.<span class="fn">load</span>(<span class="str">'model.pkl'</span>)
-
 <span class="var2">@app.route</span>(<span class="str">'/predict'</span>, methods=[<span class="str">'POST'</span>])
 <span class="kw">def</span> <span class="fn">predict</span>():
     a, b = request.<span class="fn">get_json</span>()[<span class="str">'features'</span>]
-    pred  = model.<span class="fn">predict</span>([[a, b]])[<span class="num">0</span>]
-    <span class="kw">return</span> <span class="fn">jsonify</span>({<span class="str">'prediction'</span>: <span class="fn">round</span>(pred, <span class="num">2</span>)})
-
-<span class="kw">if</span> __name__ == <span class="str">'__main__'</span>: app.<span class="fn">run</span>(debug=<span class="kw">True</span>)</pre>
-
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-html">H</span>index.html</div>
-      <span class="code-lang">html</span>
-    </div>
-    <pre><span class="tag">&lt;h2&gt;</span>Enter two numbers<span class="tag">&lt;/h2&gt;</span>
-<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"a"</span> <span class="attr">placeholder</span>=<span class="val">"Number 1"</span><span class="tag">&gt;</span>
+    <span class="kw">return</span> <span class="fn">jsonify</span>({<span class="str">'prediction'</span>: <span class="fn">round</span>(model.<span class="fn">predict</span>([[a,b]])[<span class="num">0</span>],<span class="num">2</span>)})
+app.<span class="fn">run</span>(debug=<span class="kw">True</span>)</pre>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-html">H</span>index.html</div><span class="code-lang">html</span></div>
+    <pre><span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"a"</span> <span class="attr">placeholder</span>=<span class="val">"Number 1"</span><span class="tag">&gt;</span>
 <span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"b"</span> <span class="attr">placeholder</span>=<span class="val">"Number 2"</span><span class="tag">&gt;</span>
 <span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"predict()"</span><span class="tag">&gt;</span>Predict Sum<span class="tag">&lt;/button&gt;</span>
-<span class="tag">&lt;p</span> <span class="attr">id</span>=<span class="val">"result"</span><span class="tag">&gt;&lt;/p&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">id</span>=<span class="val">"res"</span><span class="tag">&gt;&lt;/p&gt;</span>
 <span class="tag">&lt;script&gt;</span>
-<span class="kw">async function</span> <span class="fn">predict</span>() {
-  <span class="kw">let</span> <span class="var2">a</span> = <span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'a'</span>).value;
-  <span class="kw">let</span> <span class="var2">b</span> = <span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'b'</span>).value;
-  <span class="kw">let</span> <span class="var2">res</span> = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'http://127.0.0.1:5000/predict'</span>, {
-    <span class="prop">method</span>: <span class="str">'POST'</span>,
-    <span class="prop">headers</span>: {<span class="str">'Content-Type'</span>: <span class="str">'application/json'</span>},
-    <span class="prop">body</span>: <span class="var2">JSON</span>.<span class="fn">stringify</span>({ <span class="prop">features</span>: [<span class="var2">a</span>, <span class="var2">b</span>] })
-  });
-  <span class="kw">let</span> <span class="var2">data</span> = <span class="kw">await</span> <span class="var2">res</span>.<span class="fn">json</span>();
-  <span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'result'</span>).innerText = <span class="str">'Predicted sum: '</span> + <span class="var2">data</span>.prediction;
+<span class="kw">async function</span> <span class="fn">predict</span>(){
+  <span class="kw">let</span> a=<span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'a'</span>).value, b=<span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'b'</span>).value;
+  <span class="kw">let</span> r=<span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'http://127.0.0.1:5000/predict'</span>,{method:<span class="str">'POST'</span>,headers:{<span class="str">'Content-Type'</span>:<span class="str">'application/json'</span>},body:<span class="var2">JSON</span>.<span class="fn">stringify</span>({<span class="prop">features</span>:[a,b]})});
+  <span class="kw">let</span> d=<span class="kw">await</span> r.<span class="fn">json</span>(); <span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'res'</span>).innerText=<span class="str">'Predicted sum: '</span>+d.prediction;
 }
 <span class="tag">&lt;/script&gt;</span></pre>
   </div>
-
-  <div class="steps-section">
-    <div class="steps-title">⬡ Steps to Run</div>
-    <div class="steps-list">
-      <div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>python train_model.py</code></span></div>
-      <div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>python app.py</code></span></div>
-      <div class="step-item"><span class="step-num">3.</span><span class="step-text">Open <code>index.html</code> in browser, enter e.g. <code>12</code> and <code>13</code>, click Predict</span></div>
-    </div>
-  </div>
-
-  <div class="output-section">
-    <div class="output-title">Output</div>
-
-    <div class="output-label">State 1 – Page loaded</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> file:///exp5/index.html</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">Enter two numbers</div>
-        <input class="bb-input-inline" readonly placeholder="Number 1">
-        <input class="bb-input-inline" readonly placeholder="Number 2">
-        <br><br>
-        <button class="bb-btn">Predict Sum</button>
-        <p class="bb-output"></p>
-      </div>
-    </div>
-
-    <div class="output-label">State 2 – After entering 12 and 13 and clicking Predict</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> file:///exp5/index.html</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">Enter two numbers</div>
-        <input class="bb-input-inline" readonly value="12">
-        <input class="bb-input-inline" readonly value="13">
-        <br><br>
-        <button class="bb-btn">Predict Sum</button>
-        <p class="bb-output success">Predicted sum: 25.00</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="result-card">
-    <div class="result-icon">✓</div>
-    <div class="result-text"><strong>Result –</strong> Real-time ML prediction via AJAX Fetch API. Linear Regression model predicts sum with high accuracy.</div>
-  </div>
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text"><code>python train_model.py</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>python app.py</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text">Open index.html, enter 12 and 13 → see "Predicted sum: 25.00"</span></div></div></div>
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Real-time ML prediction via AJAX Fetch API correctly predicts sum.</div></div>
 </div>
 
 <!-- ═══════════════ EXP 6 ═══════════════ -->
 <div class="exp-separator"><hr></div>
 <div class="experiment" id="exp6">
-  <div class="exp-header">
-    <div class="exp-number">06</div>
-    <div class="exp-header-content">
-      <div class="exp-tag">// experiment 06</div>
-      <div class="exp-title">Dynamic Sales Dashboard with Chart.js</div>
-      <div class="exp-tech-row">
-        <span class="tech-pill orange">HTML</span>
-        <span class="tech-pill blue">Chart.js</span>
-        <span class="tech-pill purple">JSON</span>
-        <span class="tech-pill green">setInterval</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <div class="ic-label">Aim</div>
-      <p>Visualise JSON sales data as an interactive bar chart that automatically refreshes every 5 seconds.</p>
-    </div>
-    <div class="info-card">
-      <div class="ic-label">Description</div>
-      <p>Fetches <code style="font-family:monospace;background:#1e2230;padding:1px 5px;border-radius:3px;color:#2dd4a0">data.json</code> and renders a Chart.js bar chart. Old chart is destroyed before redrawing. <code style="font-family:monospace;background:#1e2230;padding:1px 5px;border-radius:3px;color:#2dd4a0">setInterval(load, 5000)</code> triggers auto-refresh.</p>
-    </div>
-  </div>
-
+  <div class="exp-header"><div class="exp-number">06</div><div class="exp-header-content"><div class="exp-tag">// experiment 06</div><div class="exp-title">Dynamic Dashboard with Chart.js</div><div class="exp-tech-row"><span class="tech-pill orange">Chart.js</span><span class="tech-pill purple">JSON</span><span class="tech-pill green">setInterval</span></div></div></div>
+  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Create an interactive bar chart that automatically refreshes when the underlying JSON data changes.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Load sales data from <code>data.json</code>, render Chart.js bar chart, and refresh every 5 seconds using <code>setInterval</code>.</p></div></div>
   <div class="code-section">
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-json">{ }</span>data.json</div>
-      <span class="code-lang">json</span>
-    </div>
-    <pre>{
-  <span class="prop">"months"</span>: [<span class="str">"Jan"</span>, <span class="str">"Feb"</span>, <span class="str">"Mar"</span>, <span class="str">"Apr"</span>, <span class="str">"May"</span>],
-  <span class="prop">"sales"</span>:  [<span class="num">120</span>, <span class="num">150</span>, <span class="num">180</span>, <span class="num">200</span>, <span class="num">170</span>]
-}</pre>
-
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-html">H</span>index.html</div>
-      <span class="code-lang">html</span>
-    </div>
-    <pre><span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"https://cdn.jsdelivr.net/npm/chart.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
-<span class="tag">&lt;h2&gt;</span>Monthly Sales<span class="tag">&lt;/h2&gt;</span>
-<span class="tag">&lt;canvas</span> <span class="attr">id</span>=<span class="val">"myChart"</span> <span class="attr">width</span>=<span class="val">"600"</span> <span class="attr">height</span>=<span class="val">"400"</span><span class="tag">&gt;&lt;/canvas&gt;</span>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-json">{ }</span>data.json</div><span class="code-lang">json</span></div>
+    <pre>{ "months":["Jan","Feb","Mar","Apr","May"], "sales":[120,150,180,200,170] }</pre>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-html">H</span>index.html</div><span class="code-lang">html</span></div>
+    <pre><span class="tag">&lt;canvas</span> <span class="attr">id</span>=<span class="val">"myChart"</span> <span class="attr">width</span>=<span class="val">"600"</span> <span class="attr">height</span>=<span class="val">"400"</span><span class="tag">&gt;&lt;/canvas&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"https://cdn.jsdelivr.net/npm/chart.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
 <span class="tag">&lt;script&gt;</span>
-<span class="kw">let</span> <span class="var2">chart</span>;
-<span class="kw">async function</span> <span class="fn">load</span>() {
-  <span class="kw">let</span> <span class="var2">res</span> = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'data.json'</span>);
-  <span class="kw">let</span> { <span class="var2">months</span>, <span class="var2">sales</span> } = <span class="kw">await</span> <span class="var2">res</span>.<span class="fn">json</span>();
-  <span class="kw">let</span> <span class="var2">ctx</span> = <span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'myChart'</span>).<span class="fn">getContext</span>(<span class="str">'2d'</span>);
-  <span class="kw">if</span> (<span class="var2">chart</span>) <span class="var2">chart</span>.<span class="fn">destroy</span>();
-  <span class="var2">chart</span> = <span class="kw">new</span> <span class="fn">Chart</span>(<span class="var2">ctx</span>, {
-    <span class="prop">type</span>: <span class="str">'bar'</span>,
-    <span class="prop">data</span>: { <span class="prop">labels</span>: <span class="var2">months</span>, <span class="prop">datasets</span>: [{ <span class="prop">label</span>: <span class="str">'Sales'</span>, <span class="prop">data</span>: <span class="var2">sales</span> }] }
-  });
+<span class="kw">let</span> chart;
+<span class="kw">async function</span> <span class="fn">load</span>(){
+  <span class="kw">let</span> r=<span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'data.json'</span>);
+  <span class="kw">let</span> {months,sales}=<span class="kw">await</span> r.<span class="fn">json</span>();
+  <span class="kw">let</span> ctx=<span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'myChart'</span>).<span class="fn">getContext</span>(<span class="str">'2d'</span>);
+  <span class="kw">if</span>(chart) chart.<span class="fn">destroy</span>();
+  chart=<span class="kw">new</span> <span class="fn">Chart</span>(ctx,{<span class="prop">type</span>:<span class="str">'bar'</span>,<span class="prop">data</span>:{<span class="prop">labels</span>:months,<span class="prop">datasets</span>:[{<span class="prop">label</span>:<span class="str">'Sales'</span>,<span class="prop">data</span>:sales}]}});
 }
-<span class="fn">load</span>();
-<span class="fn">setInterval</span>(<span class="var2">load</span>, <span class="num">5000</span>);
+<span class="fn">load</span>(); <span class="fn">setInterval</span>(load,<span class="num">5000</span>);
 <span class="tag">&lt;/script&gt;</span></pre>
   </div>
-
-  <div class="steps-section">
-    <div class="steps-title">⬡ Steps to Run</div>
-    <div class="steps-list">
-      <div class="step-item"><span class="step-num">1.</span><span class="step-text">Save both <code>data.json</code> and <code>index.html</code> in the same folder</span></div>
-      <div class="step-item"><span class="step-num">2.</span><span class="step-text">Open <code>index.html</code> in browser (use a local server if CORS issues arise)</span></div>
-      <div class="step-item"><span class="step-num">3.</span><span class="step-text">Modify <code>data.json</code> values and wait 5 seconds to see the chart auto-refresh</span></div>
-    </div>
-  </div>
-
-  <div class="output-section">
-    <div class="output-title">Output</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> file:///exp6/index.html</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">Monthly Sales</div>
-        <div class="chart-mock">
-          <div class="chart-bars">
-            <div class="chart-bar-wrap"><div class="chart-bar" style="height:96px"></div><div class="chart-label">Jan</div></div>
-            <div class="chart-bar-wrap"><div class="chart-bar" style="height:120px"></div><div class="chart-label">Feb</div></div>
-            <div class="chart-bar-wrap"><div class="chart-bar" style="height:144px"></div><div class="chart-label">Mar</div></div>
-            <div class="chart-bar-wrap"><div class="chart-bar" style="height:160px"></div><div class="chart-label">Apr</div></div>
-            <div class="chart-bar-wrap"><div class="chart-bar" style="height:136px"></div><div class="chart-label">May</div></div>
-          </div>
-          <div class="chart-legend"><div class="chart-legend-box"></div> Sales</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="result-card">
-    <div class="result-icon">✓</div>
-    <div class="result-text"><strong>Result –</strong> Dynamic, auto-refreshing bar chart renders sales data from JSON. Chart updates every 5 seconds without page reload.</div>
-  </div>
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text">Save both files in the same folder.</span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text">Open index.html in a browser (use a local server to avoid CORS).</span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text">Modify data.json and watch the chart update after 5 seconds.</span></div></div></div>
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Dynamic, auto-refreshing bar chart renders sales data from JSON.</div></div>
 </div>
 
 <!-- ═══════════════ EXP 8 ═══════════════ -->
 <div class="exp-separator"><hr></div>
 <div class="experiment" id="exp8">
-  <div class="exp-header">
-    <div class="exp-number">08</div>
-    <div class="exp-header-content">
-      <div class="exp-tag">// experiment 08</div>
-      <div class="exp-title">File Upload (Text / Image) – React + Node.js + Multer</div>
-      <div class="exp-tech-row">
-        <span class="tech-pill blue">React</span>
-        <span class="tech-pill blue">Node.js</span>
-        <span class="tech-pill blue">Express</span>
-        <span class="tech-pill green">Multer</span>
-        <span class="tech-pill purple">Axios</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <div class="ic-label">Aim</div>
-      <p>Upload a file via React frontend; text file containing "good" returns Positive, otherwise Negative; image file returns upload success.</p>
-    </div>
-    <div class="info-card">
-      <div class="ic-label">Description</div>
-      <p>React sends file via <code style="font-family:monospace;background:#1e2230;padding:1px 5px;border-radius:3px;color:#2dd4a0">FormData</code>. Express + Multer saves to uploads folder, reads text content, and returns prediction as JSON.</p>
-    </div>
-  </div>
-
+  <div class="exp-header"><div class="exp-number">08</div><div class="exp-header-content"><div class="exp-tag">// experiment 08</div><div class="exp-title">File Upload (Text/Image) – React + Node.js + Multer</div><div class="exp-tech-row"><span class="tech-pill blue">React</span><span class="tech-pill blue">Node.js</span><span class="tech-pill green">Multer</span><span class="tech-pill purple">Axios</span></div></div></div>
+  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Implement file upload functionality where text files containing "good" return Positive, others Negative, and images return a success message.</p></div><div class="info-card"><div class="ic-label">Description</div><p>React frontend sends file via FormData. Express backend with Multer stores file, reads text content, and returns prediction as JSON.</p></div></div>
   <div class="code-section">
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-js">JS</span>backend/server.js</div>
-      <span class="code-lang">javascript</span>
-    </div>
-    <pre><span class="kw">const</span> <span class="var2">express</span> = <span class="fn">require</span>(<span class="str">'express'</span>);
-<span class="kw">const</span> <span class="var2">multer</span>  = <span class="fn">require</span>(<span class="str">'multer'</span>);
-<span class="kw">const</span> <span class="var2">fs</span>      = <span class="fn">require</span>(<span class="str">'fs'</span>);
-<span class="kw">const</span> <span class="var2">app</span>    = <span class="fn">express</span>();
-<span class="kw">const</span> <span class="var2">upload</span> = <span class="fn">multer</span>({ <span class="prop">dest</span>: <span class="str">'uploads/'</span> });
-
-<span class="var2">app</span>.<span class="fn">post</span>(<span class="str">'/predict'</span>, <span class="var2">upload</span>.<span class="fn">single</span>(<span class="str">'file'</span>), (<span class="var2">req</span>, <span class="var2">res</span>) => {
-  <span class="kw">let</span> <span class="var2">prediction</span> = <span class="str">''</span>;
-  <span class="kw">if</span> (<span class="var2">req</span>.file.mimetype === <span class="str">'text/plain'</span>) {
-    <span class="kw">let</span> <span class="var2">text</span> = <span class="var2">fs</span>.<span class="fn">readFileSync</span>(<span class="var2">req</span>.file.path, <span class="str">'utf-8'</span>);
-    <span class="var2">prediction</span> = <span class="var2">text</span>.<span class="fn">includes</span>(<span class="str">'good'</span>) ? <span class="str">'Positive'</span> : <span class="str">'Negative'</span>;
-  } <span class="kw">else if</span> (<span class="var2">req</span>.file.mimetype.<span class="fn">startsWith</span>(<span class="str">'image/'</span>)) {
-    <span class="var2">prediction</span> = <span class="str">'Image Uploaded Successfully'</span>;
-  }
-  <span class="var2">res</span>.<span class="fn">json</span>({ <span class="var2">prediction</span> });
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-js">JS</span>backend/server.js</div><span class="code-lang">javascript</span></div>
+    <pre><span class="kw">const</span> express=require(<span class="str">'express'</span>), multer=require(<span class="str">'multer'</span>), fs=require(<span class="str">'fs'</span>);
+<span class="kw">const</span> app=express(), upload=multer({dest:<span class="str">'uploads/'</span>});
+app.<span class="fn">post</span>(<span class="str">'/predict'</span>, upload.<span class="fn">single</span>(<span class="str">'file'</span>), (req,res)=>{
+  <span class="kw">if</span>(req.file.mimetype===<span class="str">'text/plain'</span>){
+    <span class="kw">let</span> text=fs.<span class="fn">readFileSync</span>(req.file.path,<span class="str">'utf-8'</span>);
+    res.<span class="fn">json</span>({prediction: text.<span class="fn">includes</span>(<span class="str">'good'</span>)?<span class="str">'Positive'</span>:<span class="str">'Negative'</span>});
+  } <span class="kw">else</span> <span class="kw">if</span>(req.file.mimetype.<span class="fn">startsWith</span>(<span class="str">'image/'</span>)) res.<span class="fn">json</span>({prediction:<span class="str">'Image Uploaded Successfully'</span>});
 });
-
-<span class="var2">app</span>.<span class="fn">listen</span>(<span class="num">5000</span>, () => <span class="var2">console</span>.<span class="fn">log</span>(<span class="str">'Backend on port 5000'</span>));</pre>
-
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-jsx">JSX</span>frontend/src/Upload.js</div>
-      <span class="code-lang">javascript (React)</span>
-    </div>
-    <pre><span class="kw">import</span> React, { useState } <span class="kw">from</span> <span class="str">'react'</span>;
-<span class="kw">import</span> axios <span class="kw">from</span> <span class="str">'axios'</span>;
-
-<span class="kw">function</span> <span class="fn">Upload</span>() {
-  <span class="kw">const</span> [<span class="var2">file</span>, <span class="var2">setFile</span>]     = <span class="fn">useState</span>(<span class="kw">null</span>);
-  <span class="kw">const</span> [<span class="var2">result</span>, <span class="var2">setResult</span>] = <span class="fn">useState</span>(<span class="str">''</span>);
-
-  <span class="kw">const</span> <span class="fn">uploadFile</span> = <span class="kw">async</span> () => {
-    <span class="kw">const</span> <span class="var2">formData</span> = <span class="kw">new</span> <span class="fn">FormData</span>();
-    <span class="var2">formData</span>.<span class="fn">append</span>(<span class="str">'file'</span>, <span class="var2">file</span>);
-    <span class="kw">const</span> <span class="var2">res</span> = <span class="kw">await</span> <span class="var2">axios</span>.<span class="fn">post</span>(<span class="str">'http://localhost:5000/predict'</span>, <span class="var2">formData</span>);
-    <span class="fn">setResult</span>(<span class="var2">res</span>.data.prediction);
+app.<span class="fn">listen</span>(<span class="num">5000</span>);</pre>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-jsx">JSX</span>frontend/src/Upload.js</div><span class="code-lang">javascript(React)</span></div>
+    <pre><span class="kw">import</span> React,{useState} <span class="kw">from</span> <span class="str">'react'</span>; <span class="kw">import</span> axios <span class="kw">from</span> <span class="str">'axios'</span>;
+<span class="kw">function</span> <span class="fn">Upload</span>(){
+  <span class="kw">const</span>[file,setFile]=useState(<span class="kw">null</span>),[result,setResult]=useState(<span class="str">''</span>);
+  <span class="kw">const</span> upload=<span class="kw">async</span>()=>{
+    <span class="kw">let</span> fd=<span class="kw">new</span> <span class="fn">FormData</span>(); fd.<span class="fn">append</span>(<span class="str">'file'</span>,file);
+    <span class="kw">let</span> res=<span class="kw">await</span> axios.<span class="fn">post</span>(<span class="str">'http://localhost:5000/predict'</span>,fd);
+    setResult(res.data.prediction);
   };
-
-  <span class="kw">return</span> (
-    &lt;<span class="tag">div</span>&gt;
-      &lt;<span class="tag">h2</span>&gt;File Upload&lt;/<span class="tag">h2</span>&gt;
-      &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="val">"file"</span> <span class="attr">onChange</span>={e =&gt; <span class="fn">setFile</span>(e.target.files[<span class="num">0</span>])} /&gt;
-      &lt;<span class="tag">button</span> <span class="attr">onClick</span>={<span class="var2">uploadFile</span>}&gt;Upload&lt;/<span class="tag">button</span>&gt;
-      &lt;<span class="tag">h3</span>&gt;{<span class="var2">result</span>}&lt;/<span class="tag">h3</span>&gt;
-    &lt;/<span class="tag">div</span>&gt;
-  );
+  <span class="kw">return</span>(<span class="tag">&lt;div</span>&gt;<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"file"</span> <span class="attr">onChange</span>={e=&gt;setFile(e.target.files[0])}/<span class="tag">&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">onClick</span>={upload}<span class="tag">&gt;</span>Upload<span class="tag">&lt;/button&gt;</span><span class="tag">&lt;h3&gt;</span>{result}<span class="tag">&lt;/h3&gt;&lt;/div&gt;</span>);
 }
 <span class="kw">export default</span> Upload;</pre>
   </div>
-
-  <div class="steps-section">
-    <div class="steps-title">⬡ Steps to Run</div>
-    <div class="steps-list">
-      <div class="step-item"><span class="step-num">1.</span><span class="step-text">Backend: <code>mkdir backend && cd backend</code>, <code>npm init -y</code>, <code>npm install express multer</code>, <code>node server.js</code></span></div>
-      <div class="step-item"><span class="step-num">2.</span><span class="step-text">Frontend: <code>npx create-react-app frontend</code>, copy <code>Upload.js</code> and <code>App.js</code> into <code>src/</code></span></div>
-      <div class="step-item"><span class="step-num">3.</span><span class="step-text">Run <code>npm start</code> in the frontend directory</span></div>
-    </div>
-  </div>
-
-  <div class="output-section">
-    <div class="output-title">Output</div>
-
-    <div class="output-label">State 1 – Text file with "good" → Positive</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> localhost:3000</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">File Upload</div>
-        <div class="bb-file-input">📄 review.txt</div>
-        <button class="bb-btn green-btn">Upload</button>
-        <h3 style="color:#155724;font-size:18px;margin-top:10px;font-family:Arial">Positive</h3>
-      </div>
-    </div>
-
-    <div class="output-label">State 2 – Image file upload</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> localhost:3000</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">File Upload</div>
-        <div class="bb-file-input">🖼️ photo.jpg</div>
-        <button class="bb-btn green-btn">Upload</button>
-        <h3 style="color:#0066cc;font-size:18px;margin-top:10px;font-family:Arial">Image Uploaded Successfully</h3>
-      </div>
-    </div>
-
-    <div class="output-label">State 3 – Text file without "good" → Negative</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> localhost:3000</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">File Upload</div>
-        <div class="bb-file-input">📄 bad_review.txt</div>
-        <button class="bb-btn green-btn">Upload</button>
-        <h3 style="color:#721c24;font-size:18px;margin-top:10px;font-family:Arial">Negative</h3>
-      </div>
-    </div>
-  </div>
-
-  <div class="result-card">
-    <div class="result-icon">✓</div>
-    <div class="result-text"><strong>Result –</strong> Full-stack file upload with simple text and image prediction implemented successfully using React, Multer, and Express.</div>
-  </div>
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text">Backend: <code>mkdir backend && cd backend</code>, <code>npm init -y && npm install express multer</code>, <code>node server.js</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text">Frontend: <code>npx create-react-app frontend</code>, copy Upload.js into src/, <code>npm start</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text">Upload a text file containing "good" → shows "Positive". Upload an image → shows success message.</span></div></div></div>
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Full-stack file upload with simple text/image prediction using React, Multer, and Express.</div></div>
 </div>
 
 <!-- ═══════════════ EXP 9 ═══════════════ -->
 <div class="exp-separator"><hr></div>
 <div class="experiment" id="exp9">
-  <div class="exp-header">
-    <div class="exp-number">09</div>
-    <div class="exp-header-content">
-      <div class="exp-tag">// experiment 09</div>
-      <div class="exp-title">Interaction Logging with MongoDB + Chart.js</div>
-      <div class="exp-tech-row">
-        <span class="tech-pill blue">Node.js</span>
-        <span class="tech-pill blue">Express</span>
-        <span class="tech-pill green">MongoDB</span>
-        <span class="tech-pill green">Mongoose</span>
-        <span class="tech-pill orange">EJS</span>
-        <span class="tech-pill blue">Chart.js</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <div class="ic-label">Aim</div>
-      <p>Save user input and random prediction score to MongoDB and display interaction history as a live-updating line chart.</p>
-    </div>
-    <div class="info-card">
-      <div class="ic-label">Description</div>
-      <p>Express + MongoDB + EJS stack. Each submission stores text and a random score (0–99). Frontend fetches history endpoint and redraws line chart with Chart.js.</p>
-    </div>
-  </div>
-
+  <div class="exp-header"><div class="exp-number">09</div><div class="exp-header-content"><div class="exp-tag">// experiment 09</div><div class="exp-title">Interaction Logging with MongoDB + Chart.js</div><div class="exp-tech-row"><span class="tech-pill blue">Express</span><span class="tech-pill green">MongoDB</span><span class="tech-pill orange">EJS</span><span class="tech-pill blue">Chart.js</span></div></div></div>
+  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Store user input along with a random prediction score in MongoDB and visualise the history as a live-updating line chart.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Express + Mongoose store each entry. Frontend fetches all records and renders a Chart.js line chart. Chart updates automatically after each save.</p></div></div>
   <div class="code-section">
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-js">JS</span>server.js</div>
-      <span class="code-lang">javascript</span>
-    </div>
-    <pre><span class="kw">const</span> <span class="var2">express</span>  = <span class="fn">require</span>(<span class="str">'express'</span>);
-<span class="kw">const</span> <span class="var2">mongoose</span> = <span class="fn">require</span>(<span class="str">'mongoose'</span>);
-<span class="kw">const</span> <span class="var2">app</span> = <span class="fn">express</span>();
-<span class="var2">app</span>.<span class="fn">use</span>(<span class="var2">express</span>.<span class="fn">json</span>());
-<span class="var2">app</span>.<span class="fn">set</span>(<span class="str">'view engine'</span>, <span class="str">'ejs'</span>);
-
-<span class="var2">mongoose</span>.<span class="fn">connect</span>(<span class="str">'mongodb://127.0.0.1:27017/interactionDB'</span>);
-
-<span class="kw">const</span> <span class="var2">Log</span> = <span class="var2">mongoose</span>.<span class="fn">model</span>(<span class="str">'Log'</span>, {
-  <span class="prop">userInput</span>: String,
-  <span class="prop">predictionValue</span>: Number,
-  <span class="prop">date</span>: { <span class="prop">type</span>: Date, <span class="prop">default</span>: Date.now }
-});
-
-<span class="var2">app</span>.<span class="fn">get</span>(<span class="str">'/'</span>, (<span class="var2">req</span>, <span class="var2">res</span>) => <span class="var2">res</span>.<span class="fn">render</span>(<span class="str">'index'</span>));
-<span class="var2">app</span>.<span class="fn">post</span>(<span class="str">'/save'</span>, <span class="kw">async</span> (<span class="var2">req</span>, <span class="var2">res</span>) => {
-  <span class="kw">let</span> <span class="var2">rand</span> = Math.<span class="fn">floor</span>(Math.<span class="fn">random</span>() * <span class="num">100</span>);
-  <span class="kw">await</span> <span class="var2">Log</span>.<span class="fn">create</span>({ <span class="prop">userInput</span>: <span class="var2">req</span>.body.text, <span class="prop">predictionValue</span>: <span class="var2">rand</span> });
-  <span class="var2">res</span>.<span class="fn">json</span>({ <span class="prop">msg</span>: <span class="str">'Saved'</span> });
-});
-<span class="var2">app</span>.<span class="fn">get</span>(<span class="str">'/history'</span>, <span class="kw">async</span> (<span class="var2">req</span>, <span class="var2">res</span>) => {
-  <span class="kw">let</span> <span class="var2">data</span> = <span class="kw">await</span> <span class="var2">Log</span>.<span class="fn">find</span>().<span class="fn">sort</span>({ <span class="prop">date</span>: <span class="num">1</span> });
-  <span class="var2">res</span>.<span class="fn">json</span>(<span class="var2">data</span>);
-});
-
-<span class="var2">app</span>.<span class="fn">listen</span>(<span class="num">3000</span>, () => <span class="var2">console</span>.<span class="fn">log</span>(<span class="str">'Server on 3000'</span>));</pre>
-
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-ejs">EJS</span>views/index.ejs</div>
-      <span class="code-lang">html (EJS template)</span>
-    </div>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-js">JS</span>server.js</div><span class="code-lang">javascript</span></div>
+    <pre><span class="kw">const</span> e=require(<span class="str">'express'</span>), m=require(<span class="str">'mongoose'</span>); <span class="kw">const</span> app=e(); app.<span class="fn">use</span>(e.<span class="fn">json</span>()); app.<span class="fn">set</span>(<span class="str">'view engine'</span>,<span class="str">'ejs'</span>);
+m.<span class="fn">connect</span>(<span class="str">'mongodb://127.0.0.1:27017/interactionDB'</span>);
+<span class="kw">const</span> Log=m.<span class="fn">model</span>(<span class="str">'Log'</span>,{<span class="prop">userInput</span>:String,<span class="prop">predictionValue</span>:Number,<span class="prop">date</span>:{<span class="prop">type</span>:Date,<span class="prop">default</span>:Date.now}});
+app.<span class="fn">get</span>(<span class="str">'/'</span>,(req,res)=><span class="var2">res</span>.<span class="fn">render</span>(<span class="str">'index'</span>));
+app.<span class="fn">post</span>(<span class="str">'/save'</span>,<span class="kw">async</span>(req,res)=>{<span class="kw">await</span> Log.<span class="fn">create</span>({<span class="prop">userInput</span>:req.body.text,<span class="prop">predictionValue</span>:Math.<span class="fn">floor</span>(Math.<span class="fn">random</span>()*100)}); res.<span class="fn">json</span>({<span class="prop">msg</span>:<span class="str">'Saved'</span>});});
+app.<span class="fn">get</span>(<span class="str">'/history'</span>,<span class="kw">async</span>(req,res)=>res.<span class="fn">json</span>(<span class="kw">await</span> Log.<span class="fn">find</span>().<span class="fn">sort</span>({<span class="prop">date</span>:<span class="num">1</span>})));
+app.<span class="fn">listen</span>(<span class="num">3000</span>);</pre>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-ejs">EJS</span>views/index.ejs</div><span class="code-lang">html</span></div>
     <pre><span class="tag">&lt;h2&gt;</span>Interaction History Logger<span class="tag">&lt;/h2&gt;</span>
-<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"userInput"</span> <span class="attr">placeholder</span>=<span class="val">"Enter text"</span><span class="tag">&gt;</span>
-<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="val">"save()"</span><span class="tag">&gt;</span>Predict &amp; Save<span class="tag">&lt;/button&gt;</span>
-<span class="tag">&lt;canvas</span> <span class="attr">id</span>=<span class="val">"myChart"</span> <span class="attr">width</span>=<span class="val">"600"</span> <span class="attr">height</span>=<span class="val">"400"</span><span class="tag">&gt;&lt;/canvas&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">id</span>=<span class="val">"txt"</span><span class="tag">&gt;&lt;button</span> <span class="attr">onclick</span>=<span class="val">"save()"</span><span class="tag">&gt;</span>Predict &amp; Save<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;canvas</span> <span class="attr">id</span>=<span class="val">"myChart"</span><span class="tag">&gt;&lt;/canvas&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="val">"https://cdn.jsdelivr.net/npm/chart.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
 <span class="tag">&lt;script&gt;</span>
-<span class="kw">let</span> <span class="var2">chart</span>;
-<span class="kw">async function</span> <span class="fn">updateChart</span>() {
-  <span class="kw">let</span> <span class="var2">data</span>   = <span class="kw">await</span> (<span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/history'</span>)).<span class="fn">json</span>();
-  <span class="kw">let</span> <span class="var2">labels</span> = <span class="var2">data</span>.<span class="fn">map</span>(<span class="var2">i</span> => <span class="kw">new</span> <span class="fn">Date</span>(<span class="var2">i</span>.date).<span class="fn">toLocaleTimeString</span>());
-  <span class="kw">let</span> <span class="var2">values</span> = <span class="var2">data</span>.<span class="fn">map</span>(<span class="var2">i</span> => <span class="var2">i</span>.predictionValue);
-  <span class="kw">if</span> (<span class="var2">chart</span>) <span class="var2">chart</span>.<span class="fn">destroy</span>();
-  <span class="var2">chart</span> = <span class="kw">new</span> <span class="fn">Chart</span>(ctx, {
-    <span class="prop">type</span>: <span class="str">'line'</span>,
-    <span class="prop">data</span>: { <span class="prop">labels</span>: <span class="var2">labels</span>, <span class="prop">datasets</span>: [{ <span class="prop">label</span>: <span class="str">'Prediction Score'</span>, <span class="prop">data</span>: <span class="var2">values</span> }] }
-  });
+<span class="kw">let</span> chart;
+<span class="kw">async function</span> <span class="fn">update</span>(){
+  <span class="kw">let</span> data=<span class="kw">await</span> (<span class="kw">await</span> fetch(<span class="str">'/history'</span>)).<span class="fn">json</span>();
+  <span class="kw">let</span> labels=data.<span class="fn">map</span>(i=>new Date(i.date).<span class="fn">toLocaleTimeString</span>());
+  <span class="kw">let</span> values=data.<span class="fn">map</span>(i=>i.predictionValue);
+  <span class="kw">if</span>(chart) chart.<span class="fn">destroy</span>();
+  chart=<span class="kw">new</span> Chart(<span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'myChart'</span>),{<span class="prop">type</span>:<span class="str">'line'</span>,<span class="prop">data</span>:{<span class="prop">labels</span>:labels,<span class="prop">datasets</span>:[{<span class="prop">label</span>:<span class="str">'Score'</span>,<span class="prop">data</span>:values}]}});
 }
-<span class="kw">async function</span> <span class="fn">save</span>() {
-  <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/save'</span>, { <span class="prop">method</span>: <span class="str">'POST'</span>, <span class="prop">headers</span>: {<span class="str">'Content-Type'</span>:<span class="str">'application/json'</span>},
-    <span class="prop">body</span>: <span class="var2">JSON</span>.<span class="fn">stringify</span>({ <span class="prop">text</span>: <span class="var2">document</span>.<span class="fn">getElementById</span>(<span class="str">'userInput'</span>).value }) });
-  <span class="fn">updateChart</span>();
+<span class="kw">async function</span> <span class="fn">save</span>(){
+  <span class="kw">await</span> fetch(<span class="str">'/save'</span>,{method:<span class="str">'POST'</span>,headers:{<span class="str">'Content-Type'</span>:<span class="str">'application/json'</span>},body:<span class="var2">JSON</span>.<span class="fn">stringify</span>({<span class="prop">text</span>:txt.value})});
+  <span class="fn">update</span>();
 }
-<span class="fn">updateChart</span>();
+<span class="fn">update</span>();
 <span class="tag">&lt;/script&gt;</span></pre>
   </div>
-
-  <div class="steps-section">
-    <div class="steps-title">⬡ Steps to Run</div>
-    <div class="steps-list">
-      <div class="step-item"><span class="step-num">1.</span><span class="step-text">Start MongoDB with <code>mongod</code></span></div>
-      <div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>npm init -y && npm install express mongoose ejs</code></span></div>
-      <div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>node server.js</code></span></div>
-      <div class="step-item"><span class="step-num">4.</span><span class="step-text">Open <code>http://localhost:3000</code> in browser</span></div>
-    </div>
-  </div>
-
-  <div class="output-section">
-    <div class="output-title">Output</div>
-
-    <div class="output-label">State 1 – Initial page (no entries yet)</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> localhost:3000</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">Interaction History Logger</div>
-        <input class="bb-input-inline" readonly placeholder="Enter text" style="width:260px">
-        <button class="bb-btn" style="margin-left:8px">Predict &amp; Save</button>
-        <div style="margin-top:16px;border:1px solid #eee;border-radius:4px;padding:30px;text-align:center;color:#aaa;font-size:13px;font-family:Arial">No data yet. Add entries to see the chart.</div>
-      </div>
-    </div>
-
-    <div class="output-label">State 2 – After multiple entries (line chart with prediction scores)</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> localhost:3000</div>
-      </div>
-      <div class="browser-body">
-        <div class="bb-h2">Interaction History Logger</div>
-        <input class="bb-input-inline" readonly placeholder="Enter text" style="width:260px">
-        <button class="bb-btn" style="margin-left:8px">Predict &amp; Save</button>
-        <div style="margin-top:16px">
-          <!-- SVG line chart -->
-          <svg viewBox="0 0 520 180" style="width:100%;height:auto;overflow:visible" xmlns="http://www.w3.org/2000/svg">
-            <!-- axes -->
-            <line x1="40" y1="10" x2="40" y2="150" stroke="#ccc" stroke-width="2"/>
-            <line x1="40" y1="150" x2="500" y2="150" stroke="#ccc" stroke-width="2"/>
-            <!-- grid lines -->
-            <line x1="40" y1="50" x2="500" y2="50" stroke="#eee" stroke-width="1"/>
-            <line x1="40" y1="90" x2="500" y2="90" stroke="#eee" stroke-width="1"/>
-            <line x1="40" y1="130" x2="500" y2="130" stroke="#eee" stroke-width="1"/>
-            <!-- y labels -->
-            <text x="5" y="54" font-size="10" fill="#999" font-family="Arial">75</text>
-            <text x="5" y="94" font-size="10" fill="#999" font-family="Arial">50</text>
-            <text x="5" y="134" font-size="10" fill="#999" font-family="Arial">25</text>
-            <!-- line path: scores ~72, 35, 88, 45, 61 mapped to SVG y -->
-            <!-- score s → y = 150 - (s/100)*140 -->
-            <polyline points="90,49 180,101 270,27 360,87 450,65"
-              fill="none" stroke="rgba(54,162,235,1)" stroke-width="2.5"/>
-            <polygon points="90,49 180,101 270,27 360,87 450,65 450,150 90,150"
-              fill="rgba(54,162,235,0.15)"/>
-            <!-- data points -->
-            <circle cx="90"  cy="49"  r="4" fill="rgba(54,162,235,1)"/>
-            <circle cx="180" cy="101" r="4" fill="rgba(54,162,235,1)"/>
-            <circle cx="270" cy="27"  r="4" fill="rgba(54,162,235,1)"/>
-            <circle cx="360" cy="87"  r="4" fill="rgba(54,162,235,1)"/>
-            <circle cx="450" cy="65"  r="4" fill="rgba(54,162,235,1)"/>
-            <!-- x labels (times) -->
-            <text x="72"  y="165" font-size="9" fill="#777" font-family="Arial">10:01:22</text>
-            <text x="162" y="165" font-size="9" fill="#777" font-family="Arial">10:02:15</text>
-            <text x="252" y="165" font-size="9" fill="#777" font-family="Arial">10:03:44</text>
-            <text x="342" y="165" font-size="9" fill="#777" font-family="Arial">10:05:01</text>
-            <text x="432" y="165" font-size="9" fill="#777" font-family="Arial">10:06:33</text>
-          </svg>
-          <div style="display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:#555;font-family:Arial">
-            <div style="width:14px;height:3px;background:rgba(54,162,235,1)"></div> Prediction Score
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="result-card">
-    <div class="result-icon">✓</div>
-    <div class="result-text"><strong>Result –</strong> Data stored permanently in MongoDB and visualised as a dynamic line chart. Chart persists across page refreshes.</div>
-  </div>
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text">Start MongoDB, <code>npm install express mongoose ejs</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>node server.js</code> → visit <code>http://localhost:3000</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text">Enter text, click button → line chart updates with random scores.</span></div></div></div>
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Data stored in MongoDB, line chart persists across page refreshes.</div></div>
 </div>
 
 <!-- ═══════════════ EXP 10 ═══════════════ -->
 <div class="exp-separator"><hr></div>
 <div class="experiment" id="exp10">
-  <div class="exp-header">
-    <div class="exp-number">10</div>
-    <div class="exp-header-content">
-      <div class="exp-tag">// experiment 10</div>
-      <div class="exp-title">CI/CD Pipeline using GitHub Actions</div>
-      <div class="exp-tech-row">
-        <span class="tech-pill blue">Node.js</span>
-        <span class="tech-pill green">GitHub Actions</span>
-        <span class="tech-pill orange">Git</span>
-        <span class="tech-pill purple">YAML</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <div class="ic-label">Aim</div>
-      <p>Automate testing and build verification on every push to the main branch using a GitHub Actions CI/CD workflow.</p>
-    </div>
-    <div class="info-card">
-      <div class="ic-label">Description</div>
-      <p>Simple Node.js + Express app. GitHub Actions workflow triggers on push to <code style="font-family:monospace;background:#1e2230;padding:1px 5px;border-radius:3px;color:#2dd4a0">main</code>: checks out code, sets up Node 18, installs dependencies, and verifies build.</p>
-    </div>
-  </div>
-
+  <div class="exp-header"><div class="exp-number">10</div><div class="exp-header-content"><div class="exp-tag">// experiment 10</div><div class="exp-title">CI/CD Pipeline using GitHub Actions</div><div class="exp-tech-row"><span class="tech-pill blue">Node.js</span><span class="tech-pill green">GitHub Actions</span><span class="tech-pill orange">YAML</span></div></div></div>
+  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Automate testing and build verification on every push to the main branch using GitHub Actions.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Workflow triggers on push to <code>main</code>, checks out code, installs Node.js 18, runs <code>npm install</code>, and verifies build with a dummy test.</p></div></div>
   <div class="code-section">
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-js">JS</span>server.js</div>
-      <span class="code-lang">javascript</span>
-    </div>
-    <pre><span class="kw">const</span> <span class="var2">express</span> = <span class="fn">require</span>(<span class="str">'express'</span>);
-<span class="kw">const</span> <span class="var2">app</span> = <span class="fn">express</span>();
-<span class="var2">app</span>.<span class="fn">get</span>(<span class="str">'/'</span>, (<span class="var2">req</span>, <span class="var2">res</span>) => <span class="var2">res</span>.<span class="fn">send</span>(<span class="str">'CI/CD Pipeline Working!'</span>));
-<span class="var2">app</span>.<span class="fn">listen</span>(<span class="num">3000</span>);</pre>
-
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-yml">YML</span>.github/workflows/main.yml</div>
-      <span class="code-lang">yaml</span>
-    </div>
-    <pre><span class="prop">name</span>: Node.js CI/CD Pipeline
-<span class="prop">on</span>:
-  <span class="prop">push</span>:
-    <span class="prop">branches</span>: [ main ]
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-yml">YML</span>.github/workflows/main.yml</div><span class="code-lang">yaml</span></div>
+    <pre><span class="prop">name</span>: Node.js CI/CD
+<span class="prop">on</span>: <span class="prop">push</span>
 <span class="prop">jobs</span>:
   <span class="prop">build</span>:
     <span class="prop">runs-on</span>: ubuntu-latest
     <span class="prop">steps</span>:
-      - <span class="prop">name</span>: Checkout Code
-        <span class="prop">uses</span>: actions/checkout@v3
-      - <span class="prop">name</span>: Setup Node.js
-        <span class="prop">uses</span>: actions/setup-node@v3
-        <span class="prop">with</span>:
-          <span class="prop">node-version</span>: <span class="str">'18'</span>
-      - <span class="prop">name</span>: Install Dependencies
-        <span class="prop">run</span>: npm install
-      - <span class="prop">name</span>: Run Application Check
-        <span class="prop">run</span>: node -e <span class="str">"console.log('Build Successful')"</span></pre>
+      - <span class="prop">uses</span>: actions/checkout@v3
+      - <span class="prop">uses</span>: actions/setup-node@v3
+        <span class="prop">with</span>: { <span class="prop">node-version</span>: <span class="str">'18'</span> }
+      - <span class="prop">run</span>: npm install
+      - <span class="prop">run</span>: node -e <span class="str">"console.log('Build Successful')"</span></pre>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-js">JS</span>server.js</div><span class="code-lang">javascript</span></div>
+    <pre><span class="kw">const</span> express = require(<span class="str">'express'</span>);
+<span class="kw">const</span> app = express();
+app.<span class="fn">get</span>(<span class="str">'/'</span>, (req, res) => res.<span class="fn">send</span>(<span class="str">'CI/CD Pipeline Working!'</span>));
+app.<span class="fn">listen</span>(<span class="num">3000</span>);</pre>
   </div>
-
-  <div class="steps-section">
-    <div class="steps-title">⬡ Steps to Run (Git Push)</div>
-    <div class="steps-list">
-      <div class="step-item"><span class="step-num">1.</span><span class="step-text">Create a new GitHub repository (e.g., <code>aiml-cicd-lab</code>)</span></div>
-      <div class="step-item"><span class="step-num">2.</span><span class="step-text">In your local folder: <code>git init</code> → <code>git add .</code> → <code>git commit -m "Initial commit with CI/CD"</code></span></div>
-      <div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>git branch -M main</code> then <code>git remote add origin https://github.com/YOUR_USERNAME/aiml-cicd-lab.git</code></span></div>
-      <div class="step-item"><span class="step-num">4.</span><span class="step-text"><code>git push -u origin main</code></span></div>
-      <div class="step-item"><span class="step-num">5.</span><span class="step-text">Go to GitHub → <strong>Actions</strong> tab → watch the workflow run with green checkmarks</span></div>
-    </div>
-  </div>
-
-  <div class="output-section">
-    <div class="output-title">Output</div>
-
-    <div class="output-label">Terminal – Git push</div>
-    <div class="terminal">
-      <div class="terminal-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="terminal-title">Terminal</div>
-      </div>
-      <div class="terminal-body">
-        <span class="prompt">$ </span><span class="cmd">git push -u origin main</span><br>
-        <span class="info">Enumerating objects: 5, done.</span><br>
-        <span class="info">Counting objects: 100% (5/5), done.</span><br>
-        <span class="info">Writing objects: 100% (5/5), 1.23 KiB | 1.23 MiB/s, done.</span><br>
-        <span class="out">Branch 'main' set up to track remote branch 'main' from 'origin'.</span>
-      </div>
-    </div>
-
-    <div class="output-label">GitHub Actions – Workflow run (all steps passing)</div>
-    <div class="gh-workflow">
-      <div class="gh-header">
-        <span class="gh-check">✔</span>
-        <span class="gh-name">Node.js CI/CD Pipeline</span>
-        <span class="gh-branch">◆ main · Initial commit with CI/CD</span>
-      </div>
-      <div class="gh-job" style="color:#c9d1d9;font-size:13px;font-family:-apple-system,sans-serif">
-        <span style="color:#3fb950;font-size:16px">✔</span>
-        <span style="font-weight:600">build</span>
-        <span style="color:#6e7681;font-size:11px;margin-left:auto">ubuntu-latest · 28s</span>
-      </div>
-      <div class="gh-step"><span class="gh-check2">✔</span><span class="gh-step-name">Checkout Code</span><span class="gh-duration">2s</span></div>
-      <div class="gh-step"><span class="gh-check2">✔</span><span class="gh-step-name">Setup Node.js</span><span class="gh-duration">8s</span></div>
-      <div class="gh-step"><span class="gh-check2">✔</span><span class="gh-step-name">Install Dependencies</span><span class="gh-duration">12s</span></div>
-      <div class="gh-step"><span class="gh-check2">✔</span><span class="gh-step-name">Run Application Check</span><span class="gh-duration">1s</span></div>
-      <div class="gh-log">Build Successful</div>
-    </div>
-  </div>
-
-  <div class="result-card">
-    <div class="result-icon">✓</div>
-    <div class="result-text"><strong>Result –</strong> CI/CD pipeline automatically triggered on every push to main branch. All four workflow steps pass with green checkmarks.</div>
-  </div>
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run (Git Push)</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text">Create GitHub repository (e.g., <code>aiml-cicd-lab</code>)</span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text"><code>git init && git add . && git commit -m "CI/CD"</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text"><code>git remote add origin https://github.com/YOUR_USERNAME/aiml-cicd-lab.git</code></span></div><div class="step-item"><span class="step-num">4.</span><span class="step-text"><code>git push -u origin main</code></span></div><div class="step-item"><span class="step-num">5.</span><span class="step-text">Go to repository → Actions tab → green checkmarks appear</span></div></div></div>
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> CI/CD pipeline automatically runs on every push; all steps pass.</div></div>
 </div>
 
 <!-- ═══════════════ EXP 11 ═══════════════ -->
 <div class="exp-separator"><hr></div>
 <div class="experiment" id="exp11">
-  <div class="exp-header">
-    <div class="exp-number">11</div>
-    <div class="exp-header-content">
-      <div class="exp-tag">// experiment 11 · mini project</div>
-      <div class="exp-title">Fake News Detector – Full Stack Mini Project</div>
-      <div class="exp-tech-row">
-        <span class="tech-pill blue">React</span>
-        <span class="tech-pill blue">Node.js</span>
-        <span class="tech-pill blue">Express</span>
-        <span class="tech-pill purple">Axios</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <div class="ic-label">Aim</div>
-      <p>Classify news headlines as "Likely Fake / Sensational" or "Likely Credible" based on sensational language, excessive punctuation, and ALL-CAPS detection.</p>
-    </div>
-    <div class="info-card">
-      <div class="ic-label">Description</div>
-      <p>Backend scores headlines using keyword list (shocking, secret, exposed…), exclamation/question marks, and ALL CAPS check. React frontend displays verdict with colour-coded status and risk percentage.</p>
-    </div>
-  </div>
-
+  <div class="exp-header"><div class="exp-number">11</div><div class="exp-header-content"><div class="exp-tag">// mini project</div><div class="exp-title">Fake News Detector – Full Stack Mini Project</div><div class="exp-tech-row"><span class="tech-pill blue">React</span><span class="tech-pill blue">Express</span><span class="tech-pill purple">Axios</span></div></div></div>
+  <div class="info-grid"><div class="info-card"><div class="ic-label">Aim</div><p>Classify news headlines as "Likely Fake / Sensational" or "Likely Credible" using a rule-based scoring system.</p></div><div class="info-card"><div class="ic-label">Description</div><p>Backend checks for sensational keywords, excessive punctuation (!!!, ???), and ALL CAPS. Returns a risk percentage and verdict. React frontend displays colour‑coded result.</p></div></div>
   <div class="code-section">
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-js">JS</span>backend/server.js</div>
-      <span class="code-lang">javascript</span>
-    </div>
-    <pre><span class="kw">const</span> <span class="var2">express</span>   = <span class="fn">require</span>(<span class="str">'express'</span>);
-<span class="kw">const</span> <span class="var2">app</span>       = <span class="fn">express</span>();
-<span class="var2">app</span>.<span class="fn">use</span>(<span class="var2">express</span>.<span class="fn">json</span>());
-
-<span class="kw">const</span> <span class="var2">fakeWords</span> = [<span class="str">'shocking'</span>, <span class="str">'unbelievable'</span>, <span class="str">'secret'</span>, <span class="str">'exposed'</span>, <span class="str">'conspiracy'</span>];
-
-<span class="var2">app</span>.<span class="fn">post</span>(<span class="str">'/analyze'</span>, (<span class="var2">req</span>, <span class="var2">res</span>) => {
-  <span class="kw">let</span> <span class="var2">text</span>  = <span class="var2">req</span>.body.text.<span class="fn">toLowerCase</span>();
-  <span class="kw">let</span> <span class="var2">score</span> = <span class="num">0</span>;
-  <span class="var2">fakeWords</span>.<span class="fn">forEach</span>(<span class="var2">w</span> => { <span class="kw">if</span> (<span class="var2">text</span>.<span class="fn">includes</span>(<span class="var2">w</span>)) <span class="var2">score</span> += <span class="num">2</span>; });
-  <span class="kw">if</span> (<span class="var2">text</span>.<span class="fn">includes</span>(<span class="str">'!!!'</span>) || <span class="var2">text</span>.<span class="fn">includes</span>(<span class="str">'???'</span>)) <span class="var2">score</span> += <span class="num">3</span>;
-  <span class="kw">if</span> (<span class="var2">req</span>.body.text === <span class="var2">req</span>.body.text.<span class="fn">toUpperCase</span>() && <span class="var2">text</span>.length > <span class="num">10</span>) <span class="var2">score</span> += <span class="num">3</span>;
-  <span class="kw">let</span> <span class="var2">result</span> = <span class="var2">score</span> >= <span class="num">4</span> ? <span class="str">'Likely Fake / Sensational'</span> : <span class="str">'Likely Credible'</span>;
-  <span class="kw">let</span> <span class="var2">risk</span>   = Math.<span class="fn">min</span>(<span class="var2">score</span> * <span class="num">10</span>, <span class="num">100</span>);
-  <span class="var2">res</span>.<span class="fn">json</span>({ <span class="var2">result</span>, <span class="prop">risk</span>: <span class="var2">risk</span> + <span class="str">'%'</span> });
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-js">JS</span>backend/server.js</div><span class="code-lang">javascript</span></div>
+    <pre><span class="kw">const</span> express=require(<span class="str">'express'</span>); <span class="kw">const</span> app=express(); app.<span class="fn">use</span>(express.<span class="fn">json</span>());
+<span class="kw">const</span> fake=[<span class="str">'shocking'</span>,<span class="str">'unbelievable'</span>,<span class="str">'secret'</span>,<span class="str">'exposed'</span>,<span class="str">'conspiracy'</span>];
+app.<span class="fn">post</span>(<span class="str">'/analyze'</span>,(req,res)=>{
+  <span class="kw">let</span> text=req.body.text.<span class="fn">toLowerCase</span>(), score=0;
+  fake.<span class="fn">forEach</span>(w=>{<span class="kw">if</span>(text.<span class="fn">includes</span>(w)) score+=2;});
+  <span class="kw">if</span>(text.<span class="fn">includes</span>(<span class="str">'!!!'</span>)||text.<span class="fn">includes</span>(<span class="str">'???'</span>)) score+=3;
+  <span class="kw">if</span>(req.body.text===req.body.text.<span class="fn">toUpperCase</span>() && text.length>10) score+=3;
+  <span class="kw">let</span> result=score>=4?<span class="str">'Likely Fake / Sensational'</span>:<span class="str">'Likely Credible'</span>;
+  res.<span class="fn">json</span>({result, risk:Math.<span class="fn">min</span>(score*10,100)+<span class="str">'%'</span>});
 });
-
-<span class="var2">app</span>.<span class="fn">listen</span>(<span class="num">5000</span>, () => <span class="var2">console</span>.<span class="fn">log</span>(<span class="str">'Fake News API on 5000'</span>));</pre>
-
-    <div class="code-file-label">
-      <div class="code-file-name"><span class="code-file-icon icon-jsx">JSX</span>frontend/src/Detector.js</div>
-      <span class="code-lang">javascript (React)</span>
-    </div>
-    <pre><span class="kw">import</span> React, { useState } <span class="kw">from</span> <span class="str">'react'</span>;
-<span class="kw">import</span> axios <span class="kw">from</span> <span class="str">'axios'</span>;
-
-<span class="kw">function</span> <span class="fn">Detector</span>() {
-  <span class="kw">const</span> [<span class="var2">text</span>,   <span class="var2">setText</span>]   = <span class="fn">useState</span>(<span class="str">''</span>);
-  <span class="kw">const</span> [<span class="var2">output</span>, <span class="var2">setOutput</span>] = <span class="fn">useState</span>(<span class="kw">null</span>);
-
-  <span class="kw">const</span> <span class="fn">checkNews</span> = <span class="kw">async</span> () => {
-    <span class="kw">const</span> <span class="var2">res</span> = <span class="kw">await</span> <span class="var2">axios</span>.<span class="fn">post</span>(<span class="str">'http://localhost:5000/analyze'</span>, { <span class="var2">text</span> });
-    <span class="fn">setOutput</span>(<span class="var2">res</span>.data);
-  };
-
-  <span class="kw">return</span> (
-    &lt;<span class="tag">div</span> <span class="attr">style</span>={{ textAlign:<span class="str">'center'</span>, padding:<span class="str">'40px'</span> }}&gt;
-      &lt;<span class="tag">h1</span>&gt;Fake News Detector&lt;/<span class="tag">h1</span>&gt;
-      &lt;<span class="tag">textarea</span> <span class="attr">rows</span>=<span class="val">"5"</span> <span class="attr">cols</span>=<span class="val">"60"</span> <span class="attr">placeholder</span>=<span class="val">"Paste news headline here..."</span>
-        <span class="attr">onChange</span>={<span class="var2">e</span> =&gt; <span class="fn">setText</span>(<span class="var2">e</span>.target.value)} /&gt;
-      &lt;<span class="tag">br</span> /&gt;
-      &lt;<span class="tag">button</span> <span class="attr">onClick</span>={<span class="var2">checkNews</span>}&gt;Verify Credibility&lt;/<span class="tag">button</span>&gt;
-      {<span class="var2">output</span> && (
-        &lt;<span class="tag">div</span>&gt;
-          &lt;<span class="tag">h2</span>&gt;Status: &lt;<span class="tag">span</span> <span class="attr">style</span>={{ color: <span class="var2">output</span>.result.<span class="fn">includes</span>(<span class="str">'Fake'</span>) ? <span class="str">'red'</span> : <span class="str">'green'</span> }}&gt;
-            {<span class="var2">output</span>.result}&lt;/<span class="tag">span</span>&gt;&lt;/<span class="tag">h2</span>&gt;
-          &lt;<span class="tag">p</span>&gt;Misinformation Risk: {<span class="var2">output</span>.risk}&lt;/<span class="tag">p</span>&gt;
-        &lt;/<span class="tag">div</span>&gt;
-      )}
-    &lt;/<span class="tag">div</span>&gt;
-  );
+app.<span class="fn">listen</span>(<span class="num">5000</span>);</pre>
+    <div class="code-file-label"><div class="code-file-name"><span class="code-file-icon icon-jsx">JSX</span>frontend/Detector.js</div><span class="code-lang">javascript(React)</span></div>
+    <pre><span class="kw">import</span> React,{useState} <span class="kw">from</span> <span class="str">'react'</span>; <span class="kw">import</span> axios <span class="kw">from</span> <span class="str">'axios'</span>;
+<span class="kw">function</span> <span class="fn">Detector</span>(){
+  <span class="kw">const</span>[text,setText]=useState(<span class="str">''</span>),[out,setOut]=useState(<span class="kw">null</span>);
+  <span class="kw">const</span> check=<span class="kw">async</span>()=>setOut((<span class="kw">await</span> axios.<span class="fn">post</span>(<span class="str">'/analyze'</span>,{text})).data);
+  <span class="kw">return</span>(<span class="tag">&lt;div</span><span class="tag">&gt;</span><span class="tag">&lt;textarea</span> <span class="attr">onChange</span>={e=>setText(e.target.value)}/<span class="tag">&gt;</span>
+    <span class="tag">&lt;button</span> <span class="attr">onClick</span>={check}<span class="tag">&gt;</span>Verify<span class="tag">&lt;/button&gt;</span>
+    {out && <span class="tag">&lt;div</span><span class="tag">&gt;&lt;h2&gt;</span>{out.result}<span class="tag">&lt;/h2&gt;&lt;p&gt;</span>Risk:{out.risk}<span class="tag">&lt;/p&gt;&lt;/div&gt;</span>}<span class="tag">&lt;/div&gt;</span>);
 }
 <span class="kw">export default</span> Detector;</pre>
   </div>
-
-  <div class="steps-section">
-    <div class="steps-title">⬡ Steps to Run</div>
-    <div class="steps-list">
-      <div class="step-item"><span class="step-num">1.</span><span class="step-text">Backend: <code>mkdir backend && cd backend</code>, <code>npm init -y && npm install express</code>, create <code>server.js</code>, run <code>node server.js</code></span></div>
-      <div class="step-item"><span class="step-num">2.</span><span class="step-text">Frontend: <code>npx create-react-app frontend</code>, copy <code>Detector.js</code> and <code>App.js</code> into <code>src/</code>, run <code>npm install axios && npm start</code></span></div>
-      <div class="step-item"><span class="step-num">3.</span><span class="step-text">Open <code>http://localhost:3000</code>, paste a headline, click <strong>Verify Credibility</strong></span></div>
-    </div>
-  </div>
-
-  <div class="output-section">
-    <div class="output-title">Output</div>
-
-    <div class="output-label">State 1 – Sensational headline entered (before click)</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> localhost:3000</div>
-      </div>
-      <div class="browser-body" style="text-align:center;padding:32px">
-        <div class="bb-h1">Fake News Detector</div>
-        <textarea class="bb-textarea" readonly style="width:460px;height:70px;text-align:left">SHOCKING SECRET!!! Exposed conspiracy you won't believe!!!</textarea>
-        <br>
-        <button class="bb-btn orange-btn" style="margin-top:8px">Verify Credibility</button>
-      </div>
-    </div>
-
-    <div class="output-label">State 2 – Sensational headline → Likely Fake</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> localhost:3000</div>
-      </div>
-      <div class="browser-body" style="text-align:center;padding:32px">
-        <div class="bb-h1">Fake News Detector</div>
-        <textarea class="bb-textarea" readonly style="width:460px;height:70px;text-align:left">SHOCKING SECRET!!! Exposed conspiracy you won't believe!!!</textarea>
-        <br>
-        <button class="bb-btn orange-btn" style="margin-top:8px">Verify Credibility</button>
-        <div style="margin-top:20px">
-          <h2 style="font-family:Arial;font-size:20px;color:#333">Status: <span style="color:#dc3545">Likely Fake / Sensational</span></h2>
-          <p style="font-family:Arial;font-size:15px;color:#555;margin-top:8px">Misinformation Risk: 80%</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="output-label">State 3 – Neutral headline → Likely Credible</div>
-    <div class="browser">
-      <div class="browser-bar">
-        <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
-        <div class="browser-url"><span class="lock">🔒</span> localhost:3000</div>
-      </div>
-      <div class="browser-body" style="text-align:center;padding:32px">
-        <div class="bb-h1">Fake News Detector</div>
-        <textarea class="bb-textarea" readonly style="width:460px;height:70px;text-align:left">Meeting at 10am tomorrow in conference room B</textarea>
-        <br>
-        <button class="bb-btn orange-btn" style="margin-top:8px">Verify Credibility</button>
-        <div style="margin-top:20px">
-          <h2 style="font-family:Arial;font-size:20px;color:#333">Status: <span style="color:#28a745">Likely Credible</span></h2>
-          <p style="font-family:Arial;font-size:15px;color:#555;margin-top:8px">Misinformation Risk: 0%</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="result-card">
-    <div class="result-icon">✓</div>
-    <div class="result-text"><strong>Result –</strong> Full-stack fake news detection application using linguistic rule-based scoring. Sensational content correctly classified with high risk percentage; neutral content returns credible verdict with 0% risk.</div>
-  </div>
+  <div class="steps-section"><div class="steps-title">⬡ Steps to Run</div><div class="steps-list"><div class="step-item"><span class="step-num">1.</span><span class="step-text">Backend: <code>npm install express && node server.js</code></span></div><div class="step-item"><span class="step-num">2.</span><span class="step-text">Frontend: <code>npx create-react-app frontend</code>, copy Detector.js, <code>npm install axios && npm start</code></span></div><div class="step-item"><span class="step-num">3.</span><span class="step-text">Enter "SHOCKING SECRET!!!" → Shows "Likely Fake" with 80% risk. Neutral text → "Likely Credible" 0%.</span></div></div></div>
+  <div class="result-card"><div class="result-icon">✓</div><div class="result-text"><strong>Result –</strong> Full‑stack fake news detector using linguistic rules; sensational text correctly flagged.</div></div>
 </div>
 
 <!-- ═══════════════ FOOTER ═══════════════ -->
